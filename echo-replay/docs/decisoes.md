@@ -10,12 +10,15 @@
 | 2026-12-21 | Materiais recebidos via Drive; análise em `docs/analise-materiais.md`. Escudo e monograma vetoriais obtidos | Cliente enviou |
 | 2026-12-21 | Imagens geradas por IA do Drive não serão usadas como registro de fatos reais | Regra do briefing |
 | 2026-12-21 | As pastas "Fotos treinos" e "Amistosos" são amostras: a quantidade de fotos NÃO pode ser usada como número de treinos ou amistosos | Cliente |
+| 2026-12-21 | Destino: exibição na festa de fim de ano. Formato 1920×1080 (16:9 horizontal), versão completa do roteiro do cliente | Cliente |
+| 2026-12-21 | Não iniciar produção nem render até o design ser definido em conjunto | Cliente |
 
 ## Decisões técnicas propostas (valem salvo objeção)
 
-- 30 fps com motion blur simulado (reavaliar se houver exibição em telão).
-- 1080×1920, 9:16, MP4 H.264 + AAC.
-- Áreas seguras do Reels: nada essencial nos 250 px superiores e nos ~350 px inferiores.
+- 30 fps com motion blur simulado.
+- 1920×1080, 16:9, MP4 H.264 + AAC (substitui o 9:16 inicial).
+- Área segura de TV/projeção: textos e números dentro de 90% da tela (margem de 96 px laterais e 54 px vertical).
+- Corte vertical para Reels: possível depois, derivado da versão da festa.
 - Dados centralizados em `src/data`, marca em `src/theme`, cenas independentes.
 
 ## Pendentes de resposta
