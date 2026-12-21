@@ -46,3 +46,11 @@ Ver o briefing inicial: manual de marca, fontes, dados do ano, materiais audiovi
 - Pedido do cliente: discutir o vídeo numa etapa de storyboard antes de executar.
 - Fluxo: poses do mascote + style frames estáticos (aprovação de design) → storyboard cena a cena (texto, composição, transição, música) → aprovação → só então animação no Remotion e render.
 - Style frames v1 gerados por `design/build-frames.js` (HTML 1920×1080). As prévias PNG ficam fora do git (`previews/`) por conterem fotos de atletas.
+
+## 2026-12-21 — Direção de design v2 (ajustes do cliente sobre os style frames v1)
+- **Mascote removido do vídeo.** As poses desenhadas foram descartadas; os arquivos saíram do repositório e continuam no histórico do git.
+- **Fotos em quadros preenchendo a tela**, em fileiras ou colunas alternadas que se movem em sentidos opostos (mosaico inclinado, cantos arredondados).
+- **Fotos sempre coloridas**: nada de preto e branco.
+- **Tipografia irregular**: dentro da mesma frase, as palavras variam de tamanho, peso (Geist 300–700) e alinhamento de base.
+- Referências enviadas pelo cliente: composições no estilo Wrapped, com tipo gigante sobre foto e cartões inclinados em mosaico.
+- A mensagem do cliente terminou cortada em "sem fotos em preto e branco e…". Falta confirmar o restante.

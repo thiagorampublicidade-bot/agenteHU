@@ -1,165 +1,137 @@
-// Style frames estáticos (1920×1080) — só para aprovação de design. Não é o vídeo.
-// Textos copiados literalmente de docs/roteiro-cliente.md (número do beat em cada frame).
-// Uso: node build-frames.js  → gera design/frames/*.html
+// Style frames estáticos v2 (1920×1080) — só para aprovação de design. Não é o vídeo.
+// Direção v2 (pedido do cliente): sem mascote; fotos coloridas em quadros que preenchem a tela,
+// fileiras/colunas alternadas que se movem em sentidos opostos; tipografia irregular com variação de tamanho.
+// Textos copiados literalmente de docs/roteiro-cliente.md (beat indicado em cada frame).
 const fs = require('fs');
 const path = require('path');
-const { poses } = require('./mascote/poses.js');
 
 const OUT = path.join(__dirname, 'frames');
+fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-const FOTOS = '../../materiais/fotos/';
+const F = '../../materiais/fotos/';
 const BRAND = '../brand/';
+const FOTOS = ['comemoracao', 'treino-2025-12-23', 'equipe-central-volei', 'levantamento', 'amistoso-2026-04-11',
+  'amistoso-grupo-grande', 'amistoso-2025-12-03', 'bandeira-gato-mvp', 'treino-2026-01-31', 'amistoso-2026-12-03'];
+const foto = (i) => `${F}${FOTOS[((i % FOTOS.length) + FOTOS.length) % FOTOS.length]}.jpg`;
 
-// ---------- elementos gráficos ----------
-// listras onduladas (do uniforme): n linhas senoidais paralelas
-const ondas = ({ w, h, n = 7, gap = 34, amp = 26, period = 420, sw = 14, color = '#0A0A0B', y0 = 40 }) => {
-  let d = '';
-  for (let i = 0; i < n; i++) {
-    const y = y0 + i * gap;
-    let p = `M-20,${y}`;
-    for (let x = -20; x <= w + period; x += period / 2) {
-      const dir = (Math.round((x + 20) / (period / 2)) % 2) ? -1 : 1;
-      p += ` Q${x + period / 4},${y + amp * dir} ${x + period / 2},${y}`;
-    }
-    d += `<path d="${p}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round"/>`;
+// ---------- mosaico de fotos ----------
+// fileiras horizontais; as pares andam para a direita, as ímpares para a esquerda (setas só na anotação)
+const mosaico = ({ rows = 4, w = 460, h = 300, gap = 22, angle = -8, start = 0, shift = 0.5, top = -260, left = -520, width = 3000 }) => {
+  let html = '';
+  for (let r = 0; r < rows; r++) {
+    const off = (r % 2 ? -shift : 0) * (w + gap);
+    let cards = '';
+    for (let c = 0; c < Math.ceil(width / (w + gap)) + 1; c++)
+      cards += `<div class="q" style="width:${w}px;height:${h}px;background-image:url(${foto(start + r * 3 + c)})"></div>`;
+    html += `<div style="display:flex;gap:${gap}px;margin-bottom:${gap}px;transform:translateX(${off}px)">${cards}</div>`;
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${d}</svg>`;
+  return `<div class="abs" style="left:${left}px;top:${top}px;width:${width}px;transform:rotate(${angle}deg);transform-origin:center">${html}</div>`;
+};
+// colunas verticais; alternam sentido para cima/baixo
+const colunas = ({ cols = 2, w = 300, h = 400, gap = 20, x = 1300, start = 0, angle = 0 }) => {
+  let html = '';
+  for (let c = 0; c < cols; c++) {
+    let cards = '';
+    for (let r = 0; r < 5; r++)
+      cards += `<div class="q" style="width:${w}px;height:${h}px;background-image:url(${foto(start + c * 4 + r)})"></div>`;
+    html += `<div style="display:flex;flex-direction:column;gap:${gap}px;transform:translateY(${c % 2 ? -h * 0.55 : -h * 0.1}px)">${cards}</div>`;
+  }
+  return `<div class="abs" style="left:${x}px;top:-120px;display:flex;gap:${gap}px;transform:rotate(${angle}deg)">${html}</div>`;
 };
 
-const base = (body, { bg = '#0A0A0B', extraCss = '' } = {}) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+// ---------- tipografia irregular ----------
+// cada palavra/trecho com tamanho, peso, cor e deslocamento próprios
+const w = (txt, size, o = {}) => `<span style="display:inline-block;font-size:${size}px;font-weight:${o.wt || 700};
+  color:${o.c || 'inherit'};letter-spacing:${o.ls ?? (size > 200 ? '-.065em' : '-.045em')};line-height:${o.lh || .86};
+  margin-left:${o.dx || 0}px;transform:translateY(${o.dy || 0}px);margin-right:${o.mr ?? .18 * size}px">${txt}</span>`;
+const linha = (...ws) => `<div style="display:flex;align-items:baseline;flex-wrap:nowrap">${ws.join('')}</div>`;
+
+const base = (body, bg = '#0A0A0B') => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
 @font-face{font-family:Geist;src:url(../../materiais/fontes/Geist-Variable.woff2);font-weight:300 700}
-:root{--amarelo:#FFD500;--amarelo-fundo:#E6C000;--preto:#0A0A0B;--grafite:#1A1A1E;--off:#F4F4F2;--cinza:#AEAEB3}
+:root{--amarelo:#FFD500;--preto:#0A0A0B;--grafite:#1A1A1E;--off:#F4F4F2;--cinza:#AEAEB3}
 *{box-sizing:border-box;margin:0}
-body{width:1920px;height:1080px;overflow:hidden;position:relative;background:${bg};font-family:Geist;color:var(--off);
-  font-feature-settings:"tnum" 1}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:${bg};font-family:Geist;color:var(--off);font-feature-settings:"tnum" 1}
 .abs{position:absolute}
 .safe{position:absolute;inset:54px 96px}
-.num{font-weight:700;letter-spacing:-.06em;line-height:.8}
-.sf{position:absolute;right:24px;bottom:16px;font-size:14px;color:rgba(128,128,128,.55);font-weight:500;letter-spacing:.04em}
-${extraCss}</style></head><body>${body}</body></html>`;
-
+.q{flex:none;border-radius:22px;background-size:cover;background-position:center 35%}
+.sf{position:absolute;right:24px;bottom:14px;font-size:14px;color:rgba(150,150,150,.75);font-weight:500;letter-spacing:.03em;
+  background:rgba(10,10,11,.6);padding:4px 10px;border-radius:6px}
+</style></head><body>${body}</body></html>`;
 const tag = (s) => `<div class="sf">${s}</div>`;
-const pose = (k, cls = '') => `<div class="${cls}">${poses[k]}</div>`;
-
 const frames = {};
 
-// SF01 — beat 4 — abertura com foto
+// SF01 — beat 4 — abertura: mosaico cheio + data monumental
 frames['sf01-abertura'] = base(`
-  <div class="abs" style="right:0;top:0;width:980px;height:1080px;overflow:hidden">
-    <img src="${FOTOS}equipe-central-volei.jpg" style="height:1080px;margin-left:-380px;filter:grayscale(1) contrast(1.08) brightness(.9)">
-    <div class="abs" style="inset:0;background:linear-gradient(90deg,#0A0A0B 0%,rgba(10,10,11,0) 30%)"></div>
-  </div>
-  <div class="abs" style="left:-40px;bottom:-120px;opacity:1">${ondas({ w: 1000, h: 300, n: 5, gap: 40, amp: 30, period: 520, sw: 16, color: 'var(--amarelo)', y0: 60 })}</div>
+  ${mosaico({ rows: 4, start: 0 })}
+  <div class="abs" style="inset:0;background:linear-gradient(100deg,rgba(10,10,11,.92) 0%,rgba(10,10,11,.75) 45%,rgba(10,10,11,.15) 80%)"></div>
   <div class="safe">
-    <img src="${BRAND}monograma.svg" style="height:70px">
-    <div class="abs" style="top:170px;left:0;width:860px">
-      <div style="font-size:72px;font-weight:600;line-height:1.05;letter-spacing:-.02em">Tudo começou num dia de ensaio, em</div>
-      <div class="num" style="font-size:190px;color:var(--amarelo);margin-top:34px">29 de<br>novembro</div>
-      <div style="font-size:72px;font-weight:600;color:var(--amarelo);margin-top:22px;letter-spacing:-.02em">de 2025.</div>
+    <img src="${BRAND}monograma.svg" style="height:64px">
+    <div class="abs" style="left:-8px;top:150px">
+      ${linha(w('Tudo começou', 112), w('num dia', 56, { wt: 400, dy: -46 }))}
+      ${linha(w('de ensaio,', 82, { wt: 400, dx: 140 }), w('em', 56, { wt: 300, dy: 10 }))}
+      ${linha(w('29', 440, { c: 'var(--amarelo)', dx: -10 }), w('de<br>novembro', 120, { c: 'var(--amarelo)', lh: .9, dy: -40 }))}
+      ${linha(w('de 2025.', 92, { c: 'var(--amarelo)', wt: 400, dx: 380, dy: -20 }))}
     </div>
-  </div>${tag('SF01 · beat 4 · foto: amostra do Drive')}`);
+  </div>${tag('SF01 · beat 4 · fileiras alternadas correm em sentidos opostos · fotos: amostras do Drive')}`);
 
-// SF02 — beat 14 — pergunta + número monumental (variações de amarelo usam ?y=)
-const sf02 = (am) => base(`
-  <div class="abs" style="inset:0;background:
-    repeating-linear-gradient(45deg,transparent 0 58px,rgba(10,10,11,.07) 58px 61px),
-    repeating-linear-gradient(-45deg,transparent 0 58px,rgba(10,10,11,.07) 58px 61px)"></div>
+// SF02 — beat 14 — pergunta + número: amarelo + colunas de fotos subindo/descendo
+frames['sf02-numero'] = base(`
+  ${colunas({ cols: 2, x: 1300, w: 300, h: 420, start: 2, angle: 6 })}
   <div class="safe" style="color:var(--preto)">
-    <div style="font-size:60px;font-weight:600;letter-spacing:-.02em">Quantos treinos a gente fez?</div>
-    <div class="abs" style="left:-22px;top:150px;display:flex;align-items:flex-end;gap:26px">
-      <div class="num" style="font-size:640px">72</div>
-      <div style="font-size:120px;font-weight:700;letter-spacing:-.04em;padding-bottom:24px">treinos.</div>
-    </div>
-    <div class="abs" style="left:0;bottom:0;font-size:56px;font-weight:500;letter-spacing:-.01em">Um ano inteiro de quadra.</div>
-  </div>
-  ${pose('surpreso', 'abs" style="right:40px;bottom:-30px;width:640px;height:640px')}
-  ${tag('SF02 · beat 14' + (am ? ' · ' + am : ''))}`,
-  { bg: am || 'var(--amarelo)', extraCss: am ? `:root{--amarelo:${am}}` : '' });
-frames['sf02-numero'] = sf02();
+    ${linha(w('Quantos', 120), w('treinos', 64, { wt: 400, dy: -50 }))}
+    ${linha(w('a gente fez?', 72, { wt: 400, dx: 110 }))}
+    <div class="abs" style="left:-30px;top:250px">${linha(w('72', 720, { mr: 10 }), w('treinos.', 110, { dy: -60 }))}</div>
+    <div class="abs" style="left:0;bottom:0">${linha(w('Um ano inteiro', 44, { wt: 400 }), w('de quadra.', 96, { dy: 8 }))}</div>
+  </div>${tag('SF02 · beat 14 · colunas sobem e descem em sentidos opostos')}`, 'var(--amarelo)');
 
-// SF03 — beat 23 — cascata de nomes da seletiva
-const nomes = ['Jessica', 'Brabo', 'Jasminy', 'Gleice', 'Juliana', 'Ana Alice', 'Karen', 'Laura'];
+// SF03 — beat 23 — nomes da seletiva com escalas irregulares, faixas de foto em cima e embaixo
 frames['sf03-nomes'] = base(`
-  <div class="safe">
-    <div style="display:flex;flex-wrap:wrap;gap:0 40px;align-items:baseline;width:1728px;margin-top:40px">
-      ${nomes.map((n, i) => {
-        const last = i === nomes.length - 1, pen = i === nomes.length - 2;
-        const cor = i % 3 === 0 ? 'var(--amarelo)' : i % 3 === 1 ? 'var(--off)' : 'var(--cinza)';
-        const sep = last ? '.' : pen ? '' : ',';
-        return `<span style="font-size:196px;font-weight:700;letter-spacing:-.045em;line-height:1.05;color:${cor}">${n}<span style="color:#4a4a50">${sep}</span></span>${pen ? '<span style="font-size:90px;font-weight:300;color:var(--cinza)">e</span>' : ''}`;
-      }).join('')}
-    </div>
-    <div class="abs" style="left:0;bottom:0;font-size:52px;font-weight:500;color:var(--off)">Muitas delas estão com a gente até hoje.</div>
+  ${mosaico({ rows: 1, w: 300, h: 190, gap: 16, angle: -3, top: -60, left: -300, width: 2600, start: 4 })}
+  ${mosaico({ rows: 1, w: 300, h: 190, gap: 16, angle: -3, top: 930, left: -460, width: 2600, start: 7, shift: 0.5 })}
+  <div class="abs" style="left:96px;top:200px;width:1760px">
+    ${linha(w('Jessica,', 170, { c: 'var(--amarelo)' }), w('Brabo,', 96, { dy: -60 }), w('Jasminy,', 210, { c: 'var(--off)' }))}
+    ${linha(w('Gleice,', 110, { dx: 90, c: 'var(--cinza)' }), w('Juliana,', 190, { dx: 20, c: 'var(--amarelo)' }), w('Ana Alice,', 90, { dy: -70, dx: 40 }))}
+    ${linha(w('Karen', 150, { c: 'var(--off)' }), w('e', 70, { wt: 300, c: 'var(--cinza)' }), w('Laura.', 230, { c: 'var(--amarelo)' }))}
   </div>
-  ${pose('espiando', 'abs" style="right:60px;bottom:-20px;width:420px;height:420px')}
-  ${tag('SF03 · beat 23')}`);
+  <div class="abs" style="right:96px;top:820px;font-size:40px;font-weight:400;background:var(--preto);padding:6px 14px;border-radius:8px">Muitas delas estão com a gente até hoje.</div>
+  ${tag('SF03 · beat 23 · faixas de cima e de baixo em sentidos opostos')}`);
 
-// SF04 — beat 34 — placar 10 · 5 · 9 sobre linhas de quadra
-const card = (n, label, bg, fg, h, extra = '') => `
-  <div style="position:relative;width:520px;height:${h}px;background:${bg};border-radius:28px;color:${fg};padding:40px 44px;display:flex;flex-direction:column;justify-content:flex-end">
-    ${extra}
-    <div class="num" style="font-size:300px">${n}</div>
-    <div style="font-size:54px;font-weight:600;margin-top:22px;letter-spacing:-.02em">${label}</div>
-  </div>`;
+// SF04 — beat 34 — placar com escalas irregulares sobre mosaico
 frames['sf04-placar'] = base(`
-  <svg class="abs" style="inset:0" width="1920" height="1080">
-    <g fill="none" stroke="rgba(244,244,242,.10)" stroke-width="6">
-      <rect x="160" y="130" width="1600" height="900"/><line x1="960" y1="130" x2="960" y2="1030"/>
-      <line x1="693" y1="130" x2="693" y2="1030"/><line x1="1227" y1="130" x2="1227" y2="1030"/>
-    </g></svg>
+  ${mosaico({ rows: 4, start: 3, angle: 8 })}
+  <div class="abs" style="inset:0;background:rgba(10,10,11,.74)"></div>
   <div class="safe">
-    <div style="font-size:64px;font-weight:600;letter-spacing:-.02em">E o resultado?</div>
-    <div class="abs" style="left:0;right:0;bottom:0;display:flex;gap:44px;align-items:flex-end;justify-content:center">
-      ${card('10', 'vitórias,', 'var(--amarelo)', 'var(--preto)', 800,
-        `<div style="position:absolute;right:-30px;top:-10px;width:380px;height:380px">${poses['saltando-ataque']}</div>`)}
-      ${card('5', 'empates e', 'var(--off)', 'var(--preto)', 560)}
-      ${card('9', 'derrotas.', '#2A2A30', 'var(--off)', 640)}
+    ${linha(w('E o', 60, { wt: 400 }), w('resultado?', 110))}
+    <div class="abs" style="left:-10px;top:190px">
+      ${linha(w('10', 560, { c: 'var(--amarelo)', mr: 20 }))}
+      ${linha(w('vitórias,', 120, { c: 'var(--amarelo)', dx: 40, dy: -10 }))}
     </div>
-  </div>${tag('SF04 · beat 34 · texto do beat: "10 vitórias, 5 empates e 9 derrotas."')}`, { bg: 'var(--grafite)' });
+    <div class="abs" style="left:1120px;top:170px">${linha(w('5', 300, { mr: 26 }), w('empates e', 64, { wt: 400, dy: -30 }))}</div>
+    <div class="abs" style="left:1040px;top:560px">${linha(w('9', 400, { c: 'var(--cinza)', mr: 26 }), w('derrotas.', 90, { c: 'var(--cinza)', dy: -40 }))}</div>
+  </div>${tag('SF04 · beat 34 · "10 vitórias, 5 empates e 9 derrotas."')}`, 'var(--grafite)');
 
-// SF05 — beats 30–32 — Echo TV, barras proporcionais
-const barra = (n, label, max, cor) => `
-  <div style="display:flex;align-items:center;gap:40px;height:210px">
-    <div class="num" style="width:300px;text-align:right;font-size:220px;color:${cor}">${n}</div>
-    <div style="flex:1">
-      <div style="font-size:46px;font-weight:600;margin-bottom:18px;letter-spacing:-.01em">${label}</div>
-      <div style="height:44px;border-radius:22px;background:#222227;overflow:hidden">
-        <div style="height:100%;width:${Math.max(3, (n / max) * 100)}%;background:${cor};border-radius:22px"></div></div>
-    </div>
-  </div>`;
+// SF05 — beats 29–32 — Echo TV: mosaico como parede de vídeos + 47 monumental
+const play = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" style="vertical-align:middle"><rect width="64" height="64" rx="16" fill="#FFD500"/><path d="M25 19 L47 32 L25 45Z" fill="#0A0A0B"/></svg>`;
 frames['sf05-echotv'] = base(`
+  ${mosaico({ rows: 5, w: 380, h: 214, gap: 18, angle: 0, top: -40, left: -120, width: 2300, start: 1 })}
+  <div class="abs" style="left:0;top:0;width:1200px;height:1080px;background:linear-gradient(90deg,rgba(10,10,11,.95) 55%,rgba(10,10,11,0))"></div>
   <div class="safe">
-    <div style="display:flex;align-items:center;gap:26px">
-      <svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="var(--amarelo)"/><path d="M25 19 L47 32 L25 45Z" fill="#0A0A0B"/></svg>
-      <div style="font-size:58px;font-weight:600;letter-spacing:-.02em">E no canal, a gente registrou tudo.</div>
-    </div>
-    <div class="abs" style="left:0;right:40px;top:230px">
-      ${barra(47, 'Treinos registrados', 47, 'var(--amarelo)')}
-      ${barra(14, 'Amistosos registrados', 47, 'var(--off)')}
-      ${barra(2, 'Jogos de torneio registrados', 47, 'var(--cinza)')}
-    </div>
-  </div>${tag('SF05 · beats 29–32 (no vídeo, uma barra por tela)')}`);
+    ${linha(play(56), w('E no canal,', 64, { wt: 400, dx: 20 }), w('a gente registrou', 46, { wt: 300, dy: -24 }))}
+    ${linha(w('tudo.', 130, { dx: 240 }))}
+    <div class="abs" style="left:-14px;top:300px">${linha(w('47', 520, { c: 'var(--amarelo)', mr: 30 }))}</div>
+    <div class="abs" style="left:0;top:780px">${linha(w('Treinos', 96), w('registrados', 56, { wt: 400, dy: -36 }))}</div>
+  </div>${tag('SF05 · beat 30 (14 e 2 seguem o mesmo molde, uma tela cada) · fileiras em sentidos opostos')}`);
 
-// SF06 — beats 59–60 — encerramento
+// SF06 — beats 59–60 — final: mosaico colorido + bloco amarelo
 frames['sf06-final'] = base(`
-  <div class="abs" style="left:0;top:0;width:820px;height:1080px;overflow:hidden">
-    <img src="${FOTOS}comemoracao.jpg" style="height:1080px;margin-left:-700px;filter:grayscale(1) contrast(1.05)">
-    <div class="abs" style="inset:0;background:linear-gradient(270deg,#0A0A0B 0%,rgba(10,10,11,0) 35%)"></div>
+  ${mosaico({ rows: 4, start: 5, angle: -8 })}
+  <div class="abs" style="left:96px;top:120px;width:1180px;height:840px;background:var(--amarelo);border-radius:36px;color:var(--preto);padding:60px 70px">
+    ${linha(w('2027', 400, { mr: 0 }))}
+    ${linha(w('começa', 80, { wt: 400, dy: -10 }), w('agora.', 150, { dy: 0 }))}
+    <div style="margin-top:70px">${linha(w('Vaga aberta.', 54, { wt: 400 }), w('Até 2027,', 54, { wt: 400 }), w('Echo.', 110, { dy: 6 }))}</div>
   </div>
-  <div class="abs" style="left:0;top:-70px;width:820px">${ondas({ w: 820, h: 260, n: 5, gap: 38, amp: 26, period: 460, sw: 14, color: 'var(--amarelo)', y0: 60 })}</div>
-  <div class="safe">
-    <div class="abs" style="left:820px;top:120px;width:960px">
-      <div class="num" style="font-size:300px;color:var(--amarelo)">2027</div>
-      <div style="font-size:120px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:20px">começa agora.</div>
-      <div style="font-size:52px;font-weight:500;color:var(--cinza);margin-top:120px;line-height:1.25">Vaga aberta.<br><span style="color:var(--off)">Até 2027, Echo.</span></div>
-    </div>
-    <img class="abs" src="${BRAND}escudo.svg" style="right:0;bottom:0;height:200px">
-  </div>
-  <div class="abs" style="left:820px;bottom:0;width:240px;height:240px;background:var(--amarelo);border-radius:120px 120px 0 0;overflow:hidden">
-    <div style="width:240px;height:240px;margin-top:10px">${poses.acenando}</div></div>
-  ${tag('SF06 · beats 59–60 · foto: amostra do Drive')}`);
+  <img class="abs" src="${BRAND}escudo.svg" style="right:96px;bottom:54px;height:190px;background:#0A0A0B;border-radius:50%;padding:10px">
+  ${tag('SF06 · beats 59–60 · fotos: amostras do Drive')}`);
 
 for (const [k, v] of Object.entries(frames)) fs.writeFileSync(path.join(OUT, k + '.html'), v);
-for (const am of ['#FFB600', '#FFD500', '#FBC23B'])
-  fs.writeFileSync(path.join(OUT, `sf02-amarelo-${am.slice(1)}.html`), sf02(am));
-console.log(fs.readdirSync(OUT).join('\n'));
+console.log(Object.keys(frames).join('\n'));

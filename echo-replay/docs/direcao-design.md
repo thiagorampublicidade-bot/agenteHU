@@ -20,7 +20,7 @@ Pedido do cliente (21/12/2026): estilo Spotify Wrapped. Números dinâmicos, ele
 | Ondas | Faixas do uniforme | Fundo vibrante, reverberação dos números |
 | "ECHO" repetido | Bandeira | Paredes tipográficas, transições |
 | Arcos do monograma | Marca | Pulso entre capítulos |
-| Gato preto | Mascote oficial | Personagem-guia (ver abaixo) |
+| Gato preto | Mascote oficial | Removido do vídeo |
 
 ## Mecânicas estilo Wrapped aplicadas ao roteiro
 
@@ -34,23 +34,12 @@ Pedido do cliente (21/12/2026): estilo Spotify Wrapped. Números dinâmicos, ele
 
 ## Mascote
 
-Arquivo oficial: `materiais/marca/MASCOTE_GATOS.ai` (silhueta sentada, olhos âmbar).
-- **Opção 1:** animação recortada do arquivo atual (piscar, rabo, orelha, pequenos saltos e espiadas na borda da tela). Sem alterar o desenho.
-- **Opção 2:** novas poses no mesmo traço (saltando, cortando a bola, segurando o troféu). Exige autorização, por ser extensão de ativo da marca.
+**Removido do vídeo** por decisão do cliente (21/12/2026). Ver `docs/decisoes.md`.
 
-### Decisão (21/12/2026): opção 2 aprovada
+## Direção v2 (vigente)
 
-Poses propostas, por capítulo do roteiro:
-
-| Pose | Capítulo | Ação |
-|---|---|---|
-| Sentado, olhando por cima do ombro | Introdução / encerramento | Pose oficial existente |
-| Espiando pela borda | Antes de cada pergunta | Só cabeça e patas aparecem |
-| Surpreso (pelo eriçado, olhos arregalados) | Revelação dos números | Reage a 72, 144, 24 |
-| Saltando para o ataque | Treinos / Competição | Corta a bola, que vira transição |
-| Deitado sobre a bola | Estrutura (6 bolas novas) | Brinca com a bola |
-| Segurando o troféu | Conquistas | Momento do primeiro troféu |
-| De óculos/headset, "analista" | 2027: setor de desempenho | Leve humor |
-| Acenando com o rabo | "Vaga aberta. Até 2027" | Despedida |
-
-Regras: manter silhueta chapada em preto, olhos âmbar, sem contorno, sem gradiente, sem expressão humana exagerada.
+- **Mosaico de fotos:** quadros com cantos arredondados preenchem a tela, inclinados de -8° a 8°. Fileiras (ou colunas) alternadas correm em sentidos opostos.
+- **Fotos sempre coloridas.** Quando houver texto por cima, escurecer com uma camada preta parcial.
+- **Tipografia irregular:** a mesma frase mistura tamanhos de 40 a 720 px e pesos de 300 a 700, com linhas deslocadas e palavras pequenas encaixadas no alto das grandes. Os números ficam sempre monumentais.
+- **Fundos:** preto, grafite ou amarelo chapado. O bloco amarelo aparece sobre o mosaico nas telas de fechamento.
+- Gerador dos frames: `design/build-frames.js`.
