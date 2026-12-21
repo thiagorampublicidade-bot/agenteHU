@@ -115,3 +115,7 @@ Direção geral v6 aprovada e preservada (paleta, lambe-lambe, fotos naturais, t
 - **Ransom note** continua proibido: as palavras ficam em uma única faixa e numa só cor.
 - **Saem do sistema:** Fraunces, Unbounded e Permanent Marker.
 - **Animação prevista** (fase Remotion): revelação de traço para o gestual, máscara para o lettering, entrada em bloco para o estrutural. A composição fica estável durante a leitura.
+
+### v7.1 — ajustes do cliente
+- "Quantos" e "a gente fez" deixam o lettering/gestual e passam para o estrutural forte: Anybody 900, expandida (wdth 128) em "Quantos" e condensada (wdth 78) em "a gente fez".
+- **Regra nova: nenhuma imagem dentro de fontes.** O 72 virou número sólido amarelo, e a foto foi para um papel com fita ao lado. O "?" voltou a ter ponto de tinta (a foto saiu). No 10, a foto foi afastada para não aparecer pelo miolo do "0".

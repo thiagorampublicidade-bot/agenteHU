@@ -43,12 +43,11 @@ const fr = {};
 // ===== SF01 — pergunta · intensidade média =====
 fr['01-pergunta'] = base(`
   ${M.papel({ x: -40, y: -40, w: 1140, h: 540, cor: C.amarelo, rot: -1.6, seed: 3, lados: 'db', amp: 16,
-    conteudo: `<div class="a n" style="left:118px;top:252px;${T.let};font-size:184px;letter-spacing:.005em;color:${C.preto};filter:url(#organico)">${L('Quantos', { 0: { s: 1.12, r: -3, dy: 6, mx: 4 }, 3: { s: 1.08, dy: -4 }, 5: { s: .94, r: 2, dy: 2 } })}</div>` })}
+    conteudo: `<div class="a n" style="left:112px;top:270px;${T.any(900, 128)};font-size:150px;letter-spacing:-.035em;color:${C.preto};filter:url(#organico)">${L('Quantos', { 0: { s: 1.08, dy: 4 } })}</div>` })}
   <div class="a n" style="left:110px;top:560px;${T.big(900)};font-size:330px;letter-spacing:.01em;color:${C.off};filter:url(#organico)">${L('treinos', { 0: { s: 1.08, dy: -2 }, 2: { st: 'font-weight:780' }, 4: { st: 'font-weight:800' }, 5: { sx: 1.1, mx: 8 }, 6: { fx: 'seco' } })}</div>
   ${svg(M.pincelSuporte({ x: 640, y: 880, w: 560, h: 120, seed: 5, rot: -2 }))}
-  <div class="a n" style="left:696px;top:886px;${T.ges};font-size:96px;line-height:1;color:${C.preto};transform:rotate(-3deg)">a gente fez</div>
+  <div class="a n" style="left:684px;top:900px;${T.any(900, 78)};font-size:90px;letter-spacing:-.01em;color:${C.preto};transform:rotate(-2deg);filter:url(#organico)">a gente fez</div>
   <div class="a n" style="left:1370px;top:150px;${T.let};font-size:760px;color:${C.amarelo};transform:rotate(3deg);filter:url(#organico)">?</div>
-  <div class="foto" style="left:1384px;top:676px;width:176px;height:176px;border-radius:50%;background-image:url(${F('levantamento')});background-position:center 28%;outline:10px solid ${C.preto}"></div>
   ${svg(M.ondasMao({ cx: 1472, cy: 764, r0: 124, passo: 44, n: 4, seed: 4, cor: C.amarelo, sw: 3, amp: 4 }) +
     M.seta({ x1: 1225, y1: 940, x2: 1350, y2: 830, curva: 60, cor: C.off, sw: 6 }) + M.xis({ cx: 1760, cy: 500, s: 26, seed: 2, cor: C.off, sw: 9 }))}
 `, C.preto);
@@ -59,9 +58,11 @@ const num72 = (extra) => `<div class="a n" style="left:150px;top:280px;${T.any(9
 fr['02-72'] = base(`
   ${M.papel({ x: 80, y: 56, w: 1700, h: 100, cor: C.amarelo, rot: -.6, seed: 15, lados: 'db', amp: 9,
     conteudo: `<svg class="a" style="left:0;top:0" width="1700" height="100">${t72.svg}</svg>` })}
-  ${num72(`color:transparent;-webkit-text-stroke:3px ${C.amarelo};transform:translate(22px,12px) rotate(1.2deg);filter:url(#marcador)`)}
-  ${num72(`color:transparent;-webkit-text-stroke:2px ${C.off};transform:translate(-14px,20px) rotate(-.8deg);opacity:.45;filter:url(#marcador)`)}
-  ${num72(`background:url(${F('comemoracao')}) 42% 40%/cover;-webkit-background-clip:text;background-clip:text;color:transparent`)}
+  ${M.papel({ x: 1150, y: 190, w: 650, h: 540, cor: C.off, rot: 3, seed: 27, lados: 'td', amp: 9, tom: 'claro',
+    conteudo: `<div class="foto" style="left:24px;top:24px;width:602px;height:492px;background-image:url(${F('comemoracao')});background-position:62% 42%"></div>` })}
+  ${M.fita({ x: 1390, y: 168, w: 200, rot: -4, seed: 71 })}
+  ${num72(`color:transparent;-webkit-text-stroke:3px ${C.off};transform:translate(-16px,22px) rotate(-.8deg);opacity:.5;filter:url(#marcador)`)}
+  ${num72(`color:${C.amarelo};filter:url(#tinta)`)}
   ${M.papel({ x: 1210, y: 800, w: 600, h: 200, cor: C.off, rot: -3, seed: 22, lados: 'de', amp: 12, tom: 'claro',
     conteudo: `<div class="a n" style="left:44px;top:30px;${T.big(800)};font-size:176px;letter-spacing:.01em;color:${C.preto};filter:url(#organico)">${L('treinos.', { 0: { st: 'font-weight:900', s: 1.06 }, 3: { st: 'font-weight:900' }, 5: { st: 'font-weight:900', sx: 1.14, r: -3, dy: 3, mx: 6 }, 6: { st: 'font-weight:900', fx: 'seco' } })}</div>` })}
 `, C.preto);
@@ -70,8 +71,8 @@ fr['02-72'] = base(`
 fr['03-10'] = base(`
   ${svg(M.pinceladas({ cx: 1290, cy: 500, n: 26, r0: 540, r1: 1120, seed: 5, cor: C.preto }) +
     M.estrelaTorta({ cx: 1290, cy: 500, R: 620, r: 440, n: 13, seed: 9, cor: C.off, rot: .2 }))}
-  <div class="foto" style="left:1000px;top:210px;width:600px;height:520px;border-radius:46% 54% 41% 59%/55% 43% 57% 45%;background-image:url(${F('comemoracao')});background-position:68% 42%"></div>
-  ${svg(M.circuloMao({ cx: 1300, cy: 470, rx: 330, ry: 290, voltas: 1.15, seed: 6, cor: C.preto, sw: 8 }) +
+  <div class="foto" style="left:1330px;top:230px;width:500px;height:470px;border-radius:46% 54% 41% 59%/55% 43% 57% 45%;background-image:url(${F('comemoracao')});background-position:68% 42%"></div>
+  ${svg(M.circuloMao({ cx: 1580, cy: 465, rx: 280, ry: 262, voltas: 1.15, seed: 6, cor: C.preto, sw: 8 }) +
     M.asteriscoMao({ cx: 1790, cy: 140, s: 56, seed: 2, cor: C.preto, sw: 15 }) + M.xis({ cx: 900, cy: 120, s: 26, seed: 3, cor: C.preto, sw: 10 }) +
     M.respingos({ cx: 820, cy: 760, n: 16, raio: 110, seed: 7, cor: C.preto }) + M.estrelaTorta({ cx: 1770, cy: 860, R: 64, r: 30, n: 7, seed: 4, cor: C.preto }))}
   <div class="a n" style="left:80px;top:110px;${T.any(900, 128)};font-size:820px;letter-spacing:-.05em;color:${C.preto};filter:url(#gasto)">10</div>
