@@ -37,3 +37,20 @@ Pedido do cliente (21/12/2026): estilo Spotify Wrapped. Números dinâmicos, ele
 Arquivo oficial: `materiais/marca/MASCOTE_GATOS.ai` (silhueta sentada, olhos âmbar).
 - **Opção 1:** animação recortada do arquivo atual (piscar, rabo, orelha, pequenos saltos e espiadas na borda da tela). Sem alterar o desenho.
 - **Opção 2:** novas poses no mesmo traço (saltando, cortando a bola, segurando o troféu). Exige autorização, por ser extensão de ativo da marca.
+
+### Decisão (21/12/2026): opção 2 aprovada
+
+Poses propostas, por capítulo do roteiro:
+
+| Pose | Capítulo | Ação |
+|---|---|---|
+| Sentado, olhando por cima do ombro | Introdução / encerramento | Pose oficial existente |
+| Espiando pela borda | Antes de cada pergunta | Só cabeça e patas aparecem |
+| Surpreso (pelo eriçado, olhos arregalados) | Revelação dos números | Reage a 72, 144, 24 |
+| Saltando para o ataque | Treinos / Competição | Corta a bola, que vira transição |
+| Deitado sobre a bola | Estrutura (6 bolas novas) | Brinca com a bola |
+| Segurando o troféu | Conquistas | Momento do primeiro troféu |
+| De óculos/headset, "analista" | 2027: setor de desempenho | Leve humor |
+| Acenando com o rabo | "Vaga aberta. Até 2027" | Despedida |
+
+Regras: manter silhueta chapada em preto, olhos âmbar, sem contorno, sem gradiente, sem expressão humana exagerada.

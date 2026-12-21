@@ -14,6 +14,7 @@
 | 2026-12-21 | Não iniciar produção nem render até o design ser definido em conjunto | Cliente |
 | 2026-12-21 | Sem narração: o roteiro inteiro aparece como texto na tela, com música | Cliente |
 | 2026-12-21 | Estilo Spotify Wrapped: números dinâmicos, motion graphics, elementos de vôlei e mascote. Direção em `docs/direcao-design.md` | Cliente |
+| 2026-12-21 | Mascote: autorizada a criação de novas poses no mesmo traço do arquivo oficial (silhueta preta, olhos âmbar). Cada pose precisa de aprovação antes de entrar no vídeo | Cliente |
 
 ## Decisões técnicas propostas (valem salvo objeção)
 
