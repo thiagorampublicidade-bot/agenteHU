@@ -7,7 +7,7 @@ const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t =
 const filtros = `<svg width="0" height="0" style="position:absolute"><defs>
 <filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">
   <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="n"/>
-  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -12 9.2" result="furos"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14 11.8" result="furos"/>
   <feComposite in="SourceGraphic" in2="furos" operator="in" result="s"/>
   <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3" result="d"/>
   <feDisplacementMap in="s" in2="d" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -15,7 +15,7 @@ const filtros = `<svg width="0" height="0" style="position:absolute"><defs>
   <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="11" result="n"/>
   <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="5" result="m"/>
   <feComposite in="n" in2="m" operator="arithmetic" k2="1" k3="1.1" result="nm"/>
-  <feColorMatrix in="nm" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 0 0 0 7.6" result="furos"/>
+  <feColorMatrix in="nm" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 0 0 0 8.1" result="furos"/>
   <feComposite in="SourceGraphic" in2="furos" operator="in" result="s"/>
   <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="d"/>
   <feDisplacementMap in="s" in2="d" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -43,8 +43,8 @@ const filtros = `<svg width="0" height="0" style="position:absolute"><defs>
 // ---- camada 1 e 2: papel geral + noise fino (fixos) ----
 const papelGeral = (op = 1) => `<svg style="position:absolute;inset:0;pointer-events:none;opacity:${op}" width="1920" height="1080">
 <filter id="pg"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.45" numOctaves="2" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.18"/></filter>
-<filter id="nf"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="1"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.25"/></filter>
-<filter id="nb"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="6"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 -.2"/></filter>
+<filter id="nf"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="1"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .48 -.18"/></filter>
+<filter id="nb"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="6"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 -.14"/></filter>
 <rect width="1920" height="1080" filter="url(#pg)" style="mix-blend-mode:overlay"/>
 <rect width="1920" height="1080" filter="url(#nf)"/><rect width="1920" height="1080" filter="url(#nb)"/></svg>`;
 
@@ -52,25 +52,29 @@ const papelGeral = (op = 1) => `<svg style="position:absolute;inset:0;pointer-ev
 const dataUri = (svg) => `url(data:image/svg+xml,${encodeURIComponent(svg.replace(/%23/g, '#')).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29')})`;
 // textura própria de uma superfície (data-URI), para cada papel ter a sua
 const texturaPapel = (seed, tom = 'escuro') => {
-  const v = tom === 'escuro' ? '1' : '0';
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='${seed}'/><feColorMatrix type='matrix' values='0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 .32 -.13'/></filter><rect width='600' height='600' filter='url(%23f)'/></svg>`;
+  const v = tom === 'escuro' ? '1' : '0'; const al = tom === 'escuro' ? '.2 -.09' : '.16 -.07';
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='${seed}'/><feColorMatrix type='matrix' values='0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 ${al}'/></filter><rect width='600' height='600' filter='url(%23f)'/></svg>`;
   return dataUri(svg);
 };
 // mancha de densidade (preto/amarelo com variação de tinta)
 const densidade = (seed, tom = 'escuro') => {
   const v = tom === 'escuro' ? '1' : '0';
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3' seed='${seed}'/><feColorMatrix type='matrix' values='0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 .15 -.06'/></filter><rect width='900' height='900' filter='url(%23f)'/></svg>`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3' seed='${seed}'/><feColorMatrix type='matrix' values='0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 .1 -.04'/></filter><rect width='900' height='900' filter='url(%23f)'/></svg>`;
   return dataUri(svg);
 };
 
-// polígono rasgado (clip-path) para um retângulo w×h; lados = 'tdbe' (topo, direita, base, esquerda)
-const rasgado = (w, h, lados = 'tdbe', seed = 1, amp = 10, passo = 14) => {
-  const r = rng(seed), pts = [];
-  const j = (lado) => (lados.includes(lado) ? (r() * amp * (r() < .12 ? 2.4 : 1)) : 0);
-  for (let x = 0; x <= w; x += passo) pts.push([x, j('t')]);
-  for (let y = 0; y <= h; y += passo) pts.push([w - j('d'), y]);
-  for (let x = w; x >= 0; x -= passo) pts.push([x, h - j('b')]);
-  for (let y = h; y >= 0; y -= passo) pts.push([j('e'), y]);
+// polígono de borda natural (clip-path) para w×h; lados = 'tdbe' rasgados, os demais ficam cortados (retos)
+// rasgo = ondulação suave (ruído de baixa frequência) + fibras finas ocasionais
+const ruido1d = (seed) => { const g = rng(seed); const ph = [g() * 6.28, g() * 6.28, g() * 6.28]; const fr = [0.011 + g() * .006, 0.031 + g() * .01, 0.083 + g() * .02];
+  return (t) => .55 * Math.sin(t * fr[0] + ph[0]) + .3 * Math.sin(t * fr[1] + ph[1]) + .15 * Math.sin(t * fr[2] + ph[2]); };
+const rasgado = (w, h, lados = 'tdbe', seed = 1, amp = 10, passo = 6) => {
+  const g = rng(seed + 900); const pts = [];
+  const borda = (lado, sd) => { const n = ruido1d(seed * 7 + sd); return (t) => lados.includes(lado) ? Math.max(0, amp * (.55 + .45 * n(t)) + (g() < .18 ? g() * amp * .35 : 0)) : 0; };
+  const T = borda('t', 1), D = borda('d', 2), B = borda('b', 3), E = borda('e', 4);
+  for (let x = 0; x <= w; x += passo) pts.push([x, T(x)]);
+  for (let y = 0; y <= h; y += passo) pts.push([w - D(y), y]);
+  for (let x = w; x >= 0; x -= passo) pts.push([x, h - B(x)]);
+  for (let y = h; y >= 0; y -= passo) pts.push([E(y), y]);
   return `polygon(${pts.map(([x, y]) => `${(x / w * 100).toFixed(2)}% ${(y / h * 100).toFixed(2)}%`).join(',')})`;
 };
 
@@ -117,4 +121,13 @@ const tally = ({ x, y, h, n, gap = 15, grupoGap = 26, seed = 1, cor = C.preto, s
 // retícula sobre foto
 const reticula = (tam = 7, cor = 'rgba(10,10,11,.55)') => `radial-gradient(circle at center,${cor} 32%,transparent 36%) 0 0/${tam}px ${tam}px`;
 
-module.exports = { C, rng, filtros, papelGeral, texturaPapel, densidade, rasgado, papel, circuloMao, ondasMao, seta, sublinhado, estrelaTorta, pinceladas, asteriscoMao, tally, reticula };
+// pincelada larga que serve de suporte para uma palavra (bordas secas nas pontas)
+const pincelSuporte = ({ x, y, w, h, seed = 1, cor = C.amarelo, rot = 0 }) => { const g = rng(seed); let o = ''; const n = 7;
+  for (let i = 0; i < n; i++) { const yy = y + (i + .5) * h / n + (g() - .5) * 6; const x0 = x + g() * 30, x1 = x + w - g() * 40;
+    o += `<path d="M${x0.toFixed(1)},${yy.toFixed(1)} C${(x0 + w * .3).toFixed(1)},${(yy + (g() - .5) * 10).toFixed(1)} ${(x1 - w * .3).toFixed(1)},${(yy + (g() - .5) * 10).toFixed(1)} ${x1.toFixed(1)},${(yy + (g() - .5) * 8).toFixed(1)}" stroke="${cor}" stroke-width="${(h / n * 1.7).toFixed(1)}" stroke-linecap="round" fill="none"/>`; }
+  return `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})" filter="url(#gasto)">${o}</g>`; };
+const respingos = ({ cx, cy, n = 14, raio = 120, seed = 1, cor = C.preto }) => { const g = rng(seed); let o = ''; for (let i = 0; i < n; i++) { const a = g() * 6.28, d = Math.pow(g(), 1.6) * raio, r = 2 + Math.pow(g(), 3) * 16; o += `<circle cx="${(cx + d * Math.cos(a)).toFixed(1)}" cy="${(cy + d * Math.sin(a)).toFixed(1)}" r="${r.toFixed(1)}" fill="${cor}"/>`; } return `<g filter="url(#borda)">${o}</g>`; };
+const xis = ({ cx, cy, s = 40, seed = 1, cor = C.amarelo, sw = 12 }) => { const g = rng(seed); const j = () => (g() - .5) * s * .25; return `<path d="M${cx - s + j()},${cy - s + j()} L${cx + s + j()},${cy + s + j()} M${cx + s + j()},${cy - s * .9 + j()} L${cx - s * .9 + j()},${cy + s + j()}" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" fill="none" filter="url(#marcador)"/>`; };
+const fita = ({ x, y, w, h = 46, rot = 0, seed = 1, op = .82 }) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg);background:${texturaPapel(seed, 'claro')},rgba(244,244,242,${op});clip-path:${rasgado(w, h, 'de', seed, 6, 4)}"></div>`;
+
+module.exports = { pincelSuporte, respingos, xis, fita, C, rng, filtros, papelGeral, texturaPapel, densidade, rasgado, papel, circuloMao, ondasMao, seta, sublinhado, estrelaTorta, pinceladas, asteriscoMao, tally, reticula };

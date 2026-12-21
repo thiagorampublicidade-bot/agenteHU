@@ -84,3 +84,18 @@ Ver o briefing inicial: manual de marca, fontes, dados do ano, materiais audiovi
   Todas as texturas têm semente fixa: não piscam na animação.
 - Os 72 treinos viram marcas de contagem em grupos de cinco (exatamente 72). Os 47 registros viram uma folha de contato com 47 quadros numerados.
 - Os styleframes são entregues sem códigos de depuração nem avisos de foto provisória. As fotos seguem como marcação (amostras do Drive) até chegarem as definitivas e as miniaturas reais do Echo TV.
+
+## 2026-12-21 — Styleframes v6 (refinamento editorial, tipográfico e fotográfico)
+- **Escala:** a tipografia e os números foram reduzidos de 10% a 20%, com respiro redistribuído frame a frame.
+- **Sistema tipográfico em 3 níveis:**
+  - N1 estrutural: Anybody (largura variável) e Big Shoulders Display.
+  - N2 experimental: Unbounded (expandida), Big Shoulders ultra condensada e Fraunces (serifa pesada, uso pontual).
+  - N3 gestual: Permanent Marker, só em gestos. Ela não tem minúsculas, então o "e" do beat 34 usa Fraunces itálica fina.
+  - Cada composição tem no máximo um caractere especial: o "Q" de Quantos e o "ó" de vitórias em Fraunces.
+- **Letras recortadas individualmente estão proibidas.** Toda palavra fica numa faixa única ou numa pincelada.
+- **Fotos sempre em cores naturais.** Acabaram duotone, retícula e fotocópia como padrão. Os elementos gráficos seguem só na paleta oficial.
+- **Materialidade:** o noise caiu cerca de 30%, os pretos ficaram mais profundos e os brancos mais limpos. As bordas agora são rasgos naturais (ondulação suave), e alguns papéis ficam cortados retos para dar contraste.
+- **Gestos novos:** pincelada como suporte de palavra, respingos, X a marcador e fita adesiva, inspirados nas referências do cliente (cartaz "Sábado" e "Change the rules").
+- **Intensidades:** alta no 10, média na pergunta, no 72, no 5 e no 47, baixa no 9.
+- **Folha de contato:** 47 quadros exatos. As 10 amostras aparecem uma vez cada e os outros 37 quadros são marcadores técnicos neutros, sem inventar registros.
+- Fontes novas em `materiais/fontes/` (OFL): Big Shoulders Display, Unbounded e Fraunces.
