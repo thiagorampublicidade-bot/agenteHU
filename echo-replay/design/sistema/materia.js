@@ -1,6 +1,6 @@
 // Materialidade analógica — papel, tinta, rasgos, gestos. Tudo determinístico (seed fixa):
 // a mesma textura em todos os renders, sem flicker quando animado.
-const C = { preto: '#0A0A0B', amarelo: '#FFD500', off: '#F4F4F2', papel: '#EDEAE2', cinza: '#AEAEB3' };
+const C = { preto: '#0A0A0B', amarelo: '#FFD500', off: '#F4F4F2', papel: '#EDEAE2', cinza: '#AEAEB3', grafite: '#1A1A1E' };
 const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 // ---- filtros SVG (camadas 3, 4 e 5) ----
@@ -159,7 +159,7 @@ const fita = ({ x, y, w, h = 46, rot = 0, seed = 1, op = .82 }) => `<div style="
 
 // ---- rabiscos de marcador (v7.2, referência "Markers kit") ----
 const traco = (d, cor, sw, extra = '') => { const k = (sw * .28).toFixed(1);
-  return `<g filter="url(#marcadorSeco)"><path d="${d}" fill="none" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`
+  return `<g filter="url(#marcadorSeco)"><path d="${d}" ${extra.includes('fill=') ? '' : 'fill="none"'} stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`
     + `<path d="${d}" fill="none" stroke="${cor}" stroke-width="${(sw * .5).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${sw * 9} ${sw * .8} ${sw * 4} ${sw * 1.4}" transform="translate(${k} -${k})"/></g>`; };
 const jit = (g, a) => (g() - .5) * a;
 // coroa rabiscada (contorno + 3 bolinhas)
@@ -197,4 +197,22 @@ const pincelada = ({ x, y, w, seed = 1, cor = C.preto, sw = 18, rot = 0 }) => { 
     o += traco(`M${x0.toFixed(1)},${yy.toFixed(1)} C${(x0 + w * .35).toFixed(1)},${(yy - 6 + jit(g, 10)).toFixed(1)} ${(x1 - w * .3).toFixed(1)},${(yy + jit(g, 10)).toFixed(1)} ${x1.toFixed(1)},${(yy - 4 + jit(g, 8)).toFixed(1)}`, cor, sw * (.7 + g() * .4)); }
   return `<g transform="rotate(${rot} ${x + w / 2} ${y})">${o}</g>`; };
 
-module.exports = { estouro, pincelada, coroa, raio, zigue, rabisco, faiscas, brilho, pincelSuporte, respingos, xis, fita, C, rng, filtros, papelGeral, texturaPapel, densidade, rasgado, papel, circuloMao, ondasMao, seta, sublinhado, estrelaTorta, pinceladas, asteriscoMao, tally, reticula };
+// ---- scrapbook (v9) ----
+// polaroid: moldura off-white com textura, margem inferior maior, foto em cores naturais, sombra mínima
+const polaroid = ({ x, y, w, h, foto, pos = 'center', rot = 0, seed = 1, m = 14, mb = 46, fita = null }) => {
+  const W = w + m * 2, H = h + m + mb;
+  const tape = fita ? `<div style="position:absolute;left:${fita.x ?? W / 2 - 60}px;top:-18px;width:${fita.w ?? 120}px;height:38px;transform:rotate(${fita.rot ?? -3}deg);background:${texturaPapel(seed + 7, 'claro')},rgba(244,244,242,.78);clip-path:${rasgado(fita.w ?? 120, 38, 'de', seed, 5, 4)}"></div>` : '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;width:${W}px;height:${H}px;transform:rotate(${rot}deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))">
+    <div style="position:absolute;inset:0;background:${texturaPapel(seed, 'claro')},#F2EFE8"></div>
+    <div style="position:absolute;left:${m}px;top:${m}px;width:${w}px;height:${h}px;background:url(${foto}) ${pos}/cover"></div>${tape}</div>`;
+};
+// etiqueta: recorte de papel proporcional ao texto. borda: 'reta' | 'cortada' | 'rasgada'
+const etiqueta = ({ x, y, html, papel = C.off, rot = 0, seed = 1, px = 22, py = 10, borda = 'cortada', estW = 400, estH = 100, fita = false, sombra = true }) => {
+  const tom = papel === C.preto || papel === C.grafite ? 'escuro' : 'claro';
+  const clip = borda === 'rasgada' ? `clip-path:${rasgado(estW, estH, 'tdbe', seed, 5, 5)};` : borda === 'cortada' ? `clip-path:polygon(0 3%,100% 0,99.4% 100%,.6% 96%);` : '';
+  const tape = fita ? `<div style="position:absolute;left:-26px;top:-14px;width:96px;height:32px;transform:rotate(-24deg);background:${texturaPapel(seed + 3, 'claro')},rgba(244,244,242,.8);clip-path:${rasgado(96, 32, 'de', seed, 4, 4)}"></div>` : '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg);${sombra ? 'filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))' : ''}">
+    <div style="position:relative;display:inline-block;white-space:nowrap;padding:${py}px ${px}px;line-height:1;background:${texturaPapel(seed, tom)},${densidade(seed + 40, tom)},${papel};${clip}">${html}</div>${tape}</div>`;
+};
+
+module.exports = { polaroid, etiqueta, estouro, pincelada, coroa, raio, zigue, rabisco, faiscas, brilho, pincelSuporte, respingos, xis, fita, C, rng, filtros, papelGeral, texturaPapel, densidade, rasgado, papel, circuloMao, ondasMao, seta, sublinhado, estrelaTorta, pinceladas, asteriscoMao, tally, reticula };

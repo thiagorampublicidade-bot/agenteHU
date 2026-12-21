@@ -140,3 +140,38 @@ Direção geral v6 aprovada e preservada (paleta, lambe-lambe, fotos naturais, t
   - Entram `estouro` (explosão em contorno) e `pincelada` (marcador chanfrado seco).
   - Distribuição: 01 com faíscas + X; 72 com estouro + pincelada; 10 com faíscas + raio; 47 com estouro; 5 e 9 sem rabiscos.
 - Knewave e Kaushan deixam de ser usadas nos frames.
+
+## 2026-12-21 — Styleframes v9: scrapbook editorial esportivo
+
+Base: v7.4. Gerador novo: `design/build-v9.js` → `design/frames-v9/`.
+
+- **Fundos:** superfícies contínuas de papel preto, amarelo ou off-white, só com textura fina. Saíram explosões, linhas radiais, painéis grandes e divisões de cor.
+- **Escala reduzida:**
+
+  | Elemento | Antes → depois |
+  |---|---|
+  | 72 | 780 → 620 |
+  | 10 | 820 → 640 |
+  | 5 | 1000 → 600 |
+  | 9 | 660 → 540 |
+  | 47 | 440 → 340 |
+  | TREINOS (01) | 300 → 236 |
+  | ? | 800 → 420 |
+
+  O espaço negativo fica entre ~35% e 45%.
+- **Tipografia:** caixa alta.
+  - Números em Anybody; palavras em Anton; apoio em Big Shoulders; gestual em Permanent Marker (o "E").
+  - O desgaste pesado saiu: `#pincel` foi trocado por `#organico` (borda levemente imperfeita e falhas mínimas).
+- **Componentes novos** em `materia.js`:
+  - `polaroid()`: moldura off-white texturizada, margem inferior maior, sombra mínima e fita opcional; foto em cores naturais.
+  - `etiqueta()`: recorte proporcional ao texto, com borda reta, cortada ou rasgada, e fita opcional.
+  - `estouro` com preenchimento vira estrela pintada.
+- **Por cena:**
+  - **01:** QUANTOS em etiqueta amarela; TREINOS solto; A GENTE FEZ em etiqueta com fita; "?" reduzido, com ondas e faíscas.
+  - **72:** contagem em faixa pequena (72 marcas exatas); polaroid protagonista + segunda sobreposta pela moldura; TREINOS. em etiqueta branca.
+  - **10:** fundo amarelo limpo; 2 polaroids de comemoração; VITÓRIAS, em etiqueta preta; estrelas, raio e marcas de impacto.
+  - **5:** dois recortes, branco e preto, com o 5 dividido; cinco pontos no recorte preto; "=" ao lado; EMPATES em etiqueta amarela.
+  - **9:** cena silenciosa: 2 ondas discretas, "E" gestual, DERROTAS. em etiqueta grafite.
+  - **47:** o rolo de filme saiu. O frame mostra um instante do mosaico progressivo: 7 polaroids distintas, sem repetição, com TREINOS REGISTRADOS: em etiqueta e 47. separado.
+- **Animação prevista para o 47:** grupos de 5 a 8 polaroids entram, se sobrepõem e dão lugar a novos registros. O 47 é o total oficial, independentemente de quantas fotos estão visíveis. Precisa das mídias reais dos 47 treinos, sem repetir fotos.
+- **Fotos de marcação:** são as 10 amostras do Drive; os registros finais ainda serão enviados.
