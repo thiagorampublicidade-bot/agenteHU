@@ -133,5 +133,57 @@ frames['sf06-final'] = base(`
   <img class="abs" src="${BRAND}escudo.svg" style="right:96px;bottom:54px;height:190px;background:#0A0A0B;border-radius:50%;padding:10px">
   ${tag('SF06 · beats 59–60 · fotos: amostras do Drive')}`);
 
+
+// ---------- v3: telas de número sozinhas (sem foto) ----------
+// brilho difuso: ondas do uniforme desfocadas + manchas, com granulado
+const glow = ({ cores = ['#FFD500', '#E6C000'], y = 760, rot = -10, blur = 55, op = 1, extra = '' }) => {
+  let d = '';
+  for (let i = 0; i < 4; i++) {
+    const yy = y + i * 70; let p = `M-200,${yy}`;
+    for (let x = -200; x < 2300; x += 300) p += ` Q${x + 150},${yy + (((x + 200) / 300) % 2 ? -90 : 90)} ${x + 300},${yy}`;
+    d += `<path d="${p}" fill="none" stroke="${cores[i % cores.length]}" stroke-width="46" stroke-linecap="round"/>`;
+  }
+  return `<svg class="abs" style="inset:-100px;filter:blur(${blur}px);opacity:${op};transform:rotate(${rot}deg)" width="2120" height="1280" viewBox="-100 -100 2120 1280">${d}${extra}</svg>`;
+};
+const grao = `<svg class="abs" style="inset:0;opacity:.16;mix-blend-mode:overlay" width="1920" height="1080"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="1920" height="1080" filter="url(#n)"/></svg>`;
+// número com dígitos em alturas/tamanhos diferentes
+const digitos = (n, size, cor, jit = [[0, 1], [40, 1.08], [-30, .94]]) => `<div style="display:flex;align-items:flex-end;justify-content:center;color:${cor}">${
+  [...n].map((ch, i) => { const [dy, k] = jit[i % jit.length];
+    return `<span style="display:inline-block;font-weight:700;font-size:${Math.round(size * k)}px;line-height:.78;letter-spacing:-.04em;margin:0 -${size * .015}px;transform:translateY(${dy}px)">${ch}</span>`; }).join('')}</div>`;
+// rótulo com letras levemente desalinhadas
+const solto = (txt, size, cor, wt = 600, amp = 6) => `<div style="display:flex;justify-content:center;color:${cor};font-size:${size}px;font-weight:${wt};letter-spacing:-.03em;line-height:1">${
+  [...txt].map((ch, i) => ch === ' ' ? `<span style="width:${size * .28}px"></span>` : `<span style="display:inline-block;transform:translateY(${Math.round(Math.sin(i * 2.3) * amp)}px)">${ch}</span>`).join('')}</div>`;
+const tela = ({ bg, g, num, numSize = 600, numCor, label, labelSize = 120, labelCor, labelWt = 600, nota, jit, acima = '' }) => base(`
+  ${g}${grao}
+  <div class="abs" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px">
+    ${acima}${digitos(num, numSize, numCor, jit)}${solto(label, labelSize, labelCor, labelWt)}
+  </div>${tag(nota)}`, bg);
+
+delete frames['sf02-numero']; delete frames['sf04-placar']; delete frames['sf05-echotv'];
+
+frames['sf02a-pergunta'] = base(`
+  ${glow({ y: 860, rot: -6, op: .8 })}${grao}
+  <div class="abs" style="left:150px;top:300px">
+    ${linha(w('Quantos', 230), w('treinos', 90, { wt: 400, dy: -150 }))}
+    ${linha(w('a gente', 110, { wt: 300, dx: 360 }), w('fez?', 250, { c: 'var(--amarelo)' }))}
+  </div>${tag('SF02a · beat 14 · pergunta em tela própria')}`);
+
+frames['sf02b-72'] = tela({ bg: '#0A0A0B', g: glow({ y: 760, rot: -12 }), num: '72', numSize: 640, numCor: 'var(--amarelo)',
+  label: 'treinos.', labelSize: 130, labelCor: 'var(--off)', nota: 'SF02b · beat 14 · "Um ano inteiro de quadra." vem na tela seguinte', jit: [[-30, 1], [40, 1.1]] });
+
+frames['sf04a-10'] = tela({ bg: '#FFD500', g: glow({ cores: ['#F4F4F2', '#E6C000'], y: 650, rot: 14, op: .8 }), num: '10', numSize: 640, numCor: 'var(--preto)',
+  label: 'vitórias,', labelSize: 130, labelCor: 'var(--preto)', nota: 'SF04a · beat 34 · 1 de 3 telas', jit: [[30, .9], [-30, 1.08]] });
+
+frames['sf04b-5'] = tela({ bg: '#1A1A1E', g: glow({ cores: ['#F4F4F2', '#AEAEB3'], y: 780, rot: -8, op: .35 }), num: '5', numSize: 680, numCor: 'var(--off)',
+  label: 'empates', labelSize: 120, labelCor: 'var(--off)', labelWt: 400, nota: 'SF04b · beat 34 · 2 de 3 telas' });
+
+frames['sf04c-9'] = tela({ bg: '#0A0A0B', g: glow({ y: 900, rot: 4, op: .7 }), num: '9', numSize: 600, numCor: 'var(--off)',
+  label: 'derrotas.', labelSize: 120, labelCor: 'var(--cinza)', labelWt: 400, nota: 'SF04c · beat 34 · 3 de 3 telas',
+  acima: `<div style="font-size:110px;font-weight:300;color:var(--cinza);margin-bottom:-70px">e</div>` });
+
+frames['sf05-47'] = tela({ bg: '#0A0A0B', g: glow({ y: 640, rot: 18, op: .95 }), num: '47.', numSize: 620, numCor: 'var(--amarelo)',
+  label: '', labelSize: 10, labelCor: 'transparent', nota: 'SF05 · beat 30 · "Treinos registrados: 47."',
+  jit: [[-20, 1.06], [30, .94], [60, .9]], acima: solto('Treinos registrados:', 96, 'var(--off)', 500) });
+
 for (const [k, v] of Object.entries(frames)) fs.writeFileSync(path.join(OUT, k + '.html'), v);
 console.log(Object.keys(frames).join('\n'));

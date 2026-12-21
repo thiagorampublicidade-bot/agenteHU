@@ -54,3 +54,12 @@ Ver o briefing inicial: manual de marca, fontes, dados do ano, materiais audiovi
 - **Tipografia irregular**: dentro da mesma frase, as palavras variam de tamanho, peso (Geist 300–700) e alinhamento de base.
 - Referências enviadas pelo cliente: composições no estilo Wrapped, com tipo gigante sobre foto e cartões inclinados em mosaico.
 - A mensagem do cliente terminou cortada em "sem fotos em preto e branco e…". Falta confirmar o restante.
+
+## 2026-12-21 — Telas de número (v3)
+- Pedido do cliente: nem toda tela precisa de foto. **Os números aparecem em telas sozinhas**, sem foto.
+- A pergunta vai numa tela própria, antes da tela do número. Frases como "Um ano inteiro de quadra." ficam na tela seguinte.
+- Beat 34 dividido em três telas: "10 vitórias," / "5 empates" / "e 9 derrotas.".
+- Fundo das telas de número: brilho difuso feito das ondas do uniforme desfocadas, com granulado. Cada tela alterna o fundo entre preto, amarelo e grafite.
+- Tipografia: os dígitos variam de altura e tamanho, e as letras do rótulo ficam levemente desalinhadas.
+- O mosaico de fotos fica para as telas narrativas: abertura, nomes e encerramento.
+- Skill de diagramação indicada: `frontend-design`, usada nesta rodada. Na animação, usar `remotion:remotion-markup`.
