@@ -6,7 +6,7 @@
 | 2026-12-21 | Manual-resumo, monograma e escudo recebidos; sistema extraído em `docs/marca.md` | Cliente enviou |
 | 2026-12-21 | Tipografia única: Geist (300/400/600/700) | Manual |
 | 2026-12-21 | Paleta: `#FFD500`, `#E6C000`, `#0A0A0B`, `#1A1A1E`, `#F4F4F2`, `#AEAEB3` | Manual |
-| 2026-12-21 | "2025" no escudo é o ano de fundação; o escudo atual vale para o vídeo de 2026 sem alteração. 2026 é a segunda temporada do time | Cliente |
+| 2026-12-21 | "2025" no escudo é o ano de fundação; o escudo atual vale para o vídeo de 2026 sem alteração | Cliente |
 
 ## Decisões técnicas propostas (valem salvo objeção)
 
@@ -16,6 +16,8 @@
 - Dados centralizados em `src/data`, marca em `src/theme`, cenas independentes.
 
 ## Pendentes de resposta
+
+- Em que mês de 2025 o Echo foi fundado? (define se 2026 é o primeiro ano completo)
 
 - Cor do monograma: o arquivo está em `#FBC23B`, mas o manual define `#FFD500`.
 - Escudo em vetor ou PNG ≥ 2000 px.
