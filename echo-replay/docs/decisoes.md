@@ -12,6 +12,7 @@
 | 2026-12-21 | As pastas "Fotos treinos" e "Amistosos" são amostras: a quantidade de fotos NÃO pode ser usada como número de treinos ou amistosos | Cliente |
 | 2026-12-21 | Destino: exibição na festa de fim de ano. Formato 1920×1080 (16:9 horizontal), versão completa do roteiro do cliente | Cliente |
 | 2026-12-21 | Não iniciar produção nem render até o design ser definido em conjunto | Cliente |
+| 2026-12-21 | Sem narração: o roteiro inteiro aparece como texto na tela, com música | Cliente |
 
 ## Decisões técnicas propostas (valem salvo objeção)
 
@@ -31,3 +32,10 @@
 - Compressão/expansão de letras via transformação (a Geist não tem eixo de largura) está autorizada?
 
 Ver o briefing inicial: manual de marca, fontes, dados do ano, materiais audiovisuais, direitos de imagem, licença do Remotion, trilha e encerramento.
+
+## Regras de leitura (texto na tela, telão)
+
+- Tempo mínimo de leitura por frase: 1,2 s + 0,3 s por palavra (ex.: 10 palavras ≈ 4,2 s).
+- Uma frase por tela; frases longas divididas só em quebras de linha, sem alterar o texto.
+- Animação de entrada termina antes de começar a contagem do tempo de leitura.
+- Duração estimada da versão completa: 4 min 30 s a 5 min.
