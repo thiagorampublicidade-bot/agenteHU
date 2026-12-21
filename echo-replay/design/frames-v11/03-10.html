@@ -1,0 +1,96 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+@font-face{font-family:Archivo;src:url(../../materiais/fontes/Archivo-Variable.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Marker;src:url(../../materiais/fontes/PermanentMarker-Regular.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27800%27%20height%3D%27800%27%3E%3Cfilter%20id%3D%27a%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.018%200.42%27%20numOctaves%3D%272%27%20seed%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200%200%200%20.18%20-.09%27%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%27b%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.75%27%20numOctaves%3D%271%27%20seed%3D%278%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270%200%200%200%200.10%200%200%200%200%200.08%200%200%200%200%200.02%200%200%200%2016%20-11.6%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27800%27%20height%3D%27800%27%20filter%3D%27url%28%23a%29%27%2F%3E%3Crect%20width%3D%27800%27%20height%3D%27800%27%20filter%3D%27url%28%23b%29%27%20opacity%3D%27.55%27%2F%3E%3C%2Fsvg%3E),#FFD500}
+.a{position:absolute}svg.a{overflow:visible}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs>
+<filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14 11.8" result="furos"/>
+  <feComposite in="SourceGraphic" in2="furos" operator="in" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3" result="d"/>
+  <feDisplacementMap in="s" in2="d" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="gasto" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="11" result="n"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="5" result="m"/>
+  <feComposite in="n" in2="m" operator="arithmetic" k2="1" k3="1.1" result="nm"/>
+  <feColorMatrix in="nm" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 0 0 0 8.1" result="furos"/>
+  <feComposite in="SourceGraphic" in2="furos" operator="in" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="d"/>
+  <feDisplacementMap in="s" in2="d" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="borda" x="-3%" y="-3%" width="106%" height="106%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="21" result="d"/>
+  <feDisplacementMap in="SourceGraphic" in2="d" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="marcador" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="4" result="d"/>
+  <feDisplacementMap in="SourceGraphic" in2="d" scale="4" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="2" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 3.3" result="f"/>
+  <feComposite in="s" in2="f" operator="in"/></filter>
+<filter id="organico" x="-4%" y="-6%" width="108%" height="112%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="17" result="d"/>
+  <feDisplacementMap in="SourceGraphic" in2="d" scale="4" xChannelSelector="R" yChannelSelector="G" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="5" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 13.6" result="f"/>
+  <feComposite in="s" in2="f" operator="in"/></filter>
+<filter id="seco" x="-4%" y="-6%" width="108%" height="112%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.006 0.55" numOctaves="2" seed="23" result="r"/>
+  <feColorMatrix in="r" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -34 26.5" result="f"/>
+  <feComposite in="SourceGraphic" in2="f" operator="in" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="8" result="d"/>
+  <feDisplacementMap in="s" in2="d" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="pincel" x="-5%" y="-10%" width="110%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="d"/>
+  <feDisplacementMap in="SourceGraphic" in2="d" scale="8" xChannelSelector="R" yChannelSelector="G" result="s1"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="6" result="d2"/>
+  <feDisplacementMap in="s1" in2="d2" scale="4" xChannelSelector="R" yChannelSelector="G" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.28 0.012" numOctaves="3" seed="9" result="r"/>
+  <feColorMatrix in="r" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 23.4" result="f"/>
+  <feComposite in="s" in2="f" operator="in"/></filter>
+<filter id="marcadorSeco" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="14" result="d"/>
+  <feDisplacementMap in="SourceGraphic" in2="d" scale="5" xChannelSelector="R" yChannelSelector="G" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9 0.25" numOctaves="2" seed="3" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -13 8.9" result="f"/>
+  <feComposite in="s" in2="f" operator="in"/></filter>
+<filter id="spray" x="-15%" y="-30%" width="130%" height="160%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="w"/>
+ <feDisplacementMap in="SourceAlpha" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feGaussianBlur in="d" stdDeviation="1.4" result="b1"/>
+ <feComponentTransfer in="b1" result="core"><feFuncA type="linear" slope="2.4" intercept="-.5"/></feComponentTransfer>
+ <feGaussianBlur in="d" stdDeviation="6" result="b2"/>
+ <feComponentTransfer in="b2" result="mist"><feFuncA type="linear" slope=".11" intercept="0"/></feComponentTransfer>
+ <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="7" result="n"/>
+ <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 -8.7" result="dots"/>
+ <feGaussianBlur in="d" stdDeviation="10" result="b3"/>
+ <feComponentTransfer in="b3" result="halo"><feFuncA type="linear" slope="2" intercept="0"/></feComponentTransfer>
+ <feComposite in="dots" in2="halo" operator="in" result="part"/>
+ <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="11" result="pr"/>
+ <feColorMatrix in="pr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .34 .84" result="press"/>
+ <feComposite in="core" in2="press" operator="in" result="core2"/>
+ <feMerge result="m"><feMergeNode in="mist"/><feMergeNode in="part"/><feMergeNode in="core2"/></feMerge>
+ <feMorphology in="SourceGraphic" operator="dilate" radius="14" result="col"/>
+ <feComposite in="col" in2="m" operator="in"/>
+</filter>
+<filter id="duo" color-interpolation-filters="sRGB">
+  <feColorMatrix type="saturate" values="0"/>
+  <feComponentTransfer><feFuncR type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/><feFuncG type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/><feFuncB type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/></feComponentTransfer>
+  <feComponentTransfer><feFuncR type="table" tableValues="0.039 1"/><feFuncG type="table" tableValues="0.039 0.835"/><feFuncB type="table" tableValues="0.043 0"/></feComponentTransfer></filter>
+<filter id="xerox" color-interpolation-filters="sRGB">
+  <feColorMatrix type="saturate" values="0" result="g"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="13" result="n"/>
+  <feColorMatrix in="n" type="saturate" values="0" result="ng"/>
+  <feComposite in="g" in2="ng" operator="arithmetic" k2="1" k3=".22" k4="-.11"/>
+  <feComponentTransfer><feFuncR type="discrete" tableValues="0.04 0.04 0.3 0.75 0.95 0.95"/><feFuncG type="discrete" tableValues="0.04 0.04 0.3 0.75 0.95 0.95"/><feFuncB type="discrete" tableValues="0.04 0.04 0.3 0.73 0.93 0.93"/></feComponentTransfer></filter>
+</defs></svg>
+  <div style="position:absolute;left:1200px;top:140px;width:568px;height:420px;transform:rotate(-4deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))">
+    <div style="position:absolute;inset:0;background:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Cfilter%20id%3D%27f%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.7%27%20numOctaves%3D%273%27%20seed%3D%2731%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20.16%20-.07%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27600%27%20height%3D%27600%27%20filter%3D%27url%28%23f%29%27%2F%3E%3C%2Fsvg%3E),#F2EFE8"></div>
+    <div style="position:absolute;left:14px;top:14px;width:540px;height:360px;background:url(../../materiais/fotos/comemoracao.jpg) 55% 42%/cover"></div><div style="position:absolute;left:240px;top:-18px;width:120px;height:38px;transform:rotate(3deg);background:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Cfilter%20id%3D%27f%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.7%27%20numOctaves%3D%273%27%20seed%3D%2738%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20.16%20-.07%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27600%27%20height%3D%27600%27%20filter%3D%27url%28%23f%29%27%2F%3E%3C%2Fsvg%3E),rgba(244,244,242,.78);clip-path:polygon(0.00% 0.00%,3.33% 0.00%,6.67% 0.00%,10.00% 0.00%,13.33% 0.00%,16.67% 0.00%,20.00% 0.00%,23.33% 0.00%,26.67% 0.00%,30.00% 0.00%,33.33% 0.00%,36.67% 0.00%,40.00% 0.00%,43.33% 0.00%,46.67% 0.00%,50.00% 0.00%,53.33% 0.00%,56.67% 0.00%,60.00% 0.00%,63.33% 0.00%,66.67% 0.00%,70.00% 0.00%,73.33% 0.00%,76.67% 0.00%,80.00% 0.00%,83.33% 0.00%,86.67% 0.00%,90.00% 0.00%,93.33% 0.00%,96.67% 0.00%,100.00% 0.00%,96.76% 0.00%,96.65% 10.53%,97.10% 21.05%,97.31% 31.58%,97.52% 42.11%,97.72% 52.63%,97.91% 63.16%,98.07% 73.68%,98.19% 84.21%,96.91% 94.74%,100.00% 100.00%,96.67% 100.00%,93.33% 100.00%,90.00% 100.00%,86.67% 100.00%,83.33% 100.00%,80.00% 100.00%,76.67% 100.00%,73.33% 100.00%,70.00% 100.00%,66.67% 100.00%,63.33% 100.00%,60.00% 100.00%,56.67% 100.00%,53.33% 100.00%,50.00% 100.00%,46.67% 100.00%,43.33% 100.00%,40.00% 100.00%,36.67% 100.00%,33.33% 100.00%,30.00% 100.00%,26.67% 100.00%,23.33% 100.00%,20.00% 100.00%,16.67% 100.00%,13.33% 100.00%,10.00% 100.00%,6.67% 100.00%,3.33% 100.00%,0.00% 100.00%,1.95% 100.00%,1.18% 89.47%,1.07% 78.95%,2.28% 68.42%,1.19% 57.89%,1.31% 47.37%,1.46% 36.84%,1.64% 26.32%,1.84% 15.79%,2.77% 5.26%)"></div></div>
+  <div style="position:absolute;left:1330px;top:590px;width:428px;height:326px;transform:rotate(5deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))">
+    <div style="position:absolute;inset:0;background:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Cfilter%20id%3D%27f%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.7%27%20numOctaves%3D%273%27%20seed%3D%2732%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20.16%20-.07%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27600%27%20height%3D%27600%27%20filter%3D%27url%28%23f%29%27%2F%3E%3C%2Fsvg%3E),#F2EFE8"></div>
+    <div style="position:absolute;left:14px;top:14px;width:400px;height:266px;background:url(../../materiais/fotos/equipe-central-volei.jpg) 50% 35%/cover"></div></div>
+  <div class="a" style="left:116px;top:190px;font-family:Archivo;font-weight:900;font-stretch:125%;font-size:660px;letter-spacing:-.04em;line-height:.78;white-space:nowrap;color:#0A0A0B">10</div>
+  <div style="position:absolute;left:168px;top:470px;font-family:Marker;font-size:170px;line-height:1;white-space:nowrap;letter-spacing:.01em;transform:rotate(-7deg) skewX(-8deg);transform-origin:0 70%;filter:url(#spray);;color:#0A0A0B;-webkit-text-stroke:15px #0A0A0B;translate:5px 7px">VITÓRIAS,</div><div style="position:absolute;left:168px;top:470px;font-family:Marker;font-size:170px;line-height:1;white-space:nowrap;letter-spacing:.01em;transform:rotate(-7deg) skewX(-8deg);transform-origin:0 70%;filter:url(#spray);;color:#F4F4F2">VITÓRIAS,</div><svg style="position:absolute;left:0;top:0;overflow:visible;filter:url(#spray)" width="1920" height="1080"><path d="M232.3,595 C233.44,626.5 234.01,645.4 234.58,658 L241.42,658 C241.99,645.4 242.56,626.5 243.7,595 Z" fill="#F4F4F2"/><ellipse cx="238" cy="658" rx="7.1" ry="8.9" fill="#F4F4F2"/><path d="M583.25,552 C584.2,572 584.675,584 585.15,592 L590.85,592 C591.325,584 591.8,572 592.75,552 Z" fill="#F4F4F2"/><ellipse cx="588" cy="592" rx="5.9" ry="7.4" fill="#F4F4F2"/><path d="M863.25,517 C864.2,531 864.675,539.4 865.15,545 L870.85,545 C871.325,539.4 871.8,531 872.75,517 Z" fill="#F4F4F2"/><ellipse cx="868" cy="545" rx="5.9" ry="7.4" fill="#F4F4F2"/></svg>
+  <svg class="a" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><g filter="url(#marcadorSeco)"><path d="M1210.0,132.1 L1185.9,144.1 L1182.5,171.3 L1163.7,157.0 L1133.1,155.3 L1148.6,130.7 L1135.4,110.2 L1162.2,108.5 L1185.8,86.2 L1186.0,120.0Z"  stroke="#0A0A0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="#0A0A0B"/><path d="M1210.0,132.1 L1185.9,144.1 L1182.5,171.3 L1163.7,157.0 L1133.1,155.3 L1148.6,130.7 L1135.4,110.2 L1162.2,108.5 L1185.8,86.2 L1186.0,120.0Z" fill="none" stroke="#0A0A0B" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="54 4.800000000000001 24 8.399999999999999" transform="translate(1.7 -1.7)"/></g><g filter="url(#marcadorSeco)"><path d="M1124.4,204.9 L1115.4,212.2 L1113.8,223.9 L1105.5,213.7 L1090.8,218.3 L1100.1,206.3 L1092.6,193.9 L1105.0,198.0 L1113.6,187.1 L1116.3,199.6Z"  stroke="#0A0A0B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#0A0A0B"/><path d="M1124.4,204.9 L1115.4,212.2 L1113.8,223.9 L1105.5,213.7 L1090.8,218.3 L1100.1,206.3 L1092.6,193.9 L1105.0,198.0 L1113.6,187.1 L1116.3,199.6Z" fill="none" stroke="#0A0A0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="45 4 20 7" transform="translate(1.4 -1.4)"/></g></svg>
+<svg style="position:absolute;inset:0;pointer-events:none;opacity:0.5" width="1920" height="1080"><filter id="gl"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 -.1"/></filter><rect width="1920" height="1080" filter="url(#gl)"/></svg></body></html>

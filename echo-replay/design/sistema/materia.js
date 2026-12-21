@@ -54,6 +54,25 @@ const filtros = `<svg width="0" height="0" style="position:absolute"><defs>
   <feTurbulence type="fractalNoise" baseFrequency="0.9 0.25" numOctaves="2" seed="3" result="n"/>
   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -13 8.9" result="f"/>
   <feComposite in="s" in2="f" operator="in"/></filter>
+<filter id="spray" x="-15%" y="-30%" width="130%" height="160%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="w"/>
+ <feDisplacementMap in="SourceAlpha" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feGaussianBlur in="d" stdDeviation="1.4" result="b1"/>
+ <feComponentTransfer in="b1" result="core"><feFuncA type="linear" slope="2.4" intercept="-.5"/></feComponentTransfer>
+ <feGaussianBlur in="d" stdDeviation="6" result="b2"/>
+ <feComponentTransfer in="b2" result="mist"><feFuncA type="linear" slope=".11" intercept="0"/></feComponentTransfer>
+ <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="7" result="n"/>
+ <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 -8.7" result="dots"/>
+ <feGaussianBlur in="d" stdDeviation="10" result="b3"/>
+ <feComponentTransfer in="b3" result="halo"><feFuncA type="linear" slope="2" intercept="0"/></feComponentTransfer>
+ <feComposite in="dots" in2="halo" operator="in" result="part"/>
+ <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="11" result="pr"/>
+ <feColorMatrix in="pr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .34 .84" result="press"/>
+ <feComposite in="core" in2="press" operator="in" result="core2"/>
+ <feMerge result="m"><feMergeNode in="mist"/><feMergeNode in="part"/><feMergeNode in="core2"/></feMerge>
+ <feMorphology in="SourceGraphic" operator="dilate" radius="14" result="col"/>
+ <feComposite in="col" in2="m" operator="in"/>
+</filter>
 <filter id="duo" color-interpolation-filters="sRGB">
   <feColorMatrix type="saturate" values="0"/>
   <feComponentTransfer><feFuncR type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/><feFuncG type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/><feFuncB type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/></feComponentTransfer>
@@ -215,4 +234,28 @@ const etiqueta = ({ x, y, html, papel = C.off, rot = 0, seed = 1, px = 22, py = 
     <div style="position:relative;display:inline-block;white-space:nowrap;padding:${py}px ${px}px;line-height:1;background:${texturaPapel(seed, tom)},${densidade(seed + 40, tom)},${papel};${clip}">${html}</div>${tape}</div>`;
 };
 
-module.exports = { polaroid, etiqueta, estouro, pincelada, coroa, raio, zigue, rabisco, faiscas, brilho, pincelSuporte, respingos, xis, fita, C, rng, filtros, papelGeral, texturaPapel, densidade, rasgado, papel, circuloMao, ondasMao, seta, sublinhado, estrelaTorta, pinceladas, asteriscoMao, tally, reticula };
+
+// ===== v11 — Confra Echo 2026 =====
+// grafite em spray: tag legível (Permanent Marker inclinada) com borda macia, partículas e overspray discreto (#spray).
+// contorno: sombra/contorno escuro pulverizado por baixo, para quando o grafite claro cruza uma área clara.
+const grafite = ({ x, y, texto, cor = C.off, size = 150, rot = -7, skew = -8, ls = '.01em', contorno = null, z = '', gotas = [] }) => {
+  const st = `position:absolute;left:${x}px;top:${y}px;font-family:Marker;font-size:${size}px;line-height:1;white-space:nowrap;letter-spacing:${ls};transform:rotate(${rot}deg) skewX(${skew}deg);transform-origin:0 70%;filter:url(#spray);${z}`;
+  const sob = contorno ? `<div style="${st};color:${contorno};-webkit-text-stroke:${Math.round(size * .09)}px ${contorno};translate:${Math.round(size * .03)}px ${Math.round(size * .04)}px">${texto}</div>` : '';
+  // gotas: [[dx, comprimento, espessura]] — saem da base da letra em dx px, acompanhando a rotação da linha de base
+  const t = Math.tan(rot * Math.PI / 180), by = y + size * .7, bx = x;
+  const g = gotas.map(([dx, l, w = 6]) => [Math.round(bx + dx), Math.round(by + size * .12 + dx * t - 6), Math.round(l * 1.25), +(w * 1.9).toFixed(1)]);
+  return sob + `<div style="${st};color:${cor}">${texto}</div>` + (g.length ? escorridos(g, cor) : '');
+};
+// escorridos: linhas finas com gota na ponta, no mesmo spray. pts = [[x, y, comprimento, espessura]]
+const escorridos = (pts, cor = C.off) => `<svg style="position:absolute;left:0;top:0;overflow:visible;filter:url(#spray)" width="1920" height="1080">${pts.map(([x, y, l, w = 5]) =>
+  `<path d="M${x - w / 2},${y} C${x - w * .4},${y + l * .5} ${x - w * .35},${y + l * .8} ${x - w * .3},${y + l} L${x + w * .3},${y + l} C${x + w * .35},${y + l * .8} ${x + w * .4},${y + l * .5} ${x + w / 2},${y} Z" fill="${cor}"/><ellipse cx="${x}" cy="${y + l}" rx="${(w * .62).toFixed(1)}" ry="${(w * .78).toFixed(1)}" fill="${cor}"/>`).join('')}</svg>`;
+// fundos da Confra: amarelo vibrante com fibras e pintas; papel natural com fibras; preto profundo quase liso.
+const fundoConfra = (tom, seed = 1) => {
+  const cfg = { amarelo: ['#FFD500', '1', '.18 -.09', '0.10 0.08 0.02', '.55'], papel: ['#F1EDE4', '.42', '.26 -.12', '0.18 0.16 0.12', '.5'], preto: ['#0A0A0B', '1', '.07 -.04', '0.9 0.9 0.9', '.12'] }[tom];
+  const [bg, fib, fa, sp, sa] = cfg; const [r, g, b] = sp.split(' ');
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.018 0.42' numOctaves='2' seed='${seed}' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 ${fib} 0 0 0 0 ${fib} 0 0 0 0 ${fib} 0 0 0 ${fa}'/></filter><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='1' seed='${seed + 5}' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 16 -11.6'/></filter><rect width='800' height='800' filter='url(%23a)'/><rect width='800' height='800' filter='url(%23b)' opacity='${sa}'/></svg>`;
+  return `${dataUri(svg)},${bg}`;
+};
+const graoLeve = (op = 1) => `<svg style="position:absolute;inset:0;pointer-events:none;opacity:${op}" width="1920" height="1080"><filter id="gl"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 -.1"/></filter><rect width="1920" height="1080" filter="url(#gl)"/></svg>`;
+
+module.exports = { grafite, escorridos, fundoConfra, graoLeve, polaroid, etiqueta, estouro, pincelada, coroa, raio, zigue, rabisco, faiscas, brilho, pincelSuporte, respingos, xis, fita, C, rng, filtros, papelGeral, texturaPapel, densidade, rasgado, papel, circuloMao, ondasMao, seta, sublinhado, estrelaTorta, pinceladas, asteriscoMao, tally, reticula };

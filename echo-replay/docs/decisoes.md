@@ -175,3 +175,17 @@ Base: v7.4. Gerador novo: `design/build-v9.js` → `design/frames-v9/`.
   - **47:** o rolo de filme saiu. O frame mostra um instante do mosaico progressivo: 7 polaroids distintas, sem repetição, com TREINOS REGISTRADOS: em etiqueta e 47. separado.
 - **Animação prevista para o 47:** grupos de 5 a 8 polaroids entram, se sobrepõem e dão lugar a novos registros. O 47 é o total oficial, independentemente de quantas fotos estão visíveis. Precisa das mídias reais dos 47 treinos, sem repetir fotos.
 - **Fotos de marcação:** são as 10 amostras do Drive; os registros finais ainda serão enviados.
+
+## v11 — Identidade integrada à Confra Echo 2026 (styleframes para aprovação)
+
+Referência principal: artes "confra ECHO 2026" (amarelo + tag branca; off-white + tag amarela). Menos elementos, mais personalidade.
+
+- **Estrutural (~65%)**: Archivo variável (OFL) em wght 900 · wdth 125 — grotesca black expandida, a mais próxima do "confra"/"2026". Usada em números e palavras sólidas.
+- **Grafite (~25%)**: Permanent Marker inclinada (rot −6° a −8°, skew −8°) com o filtro `#spray` (`materia.js`): núcleo de borda macia, pressão variável leve, partículas e overspray discreto. Escorridos ancorados na base de letras específicas (`gotas`). Contorno escuro pulverizado só quando o grafite claro cruza área clara (02, 03), como faria um grafiteiro.
+- **Apoio (~10%)**: Archivo wght 500–600 · wdth 72, caixa alta espaçada.
+- **Caixa**: mantida em caixa alta (pedido anterior do cliente). A Confra usa "confra" em minúsculas; a variante minúscula fica como alternativa se o cliente preferir.
+- **Fundos**: `fundoConfra('amarelo'|'papel'|'preto')` — fibras e pintas sutis; `graoLeve()` substitui `papelGeral()` (sem nuvens de densidade; preto profundo, amarelo saturado).
+- **Uma intervenção de grafite por cena**: 01 B (QUANTOS sobre TREINOS) · 02 A (TREINOS. sobre o 72) · 03 A (VITÓRIAS, branco sobre o 10 preto) · 04 E (EMPATES como assinatura no cartão preto) · 05 C (E ao lado do 9) · 06 D (TREINOS ligando o mosaico ao 47).
+- 02: 72 tracinhos mantidos, discretos (cinza, 55%). 06: 47 mantido; sete fotos amostra distintas.
+- 04 simplificado: um só recorte preto; pontos e "=" removidos.
+- **Animação (para o storyboard)**: duas etapas — estrutura sólida entra primeiro; depois o grafite é revelado por máscara que segue a direção do traço (não fade), e os escorridos descem por último.
