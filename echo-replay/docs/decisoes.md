@@ -124,3 +124,8 @@ Direção geral v6 aprovada e preservada (paleta, lambe-lambe, fotos naturais, t
 - "vitórias," passa para Anton (condensada pesada, como o "MARKERS" da referência "Markers kit"), em amarelo com borda orgânica, sem sombra e com a vírgula na mesma fonte.
 - **Nova biblioteca de rabiscos de marcador** em `materia.js`: `coroa`, `raio`, `zigue`, `rabisco` (preenchimento vai-e-vem), `faiscas` e `brilho` (4 pontas). Todos têm traço grosso, ponta redonda e filtro `#marcador`, sempre na paleta oficial.
 - **Densidade:** alta no frame 10 (coroa sobre o "1", rabisco + raio, brilho, faíscas, zigue-zague); leve em 01, 72 e 47 (1 ou 2 elementos); nenhum em 5 e 9, que seguem a intensidade baixa e média.
+
+### v7.3 — frame 10 mais limpo
+- O cliente achou o frame 10 exagerado. Saíram asterisco, X, respingos, estrela pequena, rabisco, raio, zigue-zague e faíscas. As linhas radiais caíram de 26 para 14.
+- Ficaram a estrela off-white, a foto com o círculo à mão, a coroa sobre o "1" e uma estrela de 4 pontas junto à faixa.
+- Regra para as próximas cenas: no máximo 2 rabiscos de marcador por tela, mesmo nas de intensidade alta.
