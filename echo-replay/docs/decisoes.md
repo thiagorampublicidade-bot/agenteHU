@@ -207,3 +207,11 @@ Referência principal: artes "confra ECHO 2026" (amarelo + tag branca; off-white
 - **Spray mais lento:** palavra curta 1,1 s, palavra média 1,5 s, frase 1,9 s.
 - **Ordem de leitura:** a linha do tempo segue a ordem do texto. No T02, por exemplo, QUANTOS é pintado primeiro, depois entram TREINOS e A GENTE FEZ?.
 - **Pontuação:** a pontuação fica no fim da frase do roteiro ("Quantos treinos a gente fez?"). O "?" saiu de TREINOS e agora fecha A GENTE FEZ.
+
+### v13.2 — Entrada das fotos (realismo)
+
+- **Fim do bloco:** as fotos deixaram de deslizar juntas com fade. Agora entram uma por vez, com 0,34 s entre elas, como polaroids colocadas à mão sobre a mesa.
+- **Chegada:** cada foto vem de fora do quadro, levemente erguida (6,5% maior, com sombra longa e difusa). Desacelera por atrito, desce no último terço do movimento e a sombra encosta na mesa.
+- **Assentamento:** a rotação se acomoda com um ajuste mínimo e amortecido. Há desfoque de movimento proporcional à velocidade, como numa câmera a 30 fps.
+- **Fita:** é colada 0,1 s depois do pouso, com uma leve pressão de escala.
+- **Sem fade:** a foto aparece inteira assim que entra no quadro, como um objeto físico.

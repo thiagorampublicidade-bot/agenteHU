@@ -220,7 +220,7 @@ const pincelada = ({ x, y, w, seed = 1, cor = C.preto, sw = 18, rot = 0 }) => { 
 // polaroid: moldura off-white com textura, margem inferior maior, foto em cores naturais, sombra mínima
 const polaroid = ({ x, y, w, h, foto, pos = 'center', rot = 0, seed = 1, m = 14, mb = 46, fita = null }) => {
   const W = w + m * 2, H = h + m + mb;
-  const tape = fita ? `<div style="position:absolute;left:${fita.x ?? W / 2 - 60}px;top:-18px;width:${fita.w ?? 120}px;height:38px;transform:rotate(${fita.rot ?? -3}deg);background:${texturaPapel(seed + 7, 'claro')},rgba(244,244,242,.78);clip-path:${rasgado(fita.w ?? 120, 38, 'de', seed, 5, 4)}"></div>` : '';
+  const tape = fita ? `<div class="fita-pol" style="position:absolute;left:${fita.x ?? W / 2 - 60}px;top:-18px;width:${fita.w ?? 120}px;height:38px;transform:rotate(${fita.rot ?? -3}deg);background:${texturaPapel(seed + 7, 'claro')},rgba(244,244,242,.78);clip-path:${rasgado(fita.w ?? 120, 38, 'de', seed, 5, 4)}"></div>` : '';
   return `<div style="position:absolute;left:${x}px;top:${y}px;width:${W}px;height:${H}px;transform:rotate(${rot}deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))">
     <div style="position:absolute;inset:0;background:${texturaPapel(seed, 'claro')},#F2EFE8"></div>
     <div style="position:absolute;left:${m}px;top:${m}px;width:${w}px;height:${h}px;background:url(${foto}) ${pos}/cover"></div>${tape}</div>`;
