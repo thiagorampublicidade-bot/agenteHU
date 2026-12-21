@@ -189,3 +189,15 @@ Referência principal: artes "confra ECHO 2026" (amarelo + tag branca; off-white
 - 02: 72 tracinhos mantidos, discretos (cinza, 55%). 06: 47 mantido; sete fotos amostra distintas.
 - 04 simplificado: um só recorte preto; pontos e "=" removidos.
 - **Animação (para o storyboard)**: duas etapas — estrutura sólida entra primeiro; depois o grafite é revelado por máscara que segue a direção do traço (não fade), e os escorridos descem por último.
+
+## v13 — Lettering em spray (protocolo de testes)
+
+- **Substitui o grafite da v11** (Permanent Marker + filtro `#spray` + contorno): ficou com cara de fonte brush adesivada. A v13 não usa contorno, sombra, offset, extrusão nem brilho. `M.grafite` e `#spray` em `materia.js` ficam obsoletos e não entram nas cenas novas.
+- **Método C (híbrido):** lettering desenhado por trajetórias de lata (esqueletos OFL de traço único, mais gesto e inclinação) e pintura procedural em 5 camadas, com seeds fixas e assets a 2×. Detalhes em `design/sistema/spray/README.md`.
+- **Animação:** a revelação segue a ordem real dos traços, e o overspray nasce junto com cada traço. Os respingos ficam no fim dos traços, e os escorridos descem depois da escrita. A estrutura entra com máscara e bloco, sem elástico.
+- **Testes:**
+  - **T01, amarelo:** "10" preto com VITÓRIAS, branco Expressive sobre a faixa preta.
+  - **T02, preto:** TREINOS off-white com QUANTOS amarelo Expressive.
+  - **T03, off-white:** QUE COMEÇOU preto com NO DIA 1. preto Hero.
+  - O amarelo sobre off-white foi descartado no T03 por contraste fraco e por cobrir a estrutura.
+- **Próximo passo:** depois da aprovação, aplicar às 99 telas do storyboard com os modelos A–F, a distribuição 50/35/15 e a lista de palavras prioritárias.
