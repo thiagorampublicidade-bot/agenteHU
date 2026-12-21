@@ -36,7 +36,8 @@ Evitar amarelo pequeno sobre branco e branco sobre amarelo. Quando faltar contra
 
 ## Tempo
 
-- **Duração:** `duracao(texto)` dá 0,4 / 0,6 / 0,85 / 1,1 s conforme o comprimento do texto.
+- **Duração:** `duracao(texto)` dá 0,7 / 1,1 / 1,5 / 1,9 s conforme o comprimento do texto (v13.1: mais lento, a pedido do cliente).
+- **Ordem:** os elementos entram na ordem de leitura do texto, seja tipografia estrutural ou spray. O spray não espera a estrutura terminar.
 - **Escrita:** ocupa `ESCRITA` (86%) do progresso, e os escorridos ocupam o resto.
 - **Pausas:** a lata levanta entre traços, e isso também consome tempo.
 

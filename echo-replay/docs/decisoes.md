@@ -201,3 +201,9 @@ Referência principal: artes "confra ECHO 2026" (amarelo + tag branca; off-white
   - **T03, off-white:** QUE COMEÇOU preto com NO DIA 1. preto Hero.
   - O amarelo sobre off-white foi descartado no T03 por contraste fraco e por cobrir a estrutura.
 - **Próximo passo:** depois da aprovação, aplicar às 99 telas do storyboard com os modelos A–F, a distribuição 50/35/15 e a lista de palavras prioritárias.
+
+### v13.1 — Ajustes do cliente nos testes
+
+- **Spray mais lento:** palavra curta 1,1 s, palavra média 1,5 s, frase 1,9 s.
+- **Ordem de leitura:** a linha do tempo segue a ordem do texto. No T02, por exemplo, QUANTOS é pintado primeiro, depois entram TREINOS e A GENTE FEZ?.
+- **Pontuação:** a pontuação fica no fim da frase do roteiro ("Quantos treinos a gente fez?"). O "?" saiu de TREINOS e agora fecha A GENTE FEZ.

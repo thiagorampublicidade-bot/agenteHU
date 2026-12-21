@@ -30,7 +30,7 @@
   // Cores permitidas (mesma paleta do sistema). Contraste se resolve por composição, nunca por contorno ou sombra.
   const CORES = { preto: '#0A0A0B', amarelo: '#FFD500', branco: '#F4F4F2' };
   // Duração da escrita (s), por tamanho do texto: curto 0,3–0,6 · palavra 0,5–0,9 · frase 0,8–1,2
-  const duracao = (texto) => { const n = texto.replace(/\s/g, '').length; return n <= 3 ? .4 : n <= 6 ? .6 : n <= 11 ? .85 : 1.1; };
+  const duracao = (texto) => { const n = texto.replace(/\s/g, '').length; return n <= 3 ? .7 : n <= 6 ? 1.1 : n <= 11 ? 1.5 : 1.9; }; // v13.1: escrita mais lenta, a pedido do cliente
   const api = { NIVEIS, CORES, duracao, ESCALA_ASSET: 2 }; // assets rasterizados a 2× a exibição
   if (typeof module !== 'undefined') module.exports = api; else raiz.SPRAY_NIVEIS = api;
 })(this);
