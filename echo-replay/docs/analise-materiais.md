@@ -33,6 +33,8 @@ Acesso: somente leitura pelo conector do Google Drive.
 | `00_BANCO DE IMAGENS/A IDENTIFICAR/RAW` | Arquivos CR3 (~30 MB cada) | Fonte de alta qualidade, exige seleção |
 | `00_BANCO DE IMAGENS/EVENTOS E BASTIDORES/DIA DAS MAES` | Evento | Não amostrado ainda |
 
+> Atenção: as pastas são amostras (confirmado pelo cliente). As contagens abaixo descrevem o acervo, não o calendário do time.
+
 **Distribuição das fotos de treino por mês (datas distintas):**
 dez/25 4 · jan 6 · fev 6 · mar 6 · abr 7 · mai 8 · jun 5 · jul 8 · ago 4 · set 8 · out 4 · nov 3 · dez 3.
 Dias predominantes: quarta (34) e sábado (27), o que coincide com a grade de treinos (qua 20h–22h, sáb 8h–10h).

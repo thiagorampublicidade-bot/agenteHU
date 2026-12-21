@@ -9,6 +9,7 @@
 | 2026-12-21 | "2025" no escudo é o ano de fundação; o escudo atual vale para o vídeo de 2026 sem alteração | Cliente |
 | 2026-12-21 | Materiais recebidos via Drive; análise em `docs/analise-materiais.md`. Escudo e monograma vetoriais obtidos | Cliente enviou |
 | 2026-12-21 | Imagens geradas por IA do Drive não serão usadas como registro de fatos reais | Regra do briefing |
+| 2026-12-21 | As pastas "Fotos treinos" e "Amistosos" são amostras: a quantidade de fotos NÃO pode ser usada como número de treinos ou amistosos | Cliente |
 
 ## Decisões técnicas propostas (valem salvo objeção)
 
