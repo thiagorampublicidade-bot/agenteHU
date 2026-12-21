@@ -7,6 +7,8 @@
 | 2026-12-21 | Tipografia única: Geist (300/400/600/700) | Manual |
 | 2026-12-21 | Paleta: `#FFD500`, `#E6C000`, `#0A0A0B`, `#1A1A1E`, `#F4F4F2`, `#AEAEB3` | Manual |
 | 2026-12-21 | "2025" no escudo é o ano de fundação; o escudo atual vale para o vídeo de 2026 sem alteração | Cliente |
+| 2026-12-21 | Materiais recebidos via Drive; análise em `docs/analise-materiais.md`. Escudo e monograma vetoriais obtidos | Cliente enviou |
+| 2026-12-21 | Imagens geradas por IA do Drive não serão usadas como registro de fatos reais | Regra do briefing |
 
 ## Decisões técnicas propostas (valem salvo objeção)
 
@@ -19,8 +21,7 @@
 
 - Em que mês de 2025 o Echo foi fundado? (define se 2026 é o primeiro ano completo)
 
-- Cor do monograma: o arquivo está em `#FBC23B`, mas o manual define `#FFD500`.
-- Escudo em vetor ou PNG ≥ 2000 px.
+- Amarelo oficial: manual `#FFD500` × vetores `#FBC23B` (echo_logo.pdf) / `#EDBA2B` (ESCUDO_ECHO.ai).
 - O manual-resumo (baseado no site) é a referência oficial aprovada?
 - O monograma pode ser animado por partes (arcos surgindo como ondas)?
 - Compressão/expansão de letras via transformação (a Geist não tem eixo de largura) está autorizada?
