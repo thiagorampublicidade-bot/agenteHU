@@ -3,6 +3,9 @@
 | Data | Decisão | Origem |
 |---|---|---|
 | 2026-12-21 | Projeto fica na pasta `echo-replay/` do repositório `agenteHU` | Aprovado pelo cliente |
+| 2026-12-21 | Manual-resumo, monograma e escudo recebidos; sistema extraído em `docs/marca.md` | Cliente enviou |
+| 2026-12-21 | Tipografia única: Geist (300/400/600/700) | Manual |
+| 2026-12-21 | Paleta: `#FFD500`, `#E6C000`, `#0A0A0B`, `#1A1A1E`, `#F4F4F2`, `#AEAEB3` | Manual |
 
 ## Decisões técnicas propostas (valem salvo objeção)
 
@@ -12,5 +15,12 @@
 - Dados centralizados em `src/data`, marca em `src/theme`, cenas independentes.
 
 ## Pendentes de resposta
+
+- Cor do monograma: o arquivo está em `#FBC23B`, mas o manual define `#FFD500`.
+- Escudo em vetor ou PNG ≥ 2000 px.
+- O "2025" no escudo é o ano de fundação ou precisa de versão 2026?
+- O manual-resumo (baseado no site) é a referência oficial aprovada?
+- O monograma pode ser animado por partes (arcos surgindo como ondas)?
+- Compressão/expansão de letras via transformação (a Geist não tem eixo de largura) está autorizada?
 
 Ver o briefing inicial: manual de marca, fontes, dados do ano, materiais audiovisuais, direitos de imagem, licença do Remotion, trilha e encerramento.
