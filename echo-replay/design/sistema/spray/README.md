@@ -8,6 +8,7 @@ Grafite pintado de forma procedural (método C, híbrido). O lettering é desenh
 |---|---|
 | `niveis.js` | Parâmetros centralizados: níveis Clean / Expressive / Hero, cores, `duracao(texto)`, `ESCALA_ASSET` (2×). |
 | `lettering.js` | Texto → trajetórias da lata. Usa os esqueletos `materiais/fontes/esqueletos/EMSTech.svg` (OFL), mais um "1" próprio e os acentos. Aplica gesto, inclinação, rotação e suavização. |
+| `../cena.js` | Motor de página: itens em ordem de leitura, máscaras, spray, fotos colocadas à mão. Usado pelos testes e pelas 99 telas. |
 | `motor.js` | `SPRAY.pintar(canvas, spec, progresso)`. Pinta as 5 camadas e anima a escrita na ordem dos traços. |
 
 ## Camadas de tinta
@@ -16,7 +17,9 @@ Grafite pintado de forma procedural (método C, híbrido). O lettering é desenh
 2. **Borda pulverizada**: quebra estocástica local, sem desfoque uniforme em volta da palavra.
 3. **Overspray**: microgotas que nascem junto com o traço, densas perto dele e caindo com a distância.
 4. **Respingos**: poucos, sempre no fim de um traço (nunca à frente da escrita).
-5. **Escorridos**: saem de trechos quase horizontais, onde a tinta acumula, e descem depois da escrita. São no máximo 1 (Expressive) ou 2 (Hero).
+5. **Escorridos**: saem de trechos quase horizontais, onde a tinta acumula, e descem depois da escrita. São no máximo 1 (Expressive) ou 2 (Hero). Nunca saem de C, Ç, G, O, Q, S, U nem de acentos, porque a gota mudaria a leitura (C → Ç, O → Q).
+
+**Espaçamento**: o esqueleto é espaçado por colisão. Os perfis das letras vizinhas são comparados por faixa de altura e o vão nunca fica menor que 1,15× o traço, para que hastes como I + N não se fundam.
 
 ## Níveis
 

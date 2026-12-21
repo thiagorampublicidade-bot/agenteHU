@@ -215,3 +215,18 @@ Referência principal: artes "confra ECHO 2026" (amarelo + tag branca; off-white
 - **Assentamento:** a rotação se acomoda com um ajuste mínimo e amortecido. Há desfoque de movimento proporcional à velocidade, como numa câmera a 30 fps.
 - **Fita:** é colada 0,1 s depois do pouso, com uma leve pressão de escala.
 - **Sem fade:** a foto aparece inteira assim que entra no quadro, como um objeto físico.
+
+## v13.3 — Sistema aplicado às 99 telas do storyboard
+
+- **Motor de página compartilhado** (`design/sistema/cena.js`): itens em ordem de leitura, máscaras estruturais, spray, fotos colocadas à mão e cartões de mídia a definir. Os testes e as telas usam o mesmo código.
+- **Gerador** (`design/build-cenas-v13.js`):
+  - confere o texto com o roteiro;
+  - mede a tipografia real no navegador;
+  - escolhe layout (A–F), nível e cores pelas regras de contraste;
+  - reaproveita os testes aprovados (C21, C61, C95) e refaz os styleframes 02, 04, 05 e 06 no sistema v13.
+- **Correções no lettering, encontradas na revisão das 99 telas:**
+  - espaçamento por colisão: o "I" fundia com o N em TREINOS, CANSATIVO e DESISTIR;
+  - escorridos proibidos em C, Ç, G, O, Q, S, U e acentos: a gota fazia ECHO virar "EÇHO" e depois "ECHQ";
+  - máscara estrutural com folga acima: os acentos sobre maiúsculas eram cortados (NÃO, LÁ).
+- Os três testes aprovados foram recalibrados para manter a mesma largura com o novo espaçamento.
+- **Duração:** 6:34, contra 5:34 no storyboard, por causa do spray mais lento e da ordem de leitura. Detalhes por tela em `docs/cenas-v13.md`.

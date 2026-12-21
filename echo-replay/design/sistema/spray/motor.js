@@ -58,7 +58,7 @@
     // escorridos: saem da parte de baixo de trechos quase horizontais (onde a tinta acumula), descem na vertical
     const esc = [];
     if (N.escorridos) {
-      const cand = amostras.filter((a) => Math.abs(a[4]) < .45 && a[7] > .2 && a[7] < .85).sort((a, b) => b[2] - a[2]);
+      const sem = new Set(spec.semGota || []); const cand = amostras.filter((a) => !sem.has(a[6]) && Math.abs(a[4]) < .45 && a[7] > .2 && a[7] < .85).sort((a, b) => b[2] - a[2]);
       const usados = [];
       for (const a of cand) { if (esc.length >= N.escorridos) break; if (usados.some((x) => Math.abs(x - a[1]) < R * 8)) continue; if (g() < .5) continue;
         usados.push(a[1]); esc.push({ x: a[1] + (g() - .5) * R * .4, y: a[2] + R * .62, L: R * (1.2 + g() * 1.6), w: R * (.34 + g() * .14), t0: ESCRITA + g() * .04 }); }

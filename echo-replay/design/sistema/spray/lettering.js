@@ -56,21 +56,41 @@ function suavizar(p, passo) {
  * opcoes: caixa (px, altura das maiúsculas), nivel ('clean'|'expressive'|'hero'), seed, rot (graus, palavra inteira),
  *         esqueleto (sobrepõe o do nível), tracking (1 = natural), inclinacao (sobrepõe o nível)
  */
+// perfis horizontais de uma letra (faixas de 60 unidades de altura): x mínimo e máximo da tinta em cada faixa
+function perfis(ts) {
+  const esq = {}, dir = {};
+  for (const t of ts) for (let i = 0; i < t.length; i++) {
+    const a = t[i], b = t[i + 1] || a, n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 20));
+    for (let j = 0; j <= n; j++) { const px = a[0] + (b[0] - a[0]) * j / n, py = a[1] + (b[1] - a[1]) * j / n, f = Math.floor(py / 60);
+      esq[f] = Math.min(esq[f] ?? 1e9, px); dir[f] = Math.max(dir[f] ?? -1e9, px); }
+  }
+  return { esq, dir };
+}
+
 function lettering(texto, o = {}) {
   const N = NIVEIS[o.nivel || 'clean'];
   const G = fonte(o.esqueleto || N.esqueleto);
   const k = (o.caixa || 120) / CAIXA_UN, g = rng(o.seed || 7), ges = N.gesto;
   const incl = Math.tan(((o.inclinacao ?? N.inclinacao) * Math.PI) / 180);
   const tracking = o.tracking ?? 1;
-  const tracos = []; let x = 0;
+  const tracos = [], semGota = []; let x = 0, dirAnt = null;
+  // espaçamento por colisão: hastes vizinhas (ex.: I + N) não podem encostar com o traço grosso do spray.
+  // Só abre espaço onde os perfis se tocariam; o resto do espaçamento do esqueleto é mantido.
+  const vaoMin = N.espessura * CAIXA_UN * 1.15 / (tracking || 1);
   for (const ch of texto.toLocaleUpperCase('pt-BR')) {
     const comp = COMPOSTAS[ch]; const base = PROPRIOS[ch] || G[comp ? comp[0] : ch] || G[ch];
-    if (!base || ch === ' ') { x += (G[' ']?.adv || 300) * .8; continue; }
+    if (!base || ch === ' ') { x += (G[' ']?.adv || 300) * .8; dirAnt = null; continue; }
     let ts = base.tracos.map((t) => t.map((p) => [...p]));
     if (comp) ts = ts.concat(ACENTOS[comp[1]](base.adv / 2));
+    const { esq, dir } = perfis(ts);
+    if (dirAnt) for (const b in esq) if (dirAnt[b] !== undefined) x = Math.max(x, dirAnt[b] - esq[b] + vaoMin);
+    dirAnt = {}; for (const b in dir) dirAnt[b] = dir[b] + x;
     // variações de desenho por letra
     const rot = (g() - .5) * 6 * ges * Math.PI / 180, esc = 1 + (g() - .5) * .1 * ges, dy = (g() - .5) * 40 * ges, cx = base.adv / 2, cy = CAIXA_UN / 2;
-    for (const t of ts) {
+    const nBase = base.tracos.length;
+    for (const [ti, t] of ts.entries()) {
+      // gota sob C/G lê como cedilha, sob O vira Q; S e U também mudam de leitura. Acentos e cedilha não escorrem
+      if ('CÇGOQSU'.includes(ch) || ti >= nBase) semGota.push(tracos.length);
       const pts = t.map(([px, py]) => { const ux = (px - cx) * esc, uy = (py - cy) * esc;
         return [cx + ux * Math.cos(rot) - uy * Math.sin(rot) + x, cy + ux * Math.sin(rot) + uy * Math.cos(rot) + dy]; });
       tracos.push(pts);
@@ -91,7 +111,7 @@ function lettering(texto, o = {}) {
   saida = saida.map((t) => t.map(([px, py]) => [+(px - x0).toFixed(2), +(py - y0).toFixed(2)]));
   // âncora: início da linha de base da primeira letra, nas coordenadas do asset (para posicionar na composição)
   const cx0 = -(o.caixa || 120) * Math.sin(rw), cy0 = (o.caixa || 120) * Math.cos(rw);
-  return { ancora: [+(cx0 - x0).toFixed(1), +(cy0 - y0).toFixed(1)], tracos: saida, largura: Math.ceil(Math.max(...xs) - x0 + folga), altura: Math.ceil(Math.max(...ys) - y0 + folga + R * 6), caixa: o.caixa || 120, nivel: o.nivel || 'clean', origem: [x0, y0] };
+  return { ancora: [+(cx0 - x0).toFixed(1), +(cy0 - y0).toFixed(1)], tracos: saida, largura: Math.ceil(Math.max(...xs) - x0 + folga), altura: Math.ceil(Math.max(...ys) - y0 + folga + R * 6), caixa: o.caixa || 120, nivel: o.nivel || 'clean', origem: [x0, y0], semGota };
 }
 
 module.exports = { lettering, fonte };
