@@ -142,4 +142,34 @@ const respingos = ({ cx, cy, n = 14, raio = 120, seed = 1, cor = C.preto }) => {
 const xis = ({ cx, cy, s = 40, seed = 1, cor = C.amarelo, sw = 12 }) => { const g = rng(seed); const j = () => (g() - .5) * s * .25; return `<path d="M${cx - s + j()},${cy - s + j()} L${cx + s + j()},${cy + s + j()} M${cx + s + j()},${cy - s * .9 + j()} L${cx - s * .9 + j()},${cy + s + j()}" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" fill="none" filter="url(#marcador)"/>`; };
 const fita = ({ x, y, w, h = 46, rot = 0, seed = 1, op = .82 }) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg);background:${texturaPapel(seed, 'claro')},rgba(244,244,242,${op});clip-path:${rasgado(w, h, 'de', seed, 6, 4)}"></div>`;
 
-module.exports = { pincelSuporte, respingos, xis, fita, C, rng, filtros, papelGeral, texturaPapel, densidade, rasgado, papel, circuloMao, ondasMao, seta, sublinhado, estrelaTorta, pinceladas, asteriscoMao, tally, reticula };
+
+// ---- rabiscos de marcador (v7.2, referência "Markers kit") ----
+const traco = (d, cor, sw, extra = '') => `<path d="${d}" fill="none" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" filter="url(#marcador)" ${extra}/>`;
+const jit = (g, a) => (g() - .5) * a;
+// coroa rabiscada (contorno + 3 bolinhas)
+const coroa = ({ x, y, w, h, seed = 1, cor = C.preto, sw = 11 }) => { const g = rng(seed); const P = [[0, h], [w * .06, h * .18], [w * .3, h * .55], [w * .5, 0], [w * .7, h * .55], [w * .94, h * .14], [w, h], [0, h + 4]];
+  const d = P.map(([a, b], i) => `${i ? 'L' : 'M'}${(x + a + jit(g, 8)).toFixed(1)},${(y + b + jit(g, 8)).toFixed(1)}`).join(' ');
+  const pts = [[w * .06, h * .18], [w * .5, 0], [w * .94, h * .14]].map(([a, b]) => `<circle cx="${(x + a).toFixed(1)}" cy="${(y + b - sw * 1.6).toFixed(1)}" r="${(sw * .9).toFixed(1)}" fill="${cor}"/>`).join('');
+  return traco(d, cor, sw) + `<g filter="url(#borda)">${pts}</g>`; };
+// raio em contorno
+const raio = ({ x, y, s = 1, rot = 0, seed = 1, cor = C.preto, sw = 9, fill = 'none' }) => { const g = rng(seed); const P = [[40, 0], [0, 110], [34, 104], [14, 200], [86, 72], [50, 78], [78, 0]];
+  const d = P.map(([a, b], i) => `${i ? 'L' : 'M'}${(a * s + jit(g, 5)).toFixed(1)},${(b * s + jit(g, 5)).toFixed(1)}`).join(' ') + 'Z';
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">${traco(d, cor, sw, `fill="${fill}"`)}</g>`; };
+// zigue-zague
+const zigue = ({ x, y, w, h = 40, n = 7, seed = 1, cor = C.preto, sw = 10, rot = 0 }) => { const g = rng(seed); let d = `M${x},${y}`; for (let i = 1; i <= n; i++) d += ` L${(x + w * i / n + jit(g, 6)).toFixed(1)},${(y + (i % 2 ? -h : 0) + jit(g, 6)).toFixed(1)}`;
+  return `<g transform="rotate(${rot} ${x + w / 2} ${y})">${traco(d, cor, sw)}</g>`; };
+// rabisco de preenchimento (vai-e-vem com laços)
+const rabisco = ({ x, y, w, h, linhas = 9, seed = 1, cor = C.preto, sw = 12, rot = 0 }) => { const g = rng(seed); let d = `M${x},${y}`; let px = x, py = y;
+  for (let i = 1; i <= linhas * 2; i++) { const ida = i % 2 === 1; const nx = ida ? x + w * (.75 + g() * .3) : x + w * (g() * .22); const ny = y + h * i / (linhas * 2) + jit(g, h / linhas * .8);
+    const c1x = px + (nx - px) * .35 + jit(g, 40), c1y = py + jit(g, 30), c2x = px + (nx - px) * .7 + jit(g, 40), c2y = ny + jit(g, 30);
+    d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${nx.toFixed(1)},${ny.toFixed(1)}`; px = nx; py = ny; }
+  return `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})">${traco(d, cor, sw)}</g>`; };
+// faíscas (traços curtos em leque)
+const faiscas = ({ cx, cy, r0 = 40, r1 = 90, a0 = -2.4, a1 = -.8, n = 4, seed = 1, cor = C.preto, sw = 10 }) => { const g = rng(seed); let d = '';
+  for (let i = 0; i < n; i++) { const a = a0 + (a1 - a0) * i / Math.max(1, n - 1) + jit(g, .12); const q = r0 + jit(g, 10), t = r1 + jit(g, 18); d += `M${(cx + q * Math.cos(a)).toFixed(1)},${(cy + q * Math.sin(a)).toFixed(1)} L${(cx + t * Math.cos(a)).toFixed(1)},${(cy + t * Math.sin(a)).toFixed(1)} `; }
+  return traco(d, cor, sw); };
+// brilho de 4 pontas em contorno
+const brilho = ({ cx, cy, s = 40, seed = 1, cor = C.preto, sw = 8, fill = 'none' }) => { const g = rng(seed); const k = s * .22; const P = [[0, -s], [k, -k], [s, 0], [k, k], [0, s], [-k, k], [-s, 0], [-k, -k]];
+  return traco(P.map(([a, b], i) => `${i ? 'L' : 'M'}${(cx + a + jit(g, 4)).toFixed(1)},${(cy + b + jit(g, 4)).toFixed(1)}`).join(' ') + 'Z', cor, sw, `fill="${fill}"`); };
+
+module.exports = { coroa, raio, zigue, rabisco, faiscas, brilho, pincelSuporte, respingos, xis, fita, C, rng, filtros, papelGeral, texturaPapel, densidade, rasgado, papel, circuloMao, ondasMao, seta, sublinhado, estrelaTorta, pinceladas, asteriscoMao, tally, reticula };

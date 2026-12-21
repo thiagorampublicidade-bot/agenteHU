@@ -119,3 +119,8 @@ Direção geral v6 aprovada e preservada (paleta, lambe-lambe, fotos naturais, t
 ### v7.1 — ajustes do cliente
 - "Quantos" e "a gente fez" deixam o lettering/gestual e passam para o estrutural forte: Anybody 900, expandida (wdth 128) em "Quantos" e condensada (wdth 78) em "a gente fez".
 - **Regra nova: nenhuma imagem dentro de fontes.** O 72 virou número sólido amarelo, e a foto foi para um papel com fita ao lado. O "?" voltou a ter ponto de tinta (a foto saiu). No 10, a foto foi afastada para não aparecer pelo miolo do "0".
+
+### v7.2 — "vitórias" e rabiscos de marcador
+- "vitórias," passa para Anton (condensada pesada, como o "MARKERS" da referência "Markers kit"), em amarelo com borda orgânica, sem sombra e com a vírgula na mesma fonte.
+- **Nova biblioteca de rabiscos de marcador** em `materia.js`: `coroa`, `raio`, `zigue`, `rabisco` (preenchimento vai-e-vem), `faiscas` e `brilho` (4 pontas). Todos têm traço grosso, ponta redonda e filtro `#marcador`, sempre na paleta oficial.
+- **Densidade:** alta no frame 10 (coroa sobre o "1", rabisco + raio, brilho, faíscas, zigue-zague); leve em 01, 72 e 47 (1 ou 2 elementos); nenhum em 5 e 9, que seguem a intensidade baixa e média.
