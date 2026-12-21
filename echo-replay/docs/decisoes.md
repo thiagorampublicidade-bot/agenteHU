@@ -230,3 +230,13 @@ Referência principal: artes "confra ECHO 2026" (amarelo + tag branca; off-white
   - máscara estrutural com folga acima: os acentos sobre maiúsculas eram cortados (NÃO, LÁ).
 - Os três testes aprovados foram recalibrados para manter a mesma largura com o novo espaçamento.
 - **Duração:** 6:34, contra 5:34 no storyboard, por causa do spray mais lento e da ordem de leitura. Detalhes por tela em `docs/cenas-v13.md`.
+
+### v13.4 — Duração de volta à do storyboard (5:36)
+
+- **Pedido do cliente:** voltar a cerca de 5:30.
+- **Orçamento por tela** (`durAlvo` em `cena.js`): cada tela tem como alvo a duração do storyboard e, quando passa dele, é comprimida em níveis (intervalos menores → spray mais rápido, no máximo até a velocidade original → leitura de 0,8 s).
+  - 33 telas não mudaram;
+  - 27 voltaram à velocidade original do spray;
+  - as demais ficaram no meio-termo.
+- **Fotos:** a leitura do texto passa a acontecer enquanto as fotos pousam.
+- **Ajustes pontuais:** a revelação dos 72 tracinhos caiu de 1,6 s para 1,0 s, e o intervalo entre as fotos dos mosaicos, de 0,2 s para 0,14 s.

@@ -143,7 +143,7 @@ function compor(sc, med) {
 
   // fotos
   let fts = [], passoFotos = .34, fotosAntes = false;
-  if (sc.mosaico) { fts = MOSAICO.pos.map(([x, yy, w, h, r], i) => ({ x, y: yy, w, h, rot: r, foto: MOSAICO.fotos[i], seed: 90 + i, pos: '50% 40%' })); passoFotos = .2; }
+  if (sc.mosaico) { fts = MOSAICO.pos.map(([x, yy, w, h, r], i) => ({ x, y: yy, w, h, rot: r, foto: MOSAICO.fotos[i], seed: 90 + i, pos: '50% 40%' })); passoFotos = .14; }
   else fts = posFotos(fotos.length, ladoFoto).map((p, i) => ({ ...p, foto: fotos[i], seed: seed + 50 + i, pos: '50% 40%', fita: i === 0 ? { x: p.w / 2 - 50, w: 110, rot: -3 } : null }));
   return { tom, itens, fotos: fts, passoFotos, fotosAntes, modelo, niveis: pecas.filter((p) => p.k === 'g').map((p) => p.nivel) };
 }
@@ -158,7 +158,7 @@ const especiais = {
     return { tom: 'preto', modelo: 'B', niveis: ['expressive'], itens: [
       { x: 128, y: 150, st: EST(600), cor: C.amarelo, html: '72' },
       sprayAjustado('TREINOS.', { caixa: 160, nivel: 'expressive', cor: CORES.branco, rot: -5, seed: 72 }).moverPara(150, 642),
-      { x: 140, y: 946, st: `width:${Math.ceil(t72.largura) + 10}px;height:44px;opacity:.55`, html: `<svg width="${Math.ceil(t72.largura) + 10}" height="44">${t72.svg}</svg>`, revela: 'esquerda', durRevela: 1.6 }],
+      { x: 140, y: 946, st: `width:${Math.ceil(t72.largura) + 10}px;height:44px;opacity:.55`, html: `<svg width="${Math.ceil(t72.largura) + 10}" height="44">${t72.svg}</svg>`, revela: 'esquerda', durRevela: 1.0 }],
       fotos: [{ x: 1240, y: 150, w: 520, h: 334, foto: 'treino-2026-01-31', pos: '50% 45%', rot: 4, seed: 21, fita: { x: 210, w: 130, rot: -4 } },
         { x: 1400, y: 560, w: 260, h: 326, foto: 'treino-2025-12-23', pos: '50% 40%', rot: -5, seed: 22 }] }; },
   '03-10': () => ({ tom: 'amarelo', modelo: 'A', niveis: ['expressive'], itens: [
@@ -175,7 +175,7 @@ const especiais = {
     sprayAjustado('E', { caixa: 210, nivel: 'clean', cor: CORES.amarelo, rot: -6, seed: 9 }).moverPara(430, 470),
     { x: 680, y: 250, st: EST(600, 0), cor: C.off, html: '9' },
     { x: 1106, y: 666, st: APOIO(78, 500, '.1em'), cor: C.off, html: 'DERROTAS.' }] }),
-  '06-47': () => ({ tom: 'preto', modelo: 'D', niveis: ['clean'], passoFotos: .2, itens: [
+  '06-47': () => ({ tom: 'preto', modelo: 'D', niveis: ['clean'], passoFotos: .14, itens: [
     sprayAjustado('TREINOS', { caixa: 128, maxW: 560, nivel: 'clean', cor: CORES.branco, rot: -6, seed: 47 }).moverPara(1262, 236),
     { x: 1276, y: 410, st: APOIO(62), cor: C.off, html: 'REGISTRADOS:' },
     { x: 1262, y: 510, st: EST(300), cor: C.amarelo, html: '47.' }],
@@ -200,11 +200,11 @@ const ESCUDO = () => ({ tom: 'preto', modelo: 'A', niveis: [], itens: [{ x: 818,
   textos.add('e\u0000H H'); textos.add('e\u0000H');
   const med = await medir([...textos].map((t) => t.split('\u0000')));
   med.espaco = med['e|H H'] - 2 * med['e|H'];
-  const lista = [], cont = { clean: 0, expressive: 0, hero: 0 }, modelos = {};
+  const compr = {}; const lista = [], cont = { clean: 0, expressive: 0, hero: 0 }, modelos = {};
   let ini = 0;
   for (const sc of SB) {
     const c = sc.ref ? especiais[sc.ref]() : sc.b === 58 ? T03() : sc.flipbook ? FLIP() : sc.escudo ? ESCUDO() : compor(sc, med);
-    const p = pagina({ raiz: '../../../../', durMin: sc.dur ?? 0, leitura: 1, ...c });
+    const p = pagina({ raiz: '../../../../', durAlvo: sc.dur, leitura: 1, ...c }); compr[p.nivelT] = (compr[p.nivelT] || 0) + 1;
     fs.writeFileSync(path.join(HT, sc.id + '.html'), p.html);
     c.niveis.forEach((n) => cont[n]++); modelos[c.modelo] = (modelos[c.modelo] || 0) + 1;
     lista.push({ id: sc.id, b: sc.b, ato: sc.ato, tom: c.tom, modelo: c.modelo, niveis: c.niveis, durStoryboard: sc.dur, total: +p.total.toFixed(2), ini: +ini.toFixed(2), m: sc.m, t: sc.t, musica: sc.musica, ref: sc.ref });
@@ -214,5 +214,6 @@ const ESCUDO = () => ({ tom: 'preto', modelo: 'A', niveis: [], itens: [{ x: 818,
   const nG = cont.clean + cont.expressive + cont.hero, pct = (n) => Math.round(n / nG * 100) + '%';
   console.log(`${lista.length} telas · ${Math.floor(ini / 60)}:${String(Math.round(ini % 60)).padStart(2, '0')}`);
   console.log(`níveis: clean ${cont.clean} (${pct(cont.clean)}) · expressive ${cont.expressive} (${pct(cont.expressive)}) · hero ${cont.hero} (${pct(cont.hero)})`);
-  console.log('modelos:', JSON.stringify(modelos));
+  console.log('modelos:', JSON.stringify(modelos)); console.log('compressão de tempo (nível: telas):', JSON.stringify(compr));
+  const acima = lista.filter((c) => c.total > c.durStoryboard + .05); console.log('telas acima do storyboard:', acima.map((c) => `${c.id} +${(c.total - c.durStoryboard).toFixed(1)}s`).join(' ') || 'nenhuma');
 })();

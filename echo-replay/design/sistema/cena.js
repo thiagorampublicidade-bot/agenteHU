@@ -37,7 +37,7 @@ function sprayAjustado(texto, { caixa, maxW = 1e9, nivel, cor, rot = 0, seed = 5
 const cartao = ({ w, h, rot = 0, rotulo }) => `<div style="position:absolute;left:0;top:0;width:${w + 28}px;height:${h + 60}px;transform:rotate(${rot}deg);background:#F2EFE8">
   <div style="position:absolute;left:14px;top:14px;width:${w}px;height:${h}px;background:repeating-linear-gradient(45deg,#C9C6BE 0 2px,#D9D6CE 2px 18px);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:Archivo;font-weight:600;font-stretch:72%;font-size:30px;letter-spacing:.06em;color:#4A4A50">${rotulo.toLocaleUpperCase('pt-BR')}</div></div>`;
 
-function pagina({ tom, itens, fotos = [], extra = '', raiz = '../../../', durMin = 0, leitura = 1.2, passoFotos = .34, fotosAntes = false, grao }) {
+function pagina({ tom, itens, fotos = [], extra = '', raiz = '../../../', durMin = 0, durAlvo = 0, leitura = 1.2, passoFotos = .34, fotosAntes = false, grao }) {
   const FT = (n) => `${raiz}materiais/fotos/${n}.jpg`;
   const durBloco = .32; const VOO = .62;
   const rnd = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -45,18 +45,29 @@ function pagina({ tom, itens, fotos = [], extra = '', raiz = '../../../', durMin
     return { ...f, W, H, t0: +(t0 + i * passoFotos).toFixed(3),
       dx: daDir ? Math.round(1920 - f.x + 40 + rnd(f.seed) * 80) : -Math.round(f.x + W + 40 + rnd(f.seed) * 80),
       dy: Math.round(-70 + rnd(f.seed + 1) * 130), r0: +((10 + rnd(f.seed + 2) * 6) * (i % 2 ? -1 : 1) * (daDir ? 1 : -1)).toFixed(2) }; });
-  // linha do tempo
-  let t = .25, pols = [];
-  if (fotosAntes && fotos.length) { pols = mkPols(t); t = pols.at(-1).t0 + VOO + .15; }
-  const ests = [], sps = [];
-  itens.forEach((it) => {
-    if (it.spec) { sps.push({ ...it, t0: t, durT: it.dur / ESCRITA }); t += it.dur + .2; }
-    else { const d = it.durRevela ?? durBloco; ests.push({ ...it, t0: it.junto ? ests.at(-1).t0 + .1 : t, d }); if (!it.junto) t += it.passo ?? .38; }
-  });
-  const fimTexto = Math.max(t, ...sps.map((s) => s.t0 + s.durT), ...ests.map((e) => e.t0 + e.d));
-  if (!fotosAntes && fotos.length) pols = mkPols(fimTexto + .05);
-  const fim = Math.max(fimTexto, pols.length ? pols.at(-1).t0 + VOO + .45 : 0);
-  const total = Math.max(durMin, fim + leitura);
+  // linha do tempo. Com durAlvo (duração do storyboard), comprime em níveis até caber:
+  // intervalos menores → spray mais rápido (no máximo até a velocidade original da v13) → leitura um pouco menor.
+  // Telas que já cabem ficam no nível 0, idênticas.
+  const NIVEIS_T = [{ vao: .2, passo: .38, fs: 1, ler: leitura }, { vao: .1, passo: .32, fs: 1, ler: Math.min(leitura, .9) },
+    { vao: .08, passo: .3, fs: .85, ler: Math.min(leitura, .85) }, { vao: .06, passo: .28, fs: .7, ler: .8 }, { vao: .05, passo: .26, fs: .58, ler: .8 }];
+  const montar = (N) => {
+    let t = .25, pols = [];
+    if (fotosAntes && fotos.length) { pols = mkPols(t); t = pols.at(-1).t0 + VOO + .15; }
+    const ests = [], sps = [];
+    itens.forEach((it) => {
+      if (it.spec) { const d = it.dur * N.fs; sps.push({ ...it, t0: t, durT: d / ESCRITA }); t += d + N.vao; }
+      else { const d = it.durRevela ?? durBloco; ests.push({ ...it, t0: it.junto ? ests.at(-1).t0 + .1 : t, d }); if (!it.junto) t += Math.min(it.passo ?? .38, N.passo); }
+    });
+    const fimTexto = Math.max(t, ...sps.map((s) => s.t0 + s.durT), ...ests.map((e) => e.t0 + e.d));
+    if (!fotosAntes && fotos.length) pols = mkPols(fimTexto + .05);
+    // a leitura do texto acontece enquanto as fotos pousam; depois da última foto, meio segundo para assentar
+    const fim = Math.max(fimTexto + N.ler, pols.length ? pols.at(-1).t0 + VOO + .5 : 0);
+    return { ests, sps, pols, fim };
+  };
+  let nivelT = 0, m = montar(NIVEIS_T[0]);
+  if (durAlvo) while (m.fim > durAlvo + .01 && nivelT < NIVEIS_T.length - 1) m = montar(NIVEIS_T[++nivelT]);
+  const { ests, sps, pols, fim } = m;
+  const total = Math.max(durMin, durAlvo || 0, fim);
 
   const blocos = ests.map((e) => `<div class="est" data-t="${e.t0.toFixed(2)}" data-d="${e.d}" data-r="${e.revela || 'baixo'}" style="position:absolute;left:${e.x}px;top:${e.y}px;${e.st || ''};color:${e.cor || 'inherit'}">${e.html}</div>`).join('');
   const telas = sps.map((s, i) => `<canvas id="sp${i}" style="position:absolute;left:${s.left}px;top:${s.top}px;width:${s.spec.largura}px;height:${s.spec.altura}px"></canvas>`).join('');
@@ -104,7 +115,7 @@ window.quadro = (t) => {
 };
 window.TOTAL = T.total; quadro(99);
 </script></body></html>`;
-  return { html, total, sprays: sps };
+  return { html, total, sprays: sps, nivelT };
 }
 
 module.exports = { pagina, spray, sprayAjustado, caixaTinta, EST, APOIO, C, M };
