@@ -41,3 +41,8 @@ Ver o briefing inicial: manual de marca, fontes, dados do ano, materiais audiovi
 - Uma frase por tela; frases longas divididas só em quebras de linha, sem alterar o texto.
 - Animação de entrada termina antes de começar a contagem do tempo de leitura.
 - Duração estimada da versão completa: 4 min 30 s a 5 min.
+
+## 2026-12-21 — Etapa de storyboard obrigatória
+- Pedido do cliente: discutir o vídeo numa etapa de storyboard antes de executar.
+- Fluxo: poses do mascote + style frames estáticos (aprovação de design) → storyboard cena a cena (texto, composição, transição, música) → aprovação → só então animação no Remotion e render.
+- Style frames v1 gerados por `design/build-frames.js` (HTML 1920×1080). As prévias PNG ficam fora do git (`previews/`) por conterem fotos de atletas.

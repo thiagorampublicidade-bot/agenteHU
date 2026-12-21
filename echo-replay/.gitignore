@@ -1,0 +1,8 @@
+# Repositório público: fotos/vídeos de atletas e renders não vão para o git
+materiais/fotos/*
+materiais/videos/*
+materiais/audio/*
+previews/
+renders/
+node_modules/
+!materiais/*/.gitkeep
