@@ -99,3 +99,19 @@ Ver o briefing inicial: manual de marca, fontes, dados do ano, materiais audiovi
 - **Intensidades:** alta no 10, média na pergunta, no 72, no 5 e no 47, baixa no 9.
 - **Folha de contato:** 47 quadros exatos. As 10 amostras aparecem uma vez cada e os outros 37 quadros são marcadores técnicos neutros, sem inventar registros.
 - Fontes novas em `materiais/fontes/` (OFL): Big Shoulders Display, Unbounded e Fraunces.
+
+## 2026-12-21 — Styleframes v7: refinamento tipográfico (lettering autoral)
+
+Direção geral v6 aprovada e preservada (paleta, lambe-lambe, fotos naturais, texturas, composições, escala reduzida). Só a tipografia mudou.
+
+- **60% estrutural:** Anybody (todos os números: 72, 10, 5, 9) e Big Shoulders (palavras de leitura imediata). O 9 saiu da Fraunces e entrou na Anybody, para que vitórias, empates e derrotas tenham parentesco tipográfico.
+- **30% lettering experimental:** Knewave (OFL), pincel display, em "Quantos", "?", "vitórias" e "Treinos". Recebe intervenções por caractere através do helper `L()`: altura e largura de 5–15%, rotação de ±3° e linha de base sutil, em no máximo 1–3 letras por palavra.
+- **10% gestual:** Kaushan Script (OFL), em "a gente fez", "e" e na vírgula de "vitórias,".
+- **Acabamentos:**
+  - filtro `#organico` (borda orgânica + falhas mínimas de tinta);
+  - `#seco` (dry brush localizado em uma letra);
+  - sombra chapada (`sombra()`) em "vitórias" (off-white) e "empates" (amarelo).
+  - Sem extrusão 3D nem efeito cartoon.
+- **Ransom note** continua proibido: as palavras ficam em uma única faixa e numa só cor.
+- **Saem do sistema:** Fraunces, Unbounded e Permanent Marker.
+- **Animação prevista** (fase Remotion): revelação de traço para o gestual, máscara para o lettering, entrada em bloco para o estrutural. A composição fica estável durante a leitura.
