@@ -1,0 +1,10 @@
+{
+  "JOGAR": { "texto": "JOGAR.", "caixa": 150, "maxW": 560, "nivel": "expressive", "cor": "#0A0A0B", "rot": -4, "seed": 8 },
+  "SEMPARAR": { "texto": "SEM PARAR.", "caixa": 170, "maxW": 1260, "nivel": "hero", "cor": "#F4F4F2", "rot": -4, "seed": 41 },
+  "EDUARDA": { "texto": "EDUARDA,", "caixa": 150, "maxW": 640, "nivel": "expressive", "cor": "#F4F4F2", "rot": -3, "seed": 17 },
+  "ESTATISTICA": { "texto": "NÃO CABE EM ESTATÍSTICA.", "caixa": 140, "maxW": 1680, "nivel": "hero", "cor": "#FFD500", "rot": -3, "seed": 63 },
+  "TENTOU": { "texto": "TENTOU DE NOVO.", "caixa": 190, "maxW": 1640, "nivel": "hero", "cor": "#0A0A0B", "rot": -4, "seed": 77 },
+  "COMECO": { "texto": "COMEÇO.", "caixa": 230, "maxW": 1500, "nivel": "hero", "cor": "#FFD500", "rot": -4, "seed": 91 },
+  "SOCIAL": { "texto": "ECHO SOCIAL.", "caixa": 210, "maxW": 1500, "nivel": "hero", "cor": "#FFD500", "rot": -4, "seed": 33 },
+  "AGORA": { "texto": "COMEÇA AGORA.", "caixa": 220, "maxW": 1650, "nivel": "hero", "cor": "#0A0A0B", "rot": -4, "seed": 99 }
+}

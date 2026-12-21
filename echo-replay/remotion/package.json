@@ -1,0 +1,29 @@
+{
+  "name": "echo-replay-v14",
+  "private": true,
+  "version": "14.1.0",
+  "description": "Echo Replay 2026 — V14.1 (Remotion)",
+  "scripts": {
+    "prep": "node scripts/prep.js",
+    "studio": "npm run prep && remotion studio",
+    "still": "remotion still",
+    "render": "npm run prep && node scripts/conferir.js && remotion render EchoReplay renders/echo-replay-v14.1.mp4 --gl=swangle",
+    "conferir": "node scripts/conferir.js",
+    "mapa": "npm run prep && node scripts/mapa.js",
+    "trilha": "python3 scripts/trilha.py",
+    "quadros": "node scripts/quadros.mjs",
+    "revisao": "remotion render EchoReplay renders/echo-replay-v14.1-revisao.mp4 --scale=0.5 --crf=28 --gl=swangle"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.551",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/renderer": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}

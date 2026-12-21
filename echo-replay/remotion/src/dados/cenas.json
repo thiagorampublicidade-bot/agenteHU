@@ -1,0 +1,479 @@
+[
+ {
+  "id": "S01",
+  "ato": 1,
+  "dur": 5,
+  "tipo": "foto",
+  "textos": [
+   "Se você pudesse voltar ao primeiro dia..."
+  ]
+ },
+ {
+  "id": "S02",
+  "ato": 1,
+  "dur": 4,
+  "tipo": "foto",
+  "textos": [
+   "O que diria para aquela versão de você?"
+  ]
+ },
+ {
+  "id": "S03",
+  "ato": 1,
+  "dur": 5,
+  "tipo": "respiro",
+  "textos": [
+   "Você imaginava tudo o que viveria aqui?"
+  ]
+ },
+ {
+  "id": "S04",
+  "ato": 2,
+  "dur": 4.5,
+  "tipo": "motion",
+  "textos": [
+   "29.11.2025",
+   "O dia em que tudo começou."
+  ]
+ },
+ {
+  "id": "S05",
+  "ato": 2,
+  "dur": 6,
+  "tipo": "foto",
+  "textos": [
+   "Um ensaio.",
+   "Um sonho.",
+   "E algumas meninas dispostas a acreditar."
+  ]
+ },
+ {
+  "id": "S06",
+  "ato": 2,
+  "dur": 5,
+  "tipo": "foto",
+  "textos": [
+   "A gente não sabia exatamente onde ia chegar.",
+   "Só sabia que queria jogar."
+  ]
+ },
+ {
+  "id": "S07",
+  "ato": 2,
+  "dur": 5,
+  "tipo": "foto",
+  "textos": [
+   "E, aos poucos, aquela quadra começou a virar um lugar nosso."
+  ]
+ },
+ {
+  "id": "S08",
+  "ato": 3,
+  "dur": 4,
+  "tipo": "motion",
+  "textos": [
+   "E em 2026, a gente escolheu voltar.",
+   "Muitas vezes."
+  ]
+ },
+ {
+  "id": "S09",
+  "ato": 3,
+  "dur": 7.5,
+  "tipo": "motion",
+  "textos": [
+   "72 TREINOS",
+   "144 HORAS DENTRO DE QUADRA",
+   "8.640 MINUTOS DE VÔLEI"
+  ]
+ },
+ {
+  "id": "S10",
+  "ato": 3,
+  "dur": 5,
+  "tipo": "motion",
+  "textos": [
+   "Se juntássemos tudo...",
+   "Seriam seis dias inteiros de vôlei. Sem parar."
+  ]
+ },
+ {
+  "id": "S11",
+  "ato": 3,
+  "dur": 3.5,
+  "tipo": "motion",
+  "textos": [
+   "E quando o assunto foi presença...",
+   "Duas atletas se destacaram."
+  ]
+ },
+ {
+  "id": "S12",
+  "ato": 3,
+  "dur": 5.5,
+  "tipo": "foto",
+  "textos": [
+   "GABI",
+   "CAROL",
+   "O compromisso de vocês fez a diferença."
+  ]
+ },
+ {
+  "id": "S13",
+  "ato": 4,
+  "dur": 3.5,
+  "tipo": "foto",
+  "textos": [
+   "O nosso sonho cresceu.",
+   "E ainda tinha espaço para mais gente."
+  ]
+ },
+ {
+  "id": "S14",
+  "ato": 4,
+  "dur": 3.5,
+  "tipo": "motion",
+  "textos": [
+   "Em março, abrimos as portas.",
+   "E a nossa história ganhou novos rostos."
+  ]
+ },
+ {
+  "id": "S15",
+  "ato": 4,
+  "dur": 8,
+  "tipo": "foto",
+  "textos": [
+   "Jessica",
+   "Brabo",
+   "Jasminy",
+   "Gleice",
+   "Juliana",
+   "Ana Alice",
+   "Karen",
+   "Laura"
+  ]
+ },
+ {
+  "id": "S16",
+  "ato": 4,
+  "dur": 3,
+  "tipo": "motion",
+  "textos": [
+   "E, durante o ano, outras histórias se juntaram à nossa."
+  ]
+ },
+ {
+  "id": "S17",
+  "ato": 4,
+  "dur": 9,
+  "tipo": "foto",
+  "textos": [
+   "Amanda",
+   "Ana Julia",
+   "Yasmin",
+   "Vitória",
+   "Polly",
+   "Luana",
+   "Rayssa",
+   "Viviane",
+   "Aramiza"
+  ]
+ },
+ {
+  "id": "S18",
+  "ato": 4,
+  "dur": 5.5,
+  "tipo": "foto",
+  "textos": [
+   "Cada uma chegou em um momento diferente.",
+   "Cada uma trouxe algo novo.",
+   "E todas ajudaram a construir o Echo."
+  ]
+ },
+ {
+  "id": "S19",
+  "ato": 4,
+  "dur": 8,
+  "tipo": "foto",
+  "textos": [
+   "E nessa caminhada, encontramos alguém que acreditou no nosso potencial.",
+   "Que nos ensinou a olhar além dos nossos limites.",
+   "Eduarda, que bom ter você com a gente."
+  ]
+ },
+ {
+  "id": "S20",
+  "ato": 5,
+  "dur": 6,
+  "tipo": "foto",
+  "textos": [
+   "Enquanto isso, o nosso sonho ganhava forma.",
+   "6 BOLAS NOVAS",
+   "REDE PERSONALIZADA",
+   "SITE OFICIAL",
+   "ASSISTENTE VIRTUAL"
+  ]
+ },
+ {
+  "id": "S21",
+  "ato": 5,
+  "dur": 4.5,
+  "tipo": "motion",
+  "textos": [
+   "47 TREINOS REGISTRADOS",
+   "14 AMISTOSOS REGISTRADOS",
+   "2 JOGOS DE TORNEIO REGISTRADOS"
+  ]
+ },
+ {
+  "id": "S22",
+  "ato": 5,
+  "dur": 5.5,
+  "tipo": "respiro",
+  "textos": [
+   "A gente conseguiu contar os treinos.",
+   "Os jogos.",
+   "As horas dentro de quadra.",
+   "Mas algumas coisas não deu para contar."
+  ]
+ },
+ {
+  "id": "S23",
+  "ato": 5,
+  "dur": 12,
+  "tipo": "foto",
+  "textos": [
+   "As risadas.",
+   "As resenhas.",
+   "As amizades que começaram aqui.",
+   "E aqueles dias em que tudo o que a gente precisava era estar na quadra."
+  ]
+ },
+ {
+  "id": "S24",
+  "ato": 5,
+  "dur": 4.5,
+  "tipo": "respiro",
+  "textos": []
+ },
+ {
+  "id": "S25",
+  "ato": 5,
+  "dur": 3.5,
+  "tipo": "motion",
+  "textos": [
+   "TEM COISA QUE NÃO CABE EM ESTATÍSTICA."
+  ]
+ },
+ {
+  "id": "S26",
+  "ato": 6,
+  "dur": 3.5,
+  "tipo": "motion",
+  "textos": [
+   "Agora, dentro de quadra...",
+   "Nem sempre foi fácil."
+  ]
+ },
+ {
+  "id": "S27",
+  "ato": 6,
+  "dur": 5,
+  "tipo": "motion",
+  "textos": [
+   "24 AMISTOSOS",
+   "9 DERROTAS",
+   "5 EMPATES",
+   "10 VITÓRIAS"
+  ]
+ },
+ {
+  "id": "S28",
+  "ato": 6,
+  "dur": 5,
+  "tipo": "foto",
+  "textos": [
+   "Teve dia em que nada dava certo.",
+   "Teve frustração.",
+   "Teve vontade de fazer diferente."
+  ]
+ },
+ {
+  "id": "S29",
+  "ato": 6,
+  "dur": 5,
+  "tipo": "motion",
+  "textos": [
+   "E foi exatamente isso que a gente fez.",
+   "Voltou.",
+   "Treinou.",
+   "Tentou de novo."
+  ]
+ },
+ {
+  "id": "S30",
+  "ato": 6,
+  "dur": 5,
+  "tipo": "foto",
+  "textos": [
+   "A maioria das nossas vitórias veio na segunda metade do ano."
+  ]
+ },
+ {
+  "id": "S31",
+  "ato": 6,
+  "dur": 4.5,
+  "tipo": "foto",
+  "textos": [
+   "A gente estava aprendendo.",
+   "A gente estava evoluindo."
+  ]
+ },
+ {
+  "id": "S32",
+  "ato": 6,
+  "dur": 3.5,
+  "tipo": "motion",
+  "textos": [
+   "E ISSO ERA SÓ O COMEÇO."
+  ]
+ },
+ {
+  "id": "S33",
+  "ato": 7,
+  "dur": 4.5,
+  "tipo": "respiro",
+  "textos": [
+   "E antes que o ano terminasse...",
+   "Veio uma lembrança que vamos guardar com carinho."
+  ]
+ },
+ {
+  "id": "S34",
+  "ato": 7,
+  "dur": 5.5,
+  "tipo": "respiro",
+  "textos": [
+   "Talvez, daqui a alguns anos, a gente tenha uma coleção inteira.",
+   "Mas nenhum deles será como este."
+  ]
+ },
+ {
+  "id": "S35",
+  "ato": 7,
+  "dur": 6,
+  "tipo": "foto",
+  "textos": [
+   "O NOSSO PRIMEIRO TROFÉU."
+  ]
+ },
+ {
+  "id": "S36",
+  "ato": 7,
+  "dur": 5.5,
+  "tipo": "foto",
+  "textos": [
+   "O primeiro de uma história que ainda estamos escrevendo."
+  ]
+ },
+ {
+  "id": "S37",
+  "ato": 8,
+  "dur": 4.5,
+  "tipo": "motion",
+  "textos": [
+   "2027.",
+   "AGORA A GENTE QUER MAIS."
+  ]
+ },
+ {
+  "id": "S38",
+  "ato": 8,
+  "dur": 8,
+  "tipo": "motion",
+  "textos": [
+   "Mais competição.",
+   "Os principais torneios da cidade.",
+   "O nosso próprio torneio.",
+   "Mais estrutura.",
+   "Mais preparação.",
+   "Análise de desempenho.",
+   "Um Echo ainda mais forte."
+  ]
+ },
+ {
+  "id": "S39",
+  "ato": 8,
+  "dur": 7,
+  "tipo": "foto",
+  "textos": [
+   "Em janeiro...",
+   "Uma nova temporada.",
+   "Um novo manto.",
+   "Um ensaio feito especialmente para vocês."
+  ]
+ },
+ {
+  "id": "S40",
+  "ato": 8,
+  "dur": 6,
+  "tipo": "motion",
+  "textos": [
+   "E o nosso próximo desafio vai além das linhas da quadra.",
+   "ECHO SOCIAL.",
+   "Arrecadações. Aulões. Inclusão."
+  ]
+ },
+ {
+  "id": "S41",
+  "ato": 8,
+  "dur": 6.5,
+  "tipo": "motion",
+  "textos": [
+   "Porque a força do nosso time também pode transformar o mundo ao nosso redor.",
+   "Queremos que mais pessoas encontrem no esporte aquilo que encontramos aqui."
+  ]
+ },
+ {
+  "id": "S42",
+  "ato": 9,
+  "dur": 9.5,
+  "tipo": "foto",
+  "textos": [
+   "Para quem estava lá no primeiro dia.",
+   "Para quem chegou durante o caminho.",
+   "Para quem dividiu a quadra, as dificuldades e as conquistas.",
+   "Para cada mulher que ajudou a escrever essa história."
+  ]
+ },
+ {
+  "id": "S43",
+  "ato": 9,
+  "dur": 7.5,
+  "tipo": "foto",
+  "textos": [
+   "O Echo também é seu.",
+   "Olha o que a gente construiu juntas."
+  ]
+ },
+ {
+  "id": "S44",
+  "ato": 9,
+  "dur": 4.5,
+  "tipo": "motion",
+  "textos": [
+   "Em 2026, construímos um time.",
+   "Em 2027, vamos fazer história."
+  ]
+ },
+ {
+  "id": "S45",
+  "ato": 9,
+  "dur": 6,
+  "tipo": "motion",
+  "textos": [
+   "2027 COMEÇA AGORA."
+  ]
+ }
+]

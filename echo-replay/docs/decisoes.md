@@ -248,3 +248,11 @@ Referência principal: artes "confra ECHO 2026" (amarelo + tag branca; off-white
 - 39 fotos por ID (`materiais/fotos/v14/NN.ext`, fora do git), placeholders neutros nos espaços definitivos; guia em `docs/v14/guia-fotos.md`/`.csv`.
 - Grafite restrito a 8 cenas (assinatura). Geist (fonte do manual) nas frases de apoio; Archivo mantida como estrutural.
 - Implementação prevista em Remotion após aprovação.
+
+## V14.1 — animatic de movimento (Remotion)
+
+- Implementado em `echo-replay/remotion/` (Remotion 4.0.551). O texto vem só de `src/dados/cenas.json`, conferido contra `design/v14/roteiro.js` por `npm run conferir`; as divisões visuais de uma linha usam `divide()`, que falha se os pedaços não recompõem a frase exata.
+- Fotos são substituídas por arquivo numerado (`materiais/fotos/v14/NN.*`), sem refazer a linha do tempo; ajuste fino em `src/dados/ajustes.json`. Placeholders limitam o zoom a 1,3 só para legibilidade do rótulo.
+- S17 passou a trios iguais (480 × 600) para as 9 chegadas; S33/S34 abrem em detalhes do troféu; S22 sem números para não antecipar o 24.
+- Trilha provisória sintetizada (autoria própria) com efeitos alinhados; música definitiva pendente.
+- Renders, áudio e fotos ficam fora do git (repositório público).
