@@ -1,0 +1,120 @@
+// Materialidade analógica — papel, tinta, rasgos, gestos. Tudo determinístico (seed fixa):
+// a mesma textura em todos os renders, sem flicker quando animado.
+const C = { preto: '#0A0A0B', amarelo: '#FFD500', off: '#F4F4F2', papel: '#EDEAE2', cinza: '#AEAEB3' };
+const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+// ---- filtros SVG (camadas 3, 4 e 5) ----
+const filtros = `<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -12 9.2" result="furos"/>
+  <feComposite in="SourceGraphic" in2="furos" operator="in" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3" result="d"/>
+  <feDisplacementMap in="s" in2="d" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="gasto" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="11" result="n"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="5" result="m"/>
+  <feComposite in="n" in2="m" operator="arithmetic" k2="1" k3="1.1" result="nm"/>
+  <feColorMatrix in="nm" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 0 0 0 7.6" result="furos"/>
+  <feComposite in="SourceGraphic" in2="furos" operator="in" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="d"/>
+  <feDisplacementMap in="s" in2="d" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="borda" x="-3%" y="-3%" width="106%" height="106%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="21" result="d"/>
+  <feDisplacementMap in="SourceGraphic" in2="d" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="marcador" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="4" result="d"/>
+  <feDisplacementMap in="SourceGraphic" in2="d" scale="4" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="2" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 3.3" result="f"/>
+  <feComposite in="s" in2="f" operator="in"/></filter>
+<filter id="duo" color-interpolation-filters="sRGB">
+  <feColorMatrix type="saturate" values="0"/>
+  <feComponentTransfer><feFuncR type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/><feFuncG type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/><feFuncB type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/></feComponentTransfer>
+  <feComponentTransfer><feFuncR type="table" tableValues="0.039 1"/><feFuncG type="table" tableValues="0.039 0.835"/><feFuncB type="table" tableValues="0.043 0"/></feComponentTransfer></filter>
+<filter id="xerox" color-interpolation-filters="sRGB">
+  <feColorMatrix type="saturate" values="0" result="g"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="13" result="n"/>
+  <feColorMatrix in="n" type="saturate" values="0" result="ng"/>
+  <feComposite in="g" in2="ng" operator="arithmetic" k2="1" k3=".22" k4="-.11"/>
+  <feComponentTransfer><feFuncR type="discrete" tableValues="0.04 0.04 0.3 0.75 0.95 0.95"/><feFuncG type="discrete" tableValues="0.04 0.04 0.3 0.75 0.95 0.95"/><feFuncB type="discrete" tableValues="0.04 0.04 0.3 0.73 0.93 0.93"/></feComponentTransfer></filter>
+</defs></svg>`;
+
+// ---- camada 1 e 2: papel geral + noise fino (fixos) ----
+const papelGeral = (op = 1) => `<svg style="position:absolute;inset:0;pointer-events:none;opacity:${op}" width="1920" height="1080">
+<filter id="pg"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.45" numOctaves="2" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.18"/></filter>
+<filter id="nf"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="1"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.25"/></filter>
+<filter id="nb"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="6"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 -.2"/></filter>
+<rect width="1920" height="1080" filter="url(#pg)" style="mix-blend-mode:overlay"/>
+<rect width="1920" height="1080" filter="url(#nf)"/><rect width="1920" height="1080" filter="url(#nb)"/></svg>`;
+
+// data-URI seguro dentro de atributo style="..." (sem aspas nem parênteses crus)
+const dataUri = (svg) => `url(data:image/svg+xml,${encodeURIComponent(svg.replace(/%23/g, '#')).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29')})`;
+// textura própria de uma superfície (data-URI), para cada papel ter a sua
+const texturaPapel = (seed, tom = 'escuro') => {
+  const v = tom === 'escuro' ? '1' : '0';
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='${seed}'/><feColorMatrix type='matrix' values='0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 .32 -.13'/></filter><rect width='600' height='600' filter='url(%23f)'/></svg>`;
+  return dataUri(svg);
+};
+// mancha de densidade (preto/amarelo com variação de tinta)
+const densidade = (seed, tom = 'escuro') => {
+  const v = tom === 'escuro' ? '1' : '0';
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3' seed='${seed}'/><feColorMatrix type='matrix' values='0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 .15 -.06'/></filter><rect width='900' height='900' filter='url(%23f)'/></svg>`;
+  return dataUri(svg);
+};
+
+// polígono rasgado (clip-path) para um retângulo w×h; lados = 'tdbe' (topo, direita, base, esquerda)
+const rasgado = (w, h, lados = 'tdbe', seed = 1, amp = 10, passo = 14) => {
+  const r = rng(seed), pts = [];
+  const j = (lado) => (lados.includes(lado) ? (r() * amp * (r() < .12 ? 2.4 : 1)) : 0);
+  for (let x = 0; x <= w; x += passo) pts.push([x, j('t')]);
+  for (let y = 0; y <= h; y += passo) pts.push([w - j('d'), y]);
+  for (let x = w; x >= 0; x -= passo) pts.push([x, h - j('b')]);
+  for (let y = h; y >= 0; y -= passo) pts.push([j('e'), y]);
+  return `polygon(${pts.map(([x, y]) => `${(x / w * 100).toFixed(2)}% ${(y / h * 100).toFixed(2)}%`).join(',')})`;
+};
+
+// pedaço de papel (cartaz/faixa) com textura, rasgo e vinco opcional
+const papel = ({ x, y, w, h, cor, rot = 0, seed = 1, lados = 'tdbe', amp = 10, tom, vinco = false, conteudo = '', z = '', extra = '' }) => {
+  const escuro = tom || (cor === C.preto ? 'escuro' : 'claro');
+  const vincoBg = vinco ? `linear-gradient(${90 + (seed % 7)}deg,transparent 48.8%,rgba(255,255,255,.10) 49.3%,rgba(0,0,0,.16) 49.6%,transparent 50.4%),` : '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg);${z ? `z-index:${z};` : ''}
+    background:${vincoBg}${texturaPapel(seed, escuro)},${densidade(seed + 50, escuro)},${cor};clip-path:${rasgado(w, h, lados, seed, amp)};${extra}">${conteudo}</div>`;
+};
+
+// ---- gestos (camada orgânica) ----
+const circuloMao = ({ cx, cy, rx, ry, voltas = 1.15, seed = 1, cor = C.amarelo, sw = 7 }) => {
+  const r = rng(seed); let d = ''; const n = 60 * voltas; const a0 = r() * 6.28;
+  for (let i = 0; i <= n; i++) { const a = a0 + (i / 60) * Math.PI * 2; const k = 1 + (r() - .5) * .05 + i / n * .06; d += `${i ? 'L' : 'M'}${(cx + rx * k * Math.cos(a)).toFixed(1)},${(cy + ry * k * Math.sin(a)).toFixed(1)}`; }
+  return `<path d="${d}" fill="none" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" filter="url(#marcador)"/>`;
+};
+const ondasMao = ({ cx, cy, r0, passo, n, seed = 1, cor = C.amarelo, sw = 4, amp = 6 }) => {
+  const r = rng(seed); let o = '';
+  for (let k = 0; k < n; k++) { const R = r0 + k * passo; let d = ''; const fase = r() * 6; const freq = 5 + Math.floor(r() * 4);
+    for (let i = 0; i <= 120; i++) { const a = (i / 120) * Math.PI * 2; const rr = R + Math.sin(a * freq + fase) * amp * (1 + k * .15) + (r() - .5) * 2; d += `${i ? 'L' : 'M'}${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`; }
+    o += `<path d="${d}Z" fill="none" stroke="${cor}" stroke-width="${sw}" opacity="${(1 - k / (n + 1)).toFixed(2)}" stroke-dasharray="${k % 3 === 2 ? '30 14' : 'none'}" filter="url(#marcador)"/>`; }
+  return o;
+};
+const seta = ({ x1, y1, x2, y2, curva = 80, cor = C.amarelo, sw = 7 }) => {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - curva; const a = Math.atan2(y2 - my, x2 - mx);
+  const h = (da) => `${(x2 - 36 * Math.cos(a + da)).toFixed(1)},${(y2 - 36 * Math.sin(a + da)).toFixed(1)}`;
+  return `<path d="M${x1},${y1} Q${mx},${my} ${x2},${y2} M${h(.45)} L${x2},${y2} L${h(-.5)}" fill="none" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" filter="url(#marcador)"/>`;
+};
+const sublinhado = ({ x, y, w, seed = 1, cor = C.amarelo, sw = 9 }) => { const r = rng(seed); let d = `M${x},${y}`; for (let i = 1; i <= 8; i++) d += ` L${x + (w * i) / 8},${y + (r() - .5) * 10}`; return `<path d="${d}" fill="none" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" filter="url(#marcador)"/>`; };
+const estrelaTorta = ({ cx, cy, R, r, n = 13, seed = 1, cor = C.off, rot = 0 }) => { const g = rng(seed); const pts = []; for (let i = 0; i < n * 2; i++) { const a = (Math.PI * i) / n + rot + (g() - .5) * .12; const rr = (i % 2 ? r : R) * (0.78 + g() * .38); pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`); } return `<polygon points="${pts.join(' ')}" fill="${cor}" filter="url(#borda)"/>`; };
+const pinceladas = ({ cx, cy, n = 22, r0, r1, seed = 1, cor = C.preto }) => { const g = rng(seed); let o = ''; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + (g() - .5) * .2; const a0 = r0 * (0.9 + g() * .3), a1 = r1 * (0.7 + g() * .5); const sw = 6 + g() * 16; o += `<line x1="${(cx + a0 * Math.cos(a)).toFixed(1)}" y1="${(cy + a0 * Math.sin(a)).toFixed(1)}" x2="${(cx + a1 * Math.cos(a)).toFixed(1)}" y2="${(cy + a1 * Math.sin(a)).toFixed(1)}" stroke="${cor}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round"/>`; } return `<g filter="url(#gasto)">${o}</g>`; };
+const asteriscoMao = ({ cx, cy, s, seed = 1, cor = C.preto, sw = 12 }) => { const g = rng(seed); let d = ''; for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI + (g() - .5) * .3; const s1 = s * (0.8 + g() * .4); d += `M${(cx - s1 * Math.cos(a)).toFixed(1)},${(cy - s1 * Math.sin(a)).toFixed(1)} L${(cx + s1 * Math.cos(a)).toFixed(1)},${(cy + s1 * Math.sin(a)).toFixed(1)}`; } return `<path d="${d}" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" fill="none" filter="url(#marcador)"/>`; };
+// contagem em grupos de 5 (4 traços + 1 diagonal): n exato
+const tally = ({ x, y, h, n, gap = 15, grupoGap = 26, seed = 1, cor = C.preto, sw = 6 }) => {
+  const g = rng(seed); let d = '', cx = x;
+  for (let i = 0; i < n; i++) {
+    const p = i % 5;
+    if (p < 4) { const jx = (g() - .5) * 4; d += `M${(cx + jx).toFixed(1)},${(y + (g() - .5) * 6).toFixed(1)} L${(cx - jx + (g() - .5) * 5).toFixed(1)},${(y + h + (g() - .5) * 6).toFixed(1)} `; cx += gap; }
+    else { d += `M${(cx - gap * 4 - 8).toFixed(1)},${(y + h * .82).toFixed(1)} L${(cx + 4).toFixed(1)},${(y + h * .18).toFixed(1)} `; cx += grupoGap; }
+  }
+  return { svg: `<path d="${d}" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" fill="none" filter="url(#marcador)"/>`, largura: cx - x };
+};
+// retícula sobre foto
+const reticula = (tam = 7, cor = 'rgba(10,10,11,.55)') => `radial-gradient(circle at center,${cor} 32%,transparent 36%) 0 0/${tam}px ${tam}px`;
+
+module.exports = { C, rng, filtros, papelGeral, texturaPapel, densidade, rasgado, papel, circuloMao, ondasMao, seta, sublinhado, estrelaTorta, pinceladas, asteriscoMao, tally, reticula };

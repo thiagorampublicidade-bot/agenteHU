@@ -70,3 +70,17 @@ Ver o briefing inicial: manual de marca, fontes, dados do ano, materiais audiovi
 - A tipografia continua só Geist, porque o manual proíbe outras fontes. Uma condensada pode entrar se o cliente autorizar.
 - O cliente pediu fotos de marcação nos styleframes: são amostras do Drive, marcadas na tela como provisórias.
 - Ficou pendente decidir entre foto colorida e duotone, porque o briefing v4 permite P&B/duotone e um pedido anterior vetava P&B.
+
+## 2026-12-21 — Refinamento v5: cartazes de festival / lambe-lambe
+- O cliente decidiu que **o estilo prevalece sobre o manual na tipografia**: a Geist deixa de ser obrigatória.
+- Fontes novas (licenças livres, arquivos e licenças em `materiais/fontes/`): **Anton** (extra condensada, OFL), **Anybody** (largura 50–150 e peso até 900, OFL) e **Permanent Marker** (gestual, Apache 2.0). A Geist fica só como apoio.
+- Paleta continua só preto, amarelo, branco e variações tonais.
+- Materialidade em camadas (`design/sistema/materia.js`):
+  1. papel geral;
+  2. noise fino;
+  3. tinta e desgaste na tipografia;
+  4. textura própria de cada papel e foto (duotone, xerox, retícula);
+  5. bordas rasgadas e vincos.
+  Todas as texturas têm semente fixa: não piscam na animação.
+- Os 72 treinos viram marcas de contagem em grupos de cinco (exatamente 72). Os 47 registros viram uma folha de contato com 47 quadros numerados.
+- Os styleframes são entregues sem códigos de depuração nem avisos de foto provisória. As fotos seguem como marcação (amostras do Drive) até chegarem as definitivas e as miniaturas reais do Echo TV.

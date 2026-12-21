@@ -1,3 +1,7 @@
+# Sistema visual (v4 → v5)
+
+> **v5 vigente:** acabamento de cartaz de festival / lambe-lambe. Ver `design/build-v5.js` e `design/sistema/materia.js`. As seções abaixo descrevem a estrutura v4, que continua valendo para composição e grafismos. A tipografia v5 usa Anton + Anybody + Permanent Marker, com a Geist como apoio.
+
 # Sistema visual v4 — "ECHO: o impacto que reverbera"
 
 Aplica o briefing de redesign do cliente (21/12/2026). Os styleframes estão em `design/frames-v4/` (gerados por `design/build-v4.js`) e os grafismos em `design/sistema/grafismos.js`.
