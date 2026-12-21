@@ -1,0 +1,57 @@
+// V14 — registro central das fotografias.
+// Cada foto tem um ID fixo (01–39). O arquivo é procurado em materiais/fotos/v14/ pelo número,
+// em qualquer extensão suportada: 01.jpg, 01.jpeg, 01.png, 01.webp.
+// Sem arquivo → placeholder numerado no mesmo espaço. Nunca há substituição por outra foto.
+// Ajustes individuais de enquadramento (ponto focal, escala, deslocamento) ficam em `ajustes`,
+// sem mexer no layout nem na timeline das cenas.
+const fs = require('fs');
+const path = require('path');
+
+const PASTA = path.join(__dirname, '../../materiais/fotos/v14'); // fora do git (.gitignore cobre materiais/fotos/*)
+const EXT = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+
+// orig = proporção do ARQUIVO pedido; rostos = orientação de enquadramento; recorte = precisa de recorte de fundo
+const RET = { orig: '4:5 vertical', rostos: 'Retrato individual da cintura para cima. Olhos a cerca de 1/3 da altura, rosto centralizado, cabeça inteira com folga acima.', recorte: false, res: 'mínimo 1600 × 2000 px' };
+const FOTOS = {
+  '01': { nome: 'Primeiro ensaio oficial do Echo', grupo: 'Origem', orig: '16:9 horizontal', rostos: 'Grupo inteiro no terço central; folga acima das cabeças e nas laterais (a foto é reenquadrada com zoom lento e casa com a 39 no fim).', recorte: false, res: 'mínimo 3840 × 2160 px' },
+  '02': { nome: 'Primeiro treino', grupo: 'Origem', orig: '3:2 horizontal', rostos: 'Ação ou grupo em quadra; rostos fora das bordas.', recorte: false, res: 'mínimo 2400 × 1600 px' },
+  '03': { nome: 'Coletiva dos primeiros meses', grupo: 'Origem', orig: '16:9 horizontal', rostos: 'Grupo no centro, piso da quadra visível na parte de baixo (recebe as linhas da quadra desenhadas).', recorte: false, res: 'mínimo 3840 × 2160 px' },
+  '04': { nome: 'Gabi', grupo: 'Destaques de frequência', ...RET, recorte: true, rostos: 'Retrato da cintura para cima, de frente, fundo liso ou contrastante (a silhueta é recortada). Cabeça a ~12% do topo.', res: 'mínimo 2000 × 2500 px' },
+  '05': { nome: 'Carol', grupo: 'Destaques de frequência', ...RET, recorte: true, rostos: 'Retrato da cintura para cima, de frente, fundo liso ou contrastante (a silhueta é recortada). Cabeça a ~12% do topo.', res: 'mínimo 2000 × 2500 px' },
+  '06': { nome: 'Jessica', grupo: 'Seletiva', ...RET }, '07': { nome: 'Brabo', grupo: 'Seletiva', ...RET },
+  '08': { nome: 'Jasminy', grupo: 'Seletiva', ...RET }, '09': { nome: 'Gleice', grupo: 'Seletiva', ...RET },
+  '10': { nome: 'Juliana', grupo: 'Seletiva', ...RET }, '11': { nome: 'Ana Alice', grupo: 'Seletiva', ...RET },
+  '12': { nome: 'Karen', grupo: 'Seletiva', ...RET }, '13': { nome: 'Laura', grupo: 'Seletiva', ...RET },
+  '14': { nome: 'Amanda', grupo: 'Chegaram durante o ano', ...RET }, '15': { nome: 'Ana Julia', grupo: 'Chegaram durante o ano', ...RET },
+  '16': { nome: 'Yasmin', grupo: 'Chegaram durante o ano', ...RET }, '17': { nome: 'Vitória', grupo: 'Chegaram durante o ano', ...RET },
+  '18': { nome: 'Polly', grupo: 'Chegaram durante o ano', ...RET }, '19': { nome: 'Luana', grupo: 'Chegaram durante o ano', ...RET },
+  '20': { nome: 'Rayssa', grupo: 'Chegaram durante o ano', ...RET }, '21': { nome: 'Viviane', grupo: 'Chegaram durante o ano', ...RET },
+  '22': { nome: 'Aramiza', grupo: 'Chegaram durante o ano', ...RET },
+  '23': { nome: 'Eduarda', grupo: 'Comissão técnica', orig: '16:9 horizontal', rostos: 'Eduarda trabalhando com as atletas, de preferência no terço esquerdo, olhando para dentro da foto; o lado direito recebe texto.', recorte: false, res: 'mínimo 3840 × 2160 px' },
+  '24': { nome: 'Bolas novas', grupo: 'Estrutura', orig: '4:5 vertical', rostos: 'As 6 bolas inteiras, sem cortar nenhuma.', recorte: false, res: 'mínimo 1600 × 2000 px' },
+  '25': { nome: 'Rede personalizada', grupo: 'Estrutura', orig: '16:9 horizontal', rostos: 'A faixa da rede com a personalização legível no centro.', recorte: false, res: 'mínimo 2560 × 1440 px' },
+  '26': { nome: 'Captura de tela do site oficial', grupo: 'Estrutura', orig: '16:9 (captura de desktop 1920 × 1080)', rostos: 'Tela inteira do navegador SEM barra de endereço nem abas; página inicial no topo.', recorte: false, res: 'exatamente 1920 × 1080 ou 3840 × 2160 px' },
+  '27': { nome: 'Captura de tela do assistente virtual', grupo: 'Estrutura', orig: '16:9 (captura de desktop 1920 × 1080)', rostos: 'Uma tela que mostre o assistente em uso, SEM dados pessoais de atletas (telefones, e-mails, nascimento).', recorte: false, res: 'exatamente 1920 × 1080 ou 3840 × 2160 px' },
+  '28': { nome: 'Comemoração do Dia das Mães', grupo: 'Memórias', orig: '3:2 horizontal', rostos: 'Grupo com rostos visíveis; folga de 10% nas bordas (moldura de álbum).', recorte: false, res: 'mínimo 2400 × 1600 px' },
+  '29': { nome: 'Comemoração do Dia da Mulher', grupo: 'Memórias', orig: '3:2 horizontal', rostos: 'Grupo com rostos visíveis; também aparece em fragmento na abertura (faixa central da foto).', recorte: false, res: 'mínimo 3000 × 2000 px' },
+  '30': { nome: 'Aniversariantes', grupo: 'Memórias', orig: '4:5 vertical', rostos: 'Aniversariante(s) e bolo no centro; também aparece em fragmento na abertura.', recorte: false, res: 'mínimo 1600 × 2000 px' },
+  '31': { nome: 'Momento engraçado ou espontâneo', grupo: 'Memórias', orig: '4:5 vertical', rostos: 'Expressões visíveis; vale foto de celular se estiver nítida.', recorte: false, res: 'mínimo 1440 × 1800 px' },
+  '32': { nome: 'Momento de amizade e descontração', grupo: 'Memórias', orig: '3:2 horizontal', rostos: 'Duas ou mais atletas juntas, rostos visíveis.', recorte: false, res: 'mínimo 2400 × 1600 px' },
+  '33': { nome: 'Um dos primeiros amistosos do ano', grupo: 'Competição', orig: '16:9 horizontal', rostos: 'Ação de jogo; atletas no terço central (é usada em tela cheia e em tela dividida).', recorte: false, res: 'mínimo 3840 × 2160 px' },
+  '34': { nome: 'Amistoso recente', grupo: 'Competição', orig: '16:9 horizontal', rostos: 'Mesmo tipo de plano da 33, se possível (comparação início × fim do ano).', recorte: false, res: 'mínimo 3840 × 2160 px' },
+  '35': { nome: 'Comemoração ou vitória', grupo: 'Competição', orig: '16:9 horizontal', rostos: 'Explosão de comemoração, rostos no terço superior/central.', recorte: false, res: 'mínimo 3840 × 2160 px' },
+  '36': { nome: 'Foto individual do primeiro troféu', grupo: 'Competição', orig: '4:5 vertical', rostos: 'Troféu inteiro, centralizado, fundo escuro e liso se possível (a peça é recortada e iluminada).', recorte: true, res: 'mínimo 2400 × 3000 px' },
+  '37': { nome: 'Atletas com o troféu', grupo: 'Competição', orig: '16:9 horizontal', rostos: 'Grupo com o troféu no centro; folga acima das cabeças (zoom lento de aproximação).', recorte: false, res: 'mínimo 3840 × 2160 px' },
+  '38': { nome: 'Uniforme de 2027 (detalhe)', grupo: 'Próxima temporada', orig: '4:5 vertical, alta resolução', rostos: 'Uma foto nítida que mostre tecido, escudo e gola: a cena usa três recortes ampliados da mesma imagem.', recorte: false, res: 'mínimo 4000 × 5000 px' },
+  '39': { nome: 'Coletiva mais recente', grupo: 'Encerramento', orig: '16:9 horizontal', rostos: 'Idealmente no mesmo local/ângulo da 01, grupo no terço central (corte casado 01 → 39).', recorte: false, res: 'mínimo 3840 × 2160 px' },
+};
+
+// ajustes por foto, aplicados só quando o arquivo existir: { foco: [x%, y%], escala: 1, dx: 0, dy: 0 }
+const ajustes = {};
+
+function arquivo(id) {
+  for (const e of EXT) { const p = path.join(PASTA, `${id}.${e}`); if (fs.existsSync(p)) return p; }
+  return null;
+}
+
+module.exports = { FOTOS, PASTA, arquivo, ajustes };

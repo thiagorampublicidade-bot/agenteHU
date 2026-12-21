@@ -240,3 +240,11 @@ Referência principal: artes "confra ECHO 2026" (amarelo + tag branca; off-white
   - as demais ficaram no meio-termo.
 - **Fotos:** a leitura do texto passa a acontecer enquanto as fotos pousam.
 - **Ajustes pontuais:** a revelação dos 72 tracinhos caiu de 1,6 s para 1,0 s, e o intervalo entre as fotos dos mosaicos, de 0,2 s para 0,14 s.
+
+## V14 — reconstrução (21/12/2026)
+
+- Novo roteiro V14 do cliente (9 atos). A V13 fica preservada (commit c3e29dc + arquivos v13 intactos); V14 em `design/v14/` e `docs/v14/`.
+- Storyboard de 45 cenas, 4:09 com o roteiro inteiro e leitura confortável; condensação para ~3:56 proposta, não aplicada.
+- 39 fotos por ID (`materiais/fotos/v14/NN.ext`, fora do git), placeholders neutros nos espaços definitivos; guia em `docs/v14/guia-fotos.md`/`.csv`.
+- Grafite restrito a 8 cenas (assinatura). Geist (fonte do manual) nas frases de apoio; Archivo mantida como estrutural.
+- Implementação prevista em Remotion após aprovação.
