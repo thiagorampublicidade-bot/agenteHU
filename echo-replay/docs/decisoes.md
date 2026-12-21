@@ -13,6 +13,7 @@
 | 2026-12-21 | Destino: exibição na festa de fim de ano. Formato 1920×1080 (16:9 horizontal), versão completa do roteiro do cliente | Cliente |
 | 2026-12-21 | Não iniciar produção nem render até o design ser definido em conjunto | Cliente |
 | 2026-12-21 | Sem narração: o roteiro inteiro aparece como texto na tela, com música | Cliente |
+| 2026-12-21 | Estilo Spotify Wrapped: números dinâmicos, motion graphics, elementos de vôlei e mascote. Direção em `docs/direcao-design.md` | Cliente |
 
 ## Decisões técnicas propostas (valem salvo objeção)
 
