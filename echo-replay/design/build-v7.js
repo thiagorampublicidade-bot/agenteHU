@@ -44,13 +44,13 @@ const fr = {};
 // ===== SF01 — pergunta · intensidade média =====
 fr['01-pergunta'] = base(`
   ${M.papel({ x: -40, y: -40, w: 1140, h: 540, cor: C.amarelo, rot: -1.6, seed: 3, lados: 'db', amp: 16,
-    conteudo: `<div class="a n" style="left:112px;top:270px;${T.any(900, 128)};font-size:150px;letter-spacing:-.035em;color:${C.preto};filter:url(#organico)">${L('Quantos', { 0: { s: 1.08, dy: 4 } })}</div>` })}
-  <div class="a n" style="left:110px;top:560px;${T.big(900)};font-size:330px;letter-spacing:.01em;color:${C.off};filter:url(#organico)">${L('treinos', { 0: { s: 1.08, dy: -2 }, 2: { st: 'font-weight:780' }, 4: { st: 'font-weight:800' }, 5: { sx: 1.1, mx: 8 }, 6: { fx: 'seco' } })}</div>
+    conteudo: `<div class="a n" style="left:112px;top:222px;font-family:Anton;font-size:230px;line-height:1;letter-spacing:.01em;color:${C.preto};transform:rotate(-1.5deg);filter:url(#pincel)">${L('QUANTOS', { 0: { s: 1.06, dy: 4 }, 4: { s: .96, dy: 2 } })}</div>` })}
+  <div class="a n" style="left:104px;top:540px;font-family:Anton;font-size:300px;line-height:1;letter-spacing:.01em;color:${C.off};filter:url(#pincel)">${L('TREINOS', { 0: { s: 1.06, dy: -4 }, 5: { s: 1.04, r: 1.5 } })}</div>
   ${svg(M.pincelSuporte({ x: 640, y: 880, w: 560, h: 120, seed: 5, rot: -2 }))}
-  <div class="a n" style="left:684px;top:900px;${T.any(900, 78)};font-size:90px;letter-spacing:-.01em;color:${C.preto};transform:rotate(-2deg);filter:url(#organico)">a gente fez</div>
-  <div class="a n" style="left:1370px;top:150px;${T.let};font-size:760px;color:${C.amarelo};transform:rotate(3deg);filter:url(#organico)">?</div>
-  ${svg(M.ondasMao({ cx: 1472, cy: 764, r0: 124, passo: 44, n: 4, seed: 4, cor: C.amarelo, sw: 3, amp: 4 }) +
-    M.seta({ x1: 1225, y1: 940, x2: 1350, y2: 830, curva: 60, cor: C.off, sw: 6 }) + M.xis({ cx: 1760, cy: 500, s: 26, seed: 2, cor: C.off, sw: 9 }) + M.faiscas({ cx: 1640, cy: 180, r0: 120, r1: 175, a0: -1.4, a1: -.5, n: 3, seed: 3, cor: C.off, sw: 9 }) + M.zigue({ x: 150, y: 990, w: 330, h: 26, n: 10, seed: 4, cor: C.amarelo, sw: 9, rot: -2 }))}
+  <div class="a n" style="left:690px;top:896px;${T.big(900)};font-size:96px;line-height:1;letter-spacing:.03em;color:${C.preto};transform:rotate(-2deg);filter:url(#pincel)">A GENTE FEZ</div>
+  <div class="a n" style="left:1400px;top:120px;font-family:Anton;font-size:800px;line-height:1;color:${C.amarelo};transform:rotate(4deg);filter:url(#pincel)">?</div>
+  ${svg(M.ondasMao({ cx: 1494, cy: 800, r0: 118, passo: 44, n: 4, seed: 4, cor: C.amarelo, sw: 3, amp: 4 }) +
+    M.seta({ x1: 1225, y1: 950, x2: 1340, y2: 860, curva: 60, cor: C.off, sw: 6 }) + M.xis({ cx: 1290, cy: 200, s: 24, seed: 2, cor: C.off, sw: 9 }) + M.faiscas({ cx: 1600, cy: 260, r0: 170, r1: 240, a0: -1.6, a1: -.7, n: 4, seed: 3, cor: C.off, sw: 12 }))}
 `, C.preto);
 
 // ===== SF02 — 72 treinos. · intensidade média =====
@@ -62,11 +62,11 @@ fr['02-72'] = base(`
   ${M.papel({ x: 1150, y: 190, w: 650, h: 540, cor: C.off, rot: 3, seed: 27, lados: 'td', amp: 9, tom: 'claro',
     conteudo: `<div class="foto" style="left:24px;top:24px;width:602px;height:492px;background-image:url(${F('comemoracao')});background-position:62% 42%"></div>` })}
   ${M.fita({ x: 1390, y: 168, w: 200, rot: -4, seed: 71 })}
-  ${svg(M.brilho({ cx: 1840, cy: 760, s: 40, seed: 5, cor: C.amarelo, sw: 7 }) + M.faiscas({ cx: 1830, cy: 860, r0: 40, r1: 90, a0: -.4, a1: .6, n: 3, seed: 2, cor: C.amarelo, sw: 8 }))}
+  ${svg(M.estouro({ cx: 1800, cy: 230, R: 70, r: 38, n: 10, seed: 5, cor: C.amarelo, sw: 7 }) + M.pincelada({ x: 1240, y: 1030, w: 380, seed: 2, cor: C.amarelo, sw: 14, rot: -2 }))}
   ${num72(`color:transparent;-webkit-text-stroke:3px ${C.off};transform:translate(-16px,22px) rotate(-.8deg);opacity:.5;filter:url(#marcador)`)}
   ${num72(`color:${C.amarelo};filter:url(#tinta)`)}
   ${M.papel({ x: 1210, y: 800, w: 600, h: 200, cor: C.off, rot: -3, seed: 22, lados: 'de', amp: 12, tom: 'claro',
-    conteudo: `<div class="a n" style="left:44px;top:30px;${T.big(800)};font-size:176px;letter-spacing:.01em;color:${C.preto};filter:url(#organico)">${L('treinos.', { 0: { st: 'font-weight:900', s: 1.06 }, 3: { st: 'font-weight:900' }, 5: { st: 'font-weight:900', sx: 1.14, r: -3, dy: 3, mx: 6 }, 6: { st: 'font-weight:900', fx: 'seco' } })}</div>` })}
+    conteudo: `<div class="a n" style="left:40px;top:26px;font-family:Anton;font-size:150px;line-height:1;letter-spacing:.01em;color:${C.preto};filter:url(#pincel)">${L('TREINOS.', { 0: { s: 1.06, dy: -2 }, 5: { s: 1.04, r: -1.5 } })}</div>` })}
 `, C.preto);
 
 // ===== SF03 — 10 vitórias, · intensidade alta =====
@@ -75,10 +75,10 @@ fr['03-10'] = base(`
     M.estrelaTorta({ cx: 1290, cy: 500, R: 620, r: 440, n: 13, seed: 9, cor: C.off, rot: .2 }))}
   <div class="foto" style="left:1330px;top:230px;width:500px;height:470px;border-radius:46% 54% 41% 59%/55% 43% 57% 45%;background-image:url(${F('comemoracao')});background-position:68% 42%"></div>
   ${svg(M.circuloMao({ cx: 1580, cy: 465, rx: 280, ry: 262, voltas: 1.15, seed: 6, cor: C.preto, sw: 8 }) +
-    M.coroa({ x: 150, y: 20, w: 300, h: 92, seed: 4, sw: 13 }) + M.brilho({ cx: 1460, cy: 830, s: 46, seed: 2, sw: 8 }))}
+    M.faiscas({ cx: 330, cy: 210, r0: 130, r1: 200, a0: -2.5, a1: -1.5, n: 4, seed: 4, sw: 16 }) + M.raio({ x: 1400, y: 770, s: 1.05, rot: 12, seed: 3, sw: 9 }))}
   <div class="a n" style="left:80px;top:110px;${T.any(900, 128)};font-size:820px;letter-spacing:-.05em;color:${C.preto};filter:url(#gasto)">10</div>
   ${M.papel({ x: 560, y: 800, w: 720, h: 230, cor: C.preto, rot: -4, seed: 21, lados: 'tdbe', amp: 9,
-    conteudo: `<div class="a n" style="left:50px;top:30px;font-family:Anton;font-size:178px;line-height:1;letter-spacing:.005em;color:${C.amarelo};filter:url(#organico)">${L('vitórias,', { 0: { s: 1.06, dy: 2 }, 3: { s: 1.06, r: 2, dy: -2 } })}</div>` })}
+    conteudo: `<div class="a n" style="left:44px;top:34px;font-family:Anton;font-size:156px;line-height:1;letter-spacing:.01em;color:${C.amarelo};filter:url(#pincel)">${L('VITÓRIAS,', { 0: { s: 1.06, dy: 2 }, 3: { s: 1.04, r: 1.5 } })}</div>` })}
 `, C.amarelo, 'claro');
 
 // ===== SF04 — 5 empates · intensidade média =====
@@ -89,16 +89,16 @@ fr['04-5'] = base(`
   ${cinco(C.off, 'polygon(0 0, 958px 0, 952px 1080px, 0 1080px)')}${cinco(C.preto, 'polygon(958px 0, 1920px 0, 1920px 1080px, 952px 1080px)', 6)}
   ${svg([[150, 128, 26], [226, 131, 23], [300, 126, 27], [377, 130, 24], [452, 127, 25]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.amarelo}" filter="url(#gasto)"/>`).join('') +
     M.sublinhado({ x: 1340, y: 170, w: 380, seed: 3, cor: C.amarelo, sw: 14 }) + M.sublinhado({ x: 1340, y: 212, w: 380, seed: 7, cor: C.amarelo, sw: 14 }))}
-  <div class="a n" style="left:1336px;top:286px;${T.any(880, 125)};font-size:72px;letter-spacing:-.01em;color:${C.preto};${sombra(C.amarelo, 5)};filter:url(#organico)">empates</div>
+  <div class="a n" style="left:1336px;top:262px;font-family:Anton;font-size:118px;line-height:1;letter-spacing:.02em;color:${C.preto};filter:url(#pincel)">EMPATES</div>
 `, C.preto);
 
 // ===== SF05 — e 9 derrotas. · intensidade baixa =====
 fr['05-9'] = base(`
   <div class="a" style="inset:0;background:linear-gradient(90deg,transparent 66.2%,rgba(255,255,255,.035) 66.4%,rgba(0,0,0,.3) 66.6%,transparent 67.2%)"></div>
   ${svg(M.ondasMao({ cx: 830, cy: 560, r0: 380, passo: 64, n: 4, seed: 8, cor: '#34343A', sw: 2.5, amp: 7 }))}
-  <div class="a n" style="left:430px;top:300px;${T.ges};font-size:220px;line-height:1;color:${C.amarelo};transform:rotate(-6deg)">e</div>
+  <div class="a n" style="left:470px;top:330px;${T.big(700)};font-size:170px;line-height:1;color:${C.amarelo};transform:rotate(-4deg);filter:url(#pincel)">E</div>
   <div class="a n" style="left:610px;top:250px;${T.any(860, 96)};font-size:660px;letter-spacing:-.04em;color:${C.off};filter:url(#tinta)">9</div>
-  <div class="a n" style="left:1000px;top:610px;${T.big(340)};font-size:200px;letter-spacing:.01em;color:${C.off};filter:url(#organico)">${L('derrotas.', { 3: { st: 'font-weight:420' }, 5: { s: 1.06, dy: -2 } })}</div>
+  <div class="a n" style="left:1000px;top:612px;${T.big(500)};font-size:190px;line-height:1;letter-spacing:.02em;color:${C.off};filter:url(#pincel)">DERROTAS.</div>
 `, C.preto);
 
 // ===== SF06 — Treinos registrados: 47. · intensidade média =====
@@ -125,9 +125,9 @@ fr['06-47'] = base(`
   ${M.fita({ x: 470, y: 22, w: 230, rot: -6, seed: 70 })}
   ${M.papel({ x: 1220, y: 250, w: 620, h: 740, cor: C.amarelo, rot: 2.2, seed: 52, lados: 'tb', amp: 10, vinco: true,
     conteudo: `<div class="a n" style="left:44px;top:170px;${T.big(900)};font-size:440px;color:${C.preto};filter:url(#gasto)">47.</div>` })}
-  ${svg(M.brilho({ cx: 1196, cy: 1010, s: 34, seed: 7, cor: C.amarelo, sw: 7 }) + M.zigue({ x: 1300, y: 1040, w: 240, h: 22, n: 8, seed: 9, cor: C.amarelo, sw: 8, rot: 1 }))}
+  ${svg(M.estouro({ cx: 1196, cy: 1000, R: 50, r: 26, n: 9, seed: 7, cor: C.amarelo, sw: 6 }))}
   ${M.papel({ x: 1200, y: 120, w: 660, h: 140, cor: C.off, rot: -3, seed: 53, lados: 'de', amp: 10, tom: 'claro',
-    conteudo: `<div class="a n" style="left:30px;top:34px;color:${C.preto};filter:url(#organico)"><span style="${T.let};font-size:74px;margin-right:16px">${L('Treinos', { 0: { s: 1.1, r: -3, dy: 3 } })}</span><span style="${T.any(560, 100)};font-size:40px;letter-spacing:.01em">registrados:</span></div>` })}
+    conteudo: `<div class="a n" style="left:30px;top:22px;line-height:1;color:${C.preto};filter:url(#pincel)"><span style="font-family:Anton;font-size:86px;margin-right:16px">TREINOS</span><span style="${T.big(700)};font-size:52px;letter-spacing:.03em">REGISTRADOS:</span></div>` })}
 `, C.preto);
 
 for (const [k2, v] of Object.entries(fr)) fs.writeFileSync(path.join(OUT, k2 + '.html'), v);

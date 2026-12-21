@@ -40,6 +40,20 @@ const filtros = `<svg width="0" height="0" style="position:absolute"><defs>
   <feComposite in="SourceGraphic" in2="f" operator="in" result="s"/>
   <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="8" result="d"/>
   <feDisplacementMap in="s" in2="d" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="pincel" x="-5%" y="-10%" width="110%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="d"/>
+  <feDisplacementMap in="SourceGraphic" in2="d" scale="8" xChannelSelector="R" yChannelSelector="G" result="s1"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="6" result="d2"/>
+  <feDisplacementMap in="s1" in2="d2" scale="4" xChannelSelector="R" yChannelSelector="G" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.28 0.012" numOctaves="3" seed="9" result="r"/>
+  <feColorMatrix in="r" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 23.4" result="f"/>
+  <feComposite in="s" in2="f" operator="in"/></filter>
+<filter id="marcadorSeco" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="14" result="d"/>
+  <feDisplacementMap in="SourceGraphic" in2="d" scale="5" xChannelSelector="R" yChannelSelector="G" result="s"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9 0.25" numOctaves="2" seed="3" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -13 8.9" result="f"/>
+  <feComposite in="s" in2="f" operator="in"/></filter>
 <filter id="duo" color-interpolation-filters="sRGB">
   <feColorMatrix type="saturate" values="0"/>
   <feComponentTransfer><feFuncR type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/><feFuncG type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/><feFuncB type="gamma" exponent="1.5" amplitude="1.25" offset="-.08"/></feComponentTransfer>
@@ -144,7 +158,9 @@ const fita = ({ x, y, w, h = 46, rot = 0, seed = 1, op = .82 }) => `<div style="
 
 
 // ---- rabiscos de marcador (v7.2, referência "Markers kit") ----
-const traco = (d, cor, sw, extra = '') => `<path d="${d}" fill="none" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" filter="url(#marcador)" ${extra}/>`;
+const traco = (d, cor, sw, extra = '') => { const k = (sw * .28).toFixed(1);
+  return `<g filter="url(#marcadorSeco)"><path d="${d}" fill="none" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`
+    + `<path d="${d}" fill="none" stroke="${cor}" stroke-width="${(sw * .5).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${sw * 9} ${sw * .8} ${sw * 4} ${sw * 1.4}" transform="translate(${k} -${k})"/></g>`; };
 const jit = (g, a) => (g() - .5) * a;
 // coroa rabiscada (contorno + 3 bolinhas)
 const coroa = ({ x, y, w, h, seed = 1, cor = C.preto, sw = 11 }) => { const g = rng(seed); const P = [[0, h], [w * .06, h * .18], [w * .3, h * .55], [w * .5, 0], [w * .7, h * .55], [w * .94, h * .14], [w, h], [0, h + 4]];
@@ -171,5 +187,14 @@ const faiscas = ({ cx, cy, r0 = 40, r1 = 90, a0 = -2.4, a1 = -.8, n = 4, seed = 
 // brilho de 4 pontas em contorno
 const brilho = ({ cx, cy, s = 40, seed = 1, cor = C.preto, sw = 8, fill = 'none' }) => { const g = rng(seed); const k = s * .22; const P = [[0, -s], [k, -k], [s, 0], [k, k], [0, s], [-k, k], [-s, 0], [-k, -k]];
   return traco(P.map(([a, b], i) => `${i ? 'L' : 'M'}${(cx + a + jit(g, 4)).toFixed(1)},${(cy + b + jit(g, 4)).toFixed(1)}`).join(' ') + 'Z', cor, sw, `fill="${fill}"`); };
+// estouro em contorno (explosão de pontas irregulares)
+const estouro = ({ cx, cy, R, r, n = 11, seed = 1, cor = C.preto, sw = 8, fill = 'none' }) => { const g = rng(seed); const P = [];
+  for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n + jit(g, .14); const rr = (i % 2 ? r : R) * (.8 + g() * .35); P.push(`${i ? 'L' : 'M'}${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`); }
+  return traco(P.join(' ') + 'Z', cor, sw, `fill="${fill}"`); };
+// pincelada seca: 3 traços largos sobrepostos, como marcador chanfrado
+const pincelada = ({ x, y, w, seed = 1, cor = C.preto, sw = 18, rot = 0 }) => { const g = rng(seed); let o = '';
+  for (let i = 0; i < 3; i++) { const yy = y + i * sw * .75 + jit(g, 6); const x0 = x + g() * w * .12, x1 = x + w - g() * w * .2;
+    o += traco(`M${x0.toFixed(1)},${yy.toFixed(1)} C${(x0 + w * .35).toFixed(1)},${(yy - 6 + jit(g, 10)).toFixed(1)} ${(x1 - w * .3).toFixed(1)},${(yy + jit(g, 10)).toFixed(1)} ${x1.toFixed(1)},${(yy - 4 + jit(g, 8)).toFixed(1)}`, cor, sw * (.7 + g() * .4)); }
+  return `<g transform="rotate(${rot} ${x + w / 2} ${y})">${o}</g>`; };
 
-module.exports = { coroa, raio, zigue, rabisco, faiscas, brilho, pincelSuporte, respingos, xis, fita, C, rng, filtros, papelGeral, texturaPapel, densidade, rasgado, papel, circuloMao, ondasMao, seta, sublinhado, estrelaTorta, pinceladas, asteriscoMao, tally, reticula };
+module.exports = { estouro, pincelada, coroa, raio, zigue, rabisco, faiscas, brilho, pincelSuporte, respingos, xis, fita, C, rng, filtros, papelGeral, texturaPapel, densidade, rasgado, papel, circuloMao, ondasMao, seta, sublinhado, estrelaTorta, pinceladas, asteriscoMao, tally, reticula };

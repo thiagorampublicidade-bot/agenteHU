@@ -129,3 +129,14 @@ Direção geral v6 aprovada e preservada (paleta, lambe-lambe, fotos naturais, t
 - O cliente achou o frame 10 exagerado. Saíram asterisco, X, respingos, estrela pequena, rabisco, raio, zigue-zague e faíscas. As linhas radiais caíram de 26 para 14.
 - Ficaram a estrela off-white, a foto com o círculo à mão, a coroa sobre o "1" e uma estrela de 4 pontas junto à faixa.
 - Regra para as próximas cenas: no máximo 2 rabiscos de marcador por tela, mesmo nas de intensidade alta.
+
+### v7.4 — caixa alta em pincel e rabiscos com textura
+- **Tipografia em caixa alta** (referência "We change the world"): Anton é a dominante em QUANTOS, TREINOS, ?, TREINOS., VITÓRIAS,, EMPATES e TREINOS. Big Shoulders é a secundária, nas linhas menores: A GENTE FEZ, E, DERROTAS., REGISTRADOS:.
+  - Filtro novo `#pincel`: borda ondulada de pincel + aspereza fina + falhas secas raras no sentido vertical.
+  - Os números continuam em Anybody, sem pincel.
+  - A mudança de caixa não altera o texto do roteiro.
+- **Rabiscos com textura** (referência "Other elements"): `traco()` agora desenha o traço principal com uma cerda deslocada e interrompida e aplica o filtro `#marcadorSeco` (borda irregular + granulação).
+  - A coroa saiu por ser infantil.
+  - Entram `estouro` (explosão em contorno) e `pincelada` (marcador chanfrado seco).
+  - Distribuição: 01 com faíscas + X; 72 com estouro + pincelada; 10 com faíscas + raio; 47 com estouro; 5 e 9 sem rabiscos.
+- Knewave e Kaushan deixam de ser usadas nos frames.
