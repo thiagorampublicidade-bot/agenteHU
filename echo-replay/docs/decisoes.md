@@ -63,3 +63,10 @@ Ver o briefing inicial: manual de marca, fontes, dados do ano, materiais audiovi
 - Tipografia: os dígitos variam de altura e tamanho, e as letras do rótulo ficam levemente desalinhadas.
 - O mosaico de fotos fica para as telas narrativas: abertura, nomes e encerramento.
 - Skill de diagramação indicada: `frontend-design`, usada nesta rodada. Na animação, usar `remotion:remotion-markup`.
+
+## 2026-12-21 — Redesign v4 (briefing "ECHO — o impacto que reverbera")
+- O cliente enviou um briefing completo de direção de arte, que substitui as direções v2 e v3 nas telas estatísticas e narrativas.
+- O sistema está em `docs/sistema-visual.md`. Os seis styleframes estão em `design/frames-v4/`.
+- A tipografia continua só Geist, porque o manual proíbe outras fontes. Uma condensada pode entrar se o cliente autorizar.
+- O cliente pediu fotos de marcação nos styleframes: são amostras do Drive, marcadas na tela como provisórias.
+- Ficou pendente decidir entre foto colorida e duotone, porque o briefing v4 permite P&B/duotone e um pedido anterior vetava P&B.
