@@ -84,3 +84,26 @@ Assim a trilha conta a história sozinha: lembrança, descoberta, groove, tensã
    - Suno feito manualmente por você, com os prompts que eu escrever;
    - só síntese própria, gratuita, com qualidade musical inferior.
 3. **Rede:** liberar `api.elevenlabs.io` nesta sessão. Opcionalmente, liberar também `dl.fbaipublicfiles.com`, para separar stems com o Demucs.
+
+---
+
+### Etapa 3 · testes musicais (direção A, Google Lyria 4)
+- **Ferramenta.** O cliente escolheu o Google Lyria 4, pela Gemini API: 48 kHz estéreo, até 5 min, cerca de US$ 0,10 por faixa. A chave fica salva como segredo do ambiente e não aparece no código.
+- **Faixas.** 6 faixas geradas: abertura, números, grito, troféu, 2027 e encerramento. Os prompts estão em `remotion/scripts/audio/lyria-testes.py`. Todas partem do mesmo motivo de 4 notas (A, C#, E, B), a cerca de 120 BPM.
+- **Abertura e rewind.**
+  - Room tone e batidas de bola reais, tirados dos vídeos de treino.
+  - Rangido de tênis sintetizado.
+  - O tema do Lyria entra no zoom.
+  - O rewind é a própria abertura invertida, com velocidade variável e um tique em cada foto.
+  - Um impacto marca a data.
+- **Números.** Impactos proporcionais: 72 leve, 144 médio, 8.640 forte, mais um whoosh antes dele.
+- **Grito.** A trilha cai 18 dB sob o grito real, levemente comprimido. A explosão da faixa cai no início dos vídeos de jogos (S32 + 3,7 s).
+- **Troféu.** Só a música, sem efeitos: a foto é a protagonista.
+- **2027.** O drop da faixa (15,9 s) cai no "2027". Uma quebra de 0,4 s e um impacto marcam o uniforme novo (S39 + 2,1 s).
+- **Encerramento.**
+  - O golpe final da música fecha antes do "Vamos?".
+  - Segue um silêncio.
+  - A assinatura sonora entra no escudo (S46 + 3,9 s).
+- **Assinatura sonora do Echo (3,6 s), 100% sintetizada.** Impacto grave coletivo, motivo de 4 notas com eco em colcheia pontuada, pad em A add9 com "ondas" de tremolo que desaceleram e somem, e reverb controlado.
+- **Masters dos testes.** −14 LUFS-I e cerca de −1 dBTP, com FFmpeg loudnorm em 2 passagens (linear). A abertura fica intencionalmente mais baixa, em torno de −22 LUFS.
+- **Nota técnica.** O Limiter do pedalboard aplica ganho de compensação. Por isso o loudness final é feito pelo FFmpeg.

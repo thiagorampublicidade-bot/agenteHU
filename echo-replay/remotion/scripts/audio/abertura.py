@@ -71,6 +71,8 @@ for t0, k, i in eventos:
     put(fxb, fx(np.concatenate([s, z(SR * 2)]), esp), t0, db(-19 if k == 'b' else -27) * (.6 if t0 > 6.2 else 1))
 # sintetizador quente entra no zoom (a partir de 3,5 s), filtro abrindo; recua quando entra a pergunta (6,2 s)
 p1 = pad(8, [57, 64, 69, 71, 76], corte=900)  # A, E, A, B, E (add9)
+if len(sys.argv) > 3:  # música do Lyria no lugar do sintetizador provisório (o tema começa só com pad e guitarra)
+    lm, _ = librosa.load(sys.argv[3], sr=SR); p1 = lm[:len(p1)].astype(np.float32) * 2.2
 g = np.interp(np.arange(len(p1)) / SR, [0, 2.5, 4.4, 6.2, 7.5, 8], [0, .55, .7, .35, 0, 0])
 put(mus, p1 * g, 3.5, db(-14))
 # 10,3–11 s: pequeno silêncio antes da transição (tudo abaixa)
