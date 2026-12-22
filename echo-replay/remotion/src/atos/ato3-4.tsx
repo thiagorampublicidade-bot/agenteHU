@@ -103,7 +103,7 @@ export const GabiCarol: React.FC<{ t: number }> = ({ t }) => {
     <div style={{ position: 'absolute', left: 0, right: 0, top: 62, textAlign: 'center', overflow: 'hidden', paddingTop: 10 }}><div style={{ ...EST(150), color: AM, transform: `translateY(${(1 - p(t, .5, 1.05, E.impacto)) * 110}%)` }}>{up(tx('S12', 0))}</div></div>
     <Faixa x={0} y={880} w={1920} h={200} cor="linear-gradient(transparent,rgba(10,10,11,.9) 40%)" />
     <div style={{ opacity: um }}><Palavras texto={tx('S12', 1)} t={t} t0={2.35} passo={.05} st={GE(52, 500)} x={0} y={960} w={1920} align="center" /></div>
-    <Palavras texto={tx('S12', 2)} t={t} t0={4.9} passo={.07} st={GE(56, 600)} x={0} y={960} w={1920} align="center" cores={{ 5: AM }} />
+    <Palavras texto={tx('S12', 2)} t={t} t0={4.9} passo={.07} st={GE(56, 600)} x={0} y={960} w={1920} align="center" cores={{ 6: AM }} />
   </Fundo>;
 };
 const CARD = { x: 300, y: 360, s: .22, r: -3 };

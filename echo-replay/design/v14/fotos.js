@@ -17,7 +17,7 @@ const FOTOS = {
   '02': { nome: 'Primeiro treino', grupo: 'Origem', orig: '3:2 horizontal', rostos: 'Ação ou grupo em quadra; rostos fora das bordas.', recorte: false, res: 'mínimo 2400 × 1600 px' },
   '03': { nome: 'Coletiva dos primeiros meses (1º amistoso, dez 2025)', grupo: 'Origem', orig: '9:16 vertical', rostos: 'Grupo no centro, piso da quadra visível na parte de baixo (recebe as linhas da quadra desenhadas).', recorte: false, res: 'mínimo 3840 × 2160 px' },
   '04': { nome: 'Gabi', grupo: 'Destaques de frequência', ...RET, recorte: true, rostos: 'Retrato da cintura para cima, de frente, fundo liso ou contrastante (a silhueta é recortada). Cabeça a ~12% do topo.', res: 'mínimo 2000 × 2500 px' },
-  '05': { nome: 'Carol (foto "carol" a localizar no Drive)', grupo: 'Destaques de frequência', ...RET, recorte: true, rostos: 'Retrato da cintura para cima, de frente, fundo liso ou contrastante (a silhueta é recortada). Cabeça a ~12% do topo.', res: 'mínimo 2000 × 2500 px' },
+  '05': { nome: 'Carol (CAROL.jpg, de costas)', grupo: 'Destaques de frequência', ...RET, recorte: true, rostos: 'Retrato da cintura para cima, de frente, fundo liso ou contrastante (a silhueta é recortada). Cabeça a ~12% do topo.', res: 'mínimo 2000 × 2500 px' },
   '06': { nome: 'Jessica', grupo: 'Seletiva', ...RET }, '07': { nome: 'Brabo', grupo: 'Seletiva', ...RET },
   '08': { nome: 'Jasminy', grupo: 'Seletiva', ...RET }, '09': { nome: 'Gleice', grupo: 'Seletiva', ...RET },
   '10': { nome: 'Juliana', grupo: 'Seletiva', ...RET }, '11': { nome: 'Ana Alice', grupo: 'Seletiva', ...RET },
