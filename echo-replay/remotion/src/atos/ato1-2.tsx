@@ -13,16 +13,17 @@ const Rasgo: React.FC<{ k: number; seed: number; children: React.ReactNode }> = 
 const faixaProp = (w: number, h: number, orig: string) => `JANELA ${razao(w, h)} · ORIGINAL ${orig}`;
 
 // V14.3 · abertura: quadra vazia (FOTO 40) em zoom lento e contínuo, escurecimento leve; duas frases em momentos separados, sem corte
+const TOPO_REDE = 362;
 export const S01: React.FC<{ d: number }> = ({ d }) => {
   const t = useT(); const z = p(t, 0, d, (x) => x); const ent = p(t, 0, 1.8, E.suave);
   const um = p(t, 1.8, 2.4) * (1 - p(t, 5.3, 5.9)); const dois = t > 6.0;
   return <Fundo cor={PR}>
     <div style={{ position: 'absolute', inset: 0, opacity: ent }}>
       <Foto id="40" x={0} y={0} w={1920} h={1080} s={mix(1.0, 1.24, z)} foco={[50, 56]} prop="16:9 · TELA CHEIA · ZOOM LENTO ATÉ O CENTRO DA QUADRA" /></div>
-    <Faixa x={0} y={640} w={1920} h={440} cor="linear-gradient(transparent,rgba(10,10,11,.55) 70%)" />
     <Vinheta op={.2} />
-    <div style={{ opacity: um, filter: `blur(${p(t, 5.3, 5.9) * 6}px)` }}><Letras texto={tx('S01', 0)} t={t} t0={1.9} cps={22} st={{ ...GE(74, 500), textShadow: '0 2px 24px rgba(0,0,0,.35)' }} x={0} y={860} w={1920} align="center" /></div>
-    {dois && <Palavras texto={tx('S01', 1)} t={t} t0={6.2} passo={.11} dur={.7} st={{ ...GE(74, 600), textShadow: '0 2px 24px rgba(0,0,0,.35)' }} x={0} y={860} w={1920} align="center" />}
+    {/* V14.3b: frase pequena, logo acima do topo da rede, mais conceitual */}
+    <div style={{ opacity: um, filter: `blur(${p(t, 5.3, 5.9) * 6}px)` }}><Letras texto={tx('S01', 0)} t={t} t0={1.9} cps={22} st={{ ...GE(42, 400), letterSpacing: '.02em', textShadow: '0 2px 18px rgba(0,0,0,.5)' }} x={0} y={TOPO_REDE} w={1920} align="center" /></div>
+    {dois && <Palavras texto={tx('S01', 1)} t={t} t0={6.2} passo={.11} dur={.7} st={{ ...GE(42, 500), letterSpacing: '.02em', textShadow: '0 2px 18px rgba(0,0,0,.5)' }} x={0} y={TOPO_REDE} w={1920} align="center" />}
   </Fundo>;
 };
 
