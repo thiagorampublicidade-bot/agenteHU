@@ -144,5 +144,6 @@ O grão analógico é animado (troca a cada 2 quadros) em todo o filme.
 - Recortes sem fundo de 04, 05 e 36. Podem ser feitos aqui, a partir das fotos, quando chegarem.
 - Foto 38 em alta resolução (≥ 4000 × 5000), porque recebe zoom de até ×3,2.
 - Escudo: aplicado o de 400 px do site, que basta para o tamanho atual. A versão vetorial chegou pelo Drive (`echo_logo.pdf`), mas usa o amarelo #FBC23B, diferente do #FFD500 do site. Falta definir qual é o oficial (ver `materiais-drive.md`).
-- Fotos 04–21: aplicados os retratos oficiais do site. Faltam 22 (Aramiza), 23 (Eduarda em 16:9) e os recortes de 04 e 05.
+- Fotos 04–21: aplicados os retratos oficiais do site. Faltam 22 (Aramiza) e os recortes de 04 e 05.
+- Foto 23 (Eduarda): aplicada a foto vertical do Drive, na metade esquerda da S19.
 - Drive: aplicadas, de forma provisória, as fotos 35 (D18) e 31 (D09), além do logo oficial da Echo TV na S21. As outras 18 fotos aguardam destino (ver `materiais-drive.md`).

@@ -18,7 +18,7 @@ SB.forEach((id, i) => U.push([id,'S15',3.9 + i * .16,8,110 + i * 440,YB[i],390,5
 [...SA, ...SB].forEach((id, i) => U.push([id,'S16',0,3,120 + i * 214,80,180,240,'faixa das 8 da seletiva']));
 ['14','15','16','17','18','19','20','21','22'].forEach((id, i) => { const tr = Math.floor(i / 3), j = i % 3; const e = [.55, 3.6, 6.6][tr]; U.push([id,'S17',e - .5,[3.4,6.4,9][tr],160 + j * 560,150,480,600,`chegadas, trio ${tr + 1} — mesmo tamanho para todas`]); });
 for (let i = 0; i < 17; i++) { const id = String(6 + i).padStart(2, '0'), c = i % 5, l = Math.floor(i / 5); U.push([id,'S18',0,5.5,960 + c * 182 + (l % 2) * 36,70 + l * 245,168,210,'mosaico das 17']); U.push([id,'S42',2.3,4.7,'trilho',200,230,290,'trilho de retratos em movimento']); }
-U.push(['23','S19',0,8,0,0,1920,1080,'tela cheia, travelling lateral lento; texto à direita sobre degradê']);
+U.push(['23','S19',0,8,0,0,1120,1080,'metade esquerda (foto vertical do Drive), travelling lateral lento; texto à direita sobre degradê']);
 U.push(['24','S20',0,3,760,250,400,500,'painel no mural (bolas novas)'],['25','S20',.8,4,1300,300,760,428,'painel no mural (rede)'],['26','S20',2,5.5,2230,280,720,405,'tela de laptop (site) — mural de 3840 px'],['27','S20',3,6,3060,280,720,405,'tela de monitor (assistente) — sem dados pessoais']);
 U.push(['28','S23',5,9.2,0,0,1920,1080,'tela cheia — "As amizades que começaram aqui."']);
 U.push(['29','S01',0,3.7,'faixa',150,1180,230,'fragmento em faixa (memória recuperada)'],['29','S01',1.5,2.3,0,0,1920,1080,'tela cheia breve'],['29','S03',3.5,4.3,0,0,1920,1080,'lampejo da rebobinagem'],['29','S23',8.2,12,0,0,1920,1080,'tela cheia — frase longa']);

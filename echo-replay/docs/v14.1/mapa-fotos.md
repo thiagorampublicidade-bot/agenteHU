@@ -77,7 +77,7 @@ Para substituir: salve `NN.jpg` (ou png/webp) em `echo-replay/materiais/fotos/v1
 | 22 | Aramiza | 4:5 vertical | S17 | 1:24.03 | 1:27.00 | 1280 | 150 | 480 × 600 | chegadas, trio 3 — mesmo tamanho para todas |
 | 22 | Aramiza | 4:5 vertical | S18 | 1:27.00 | 1:32.15 | 1178 | 805 | 168 × 210 | mosaico das 17 |
 | 22 | Aramiza | 4:5 vertical | S42 | 3:43.24 | 3:46.06 | trilho | 200 | 230 × 290 | trilho de retratos em movimento |
-| 23 | Eduarda | 16:9 horizontal | S19 | 1:32.15 | 1:40.15 | 0 | 0 | 1920 × 1080 | tela cheia, travelling lateral lento; texto à direita sobre degradê |
+| 23 | Eduarda | 16:9 horizontal | S19 | 1:32.15 | 1:40.15 | 0 | 0 | 1120 × 1080 | metade esquerda (foto vertical do Drive), travelling lateral lento; texto à direita sobre degradê |
 | 24 | Bolas novas | 4:5 vertical | S20 | 1:40.15 | 1:43.15 | 760 | 250 | 400 × 500 | painel no mural (bolas novas) |
 | 25 | Rede personalizada | 16:9 horizontal | S20 | 1:41.09 | 1:44.15 | 1300 | 300 | 760 × 428 | painel no mural (rede) |
 | 26 | Captura de tela do site oficial | 16:9 (captura de desktop 1920 × 1080) | S20 | 1:42.15 | 1:46.00 | 2230 | 280 | 720 × 405 | tela de laptop (site) — mural de 3840 px |

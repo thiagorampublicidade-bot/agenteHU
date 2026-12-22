@@ -206,8 +206,8 @@ export const S19: React.FC<{ d: number }> = ({ d }) => {
   const fr = divide(tx('S19', 2), 'Eduarda,', 'que bom ter você com a gente.');
   const fase = (a: number, b: number) => ({ opacity: p(t, a, a + .1) * (1 - p(t, b, b + .4)), transform: `translateY(${-p(t, b, b + .4) * 30}px)` });
   return <Fundo cor={PR}><div style={{ opacity: ent * (1 - escurece) }}>
-    <Foto id="23" x={0} y={0} w={1920} h={1080} s={1.1} px={mix(60, -60, p(t, 0, d, E.contempla))} />
-    <Faixa x={900} y={0} w={1020} h={1080} cor="linear-gradient(90deg,transparent,rgba(10,10,11,.88) 32%)" />
+    <Foto id="23" x={0} y={0} w={1120} h={1080} s={1.12} px={mix(40, -40, p(t, 0, d, E.contempla))} />
+    <Faixa x={760} y={0} w={1160} h={1080} cor="linear-gradient(90deg,transparent,rgba(10,10,11,.92) 32%)" />
     <div style={fase(0, 2.9)}><Palavras texto={tx('S19', 0)} t={t} t0={.6} passo={.05} st={GE(52, 500)} x={1180} y={360} w={640} /></div>
     <div style={fase(3.1, 5.0)}><Palavras texto={tx('S19', 1)} t={t} t0={3.2} passo={.06} st={GE(56, 500)} x={1180} y={380} w={640} /></div>
     <Spray k="EDUARDA" x={1180} y={470} t={t} t0={5.0} dur={1.3} />

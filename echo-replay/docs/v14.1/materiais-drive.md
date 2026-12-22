@@ -15,6 +15,7 @@ As fotos ficam fora do git, porque o repositório é público. Na sessão, elas 
 |---|---|---|---|
 | Foto 35 · Comemoração ou vitória | D18 (`23.33.06 (11)`), 1280 × 853 | S02: zoom rápido e congelamento | Escolha provisória, por categoria. Substitua se preferir outra. |
 | Foto 31 · Momento engraçado ou espontâneo | D09 (`23.33.06 (2)`), 854 × 1280 | S23: foto impressa "As risadas." | Escolha provisória, por categoria. |
+| Foto 23 · Eduarda | `Eduarda.png`, 972 × 1618 vertical (enviada depois) | S19: metade esquerda (1120 × 1080), texto à direita | O pedido era 16:9 tela cheia; a foto vertical foi encaixada na metade esquerda com degradê suave, sem ampliar demais. Vizinhas aparecem só nas bordas. |
 | Logo oficial Echo TV | `ECHO TV.pdf`, página 1, vetorial | S21: substitui o selo "ECHO TV" digitado | Usado sem alteração, com 88 px de altura. O arquivo fica fora do git. |
 
 ## Disponível, mas não aplicado
@@ -41,7 +42,7 @@ As fotos ficam fora do git, porque o repositório é público. Na sessão, elas 
 | D16 | Equipe posada com bandeiras ECHO 2025 | 03 ou 39 |
 | D15, D17 | Comemoração e abraço em quadra | 32 ou 34 |
 | D05, D11, D12, D13, D19 | Lances de jogo | 33 ou 34 (amistosos) |
-| D01, D03, D08, D10, D20 | Atletas individuais | 22 (Aramiza) ou 23 (Eduarda), se for alguma delas |
+| D01, D03, D08, D10, D20 | Atletas individuais | 22 (Aramiza), se for alguma delas |
 | D02, D14 | Mãos unidas; toque de mãos | Detalhes |
 
 **Limitações**
