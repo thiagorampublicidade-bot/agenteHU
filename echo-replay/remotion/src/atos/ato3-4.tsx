@@ -177,9 +177,8 @@ export const S16: React.FC<{ d: number }> = () => {
 const CHEG = ['14', '15', '16', '17', '18', '19', '20', '21', '22'];
 export const S17: React.FC<{ d: number }> = () => {
   const t = useT(); const pag = p(t, 0, .7, E.freia) * 1 + p(t, 3.0, 3.75, E.precisao) + p(t, 6.0, 6.75, E.precisao);
-  const camX = -(pag - 1) * 1920; const vel = Math.abs(Math.sin(Math.PI * (pag % 1))); const sai = p(t, 8.45, 9, E.acelera);
+  const camX = -pag * 1920; const vel = Math.abs(Math.sin(Math.PI * (pag % 1))); const sai = p(t, 8.45, 9, E.acelera);
   return <Fundo cor={PR}>
-    <div style={{ position: 'absolute', left: 0, top: 110, ...EST(300), color: '#161619', transform: `translateX(${camX * .35 + 200}px)`, whiteSpace: 'nowrap' }}>{CHEG.map((_, i) => up(tx('S17', i))).join('  ')}</div>
     <div style={{ position: 'absolute', inset: 0, transform: `translateX(${camX}px) scale(${1 - .4 * sai})`, transformOrigin: '960px 500px', opacity: 1 - sai, filter: vel > .05 ? `blur(${vel * 4}px)` : undefined }}>
       {CHEG.map((id, i) => { const tr = Math.floor(i / 3), j = i % 3; const x = 1920 + tr * 1920 + 160 + j * 560; const chega = tr === 0 ? .55 : tr === 1 ? 3.6 : 6.6;
         return <React.Fragment key={id}><Foto id={id} x={x} y={150} w={480} h={600} s={mix(1.06, 1, p(t, chega - .5, chega + 2.5, E.contempla))} />
