@@ -80,3 +80,12 @@ Nada na pasta cobre estes itens:
 - aniversariantes (30);
 - recortes 04 e 05;
 - vídeos V01–V03.
+
+## Terceiro lote (22.12.2026)
+
+| Arquivo | O que mostra | Destino |
+|---|---|---|
+| `Rede nova.HEIC` | Faixa da rede com o escudo Echo Vôlei 2025, treino ao fundo | **Aplicada na 25** (Rede personalizada, S20), foco [40, 33] |
+| `Comemoração.jpg` | Grupo com uniforme preto e amarelo, três atletas com certificados MVP (Melhor Central, Melhor Líbero, Melhor Pontuadora) | Sem destino definido. A vaga mais próxima é a 39 (coletiva recente, 16:9), mas a foto é vertical. Nenhuma frase do roteiro cita os prêmios MVP. |
+| `Jessica.jpg` | Jessica em posição de recepção, em quadra | Sem vaga própria. Os retratos das atletas são as fotos do site. |
+| `2027.png` | Placar de mesa marcando "20 27" sobre fundo amarelo | Não aplicada: tem cara de imagem gerada ou renderizada. Aguarda confirmação de origem. |
