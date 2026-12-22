@@ -173,4 +173,23 @@ export const Bola: React.FC<{ x: number; y: number; r: number; giro: number; blu
       <path d="M-48 0 C-20 -12 20 -12 48 0 M-20 -44 C-6 -20 -6 20 -20 44 M22 -43 C34 -18 34 18 22 43" fill="none" stroke={PR} strokeWidth={4} />
       <path d="M-46 -12 C-16 -24 16 -24 46 -12" fill="none" stroke={AM} strokeWidth={8} opacity={.9} /></g></svg>;
 
+// Bola ilustrada inspirada na V200W: faixas onduladas azul e amarelo projetadas na esfera, sem marcas
+const BV = (() => {
+  const R = 48, offs = [-120, -76, -52, -10, 14, 56, 80, 124];
+  const proj = (x: number, y: number) => { const d = Math.hypot(x, y) || 1e-6; const r = R * Math.sin(Math.min(d / (R * 1.9), 1) * Math.PI / 2); return [x / d * r, y / d * r]; };
+  const linha = (o: number, inv = false) => Array.from({ length: 61 }, (_, i) => { let x = -100 + 200 * i / 60; if (inv) x = -x; return proj(x, o + 34 * Math.sin(x / 38)); });
+  const d = (pts: number[][], m = 'M') => pts.map((q, i) => (i ? 'L' : m) + q[0].toFixed(2) + ' ' + q[1].toFixed(2)).join(' ');
+  return { faixas: offs.slice(0, -1).map((o, i) => ({ d: d(linha(o)) + ' ' + d(linha(offs[i + 1], true), 'L') + ' Z', azul: i % 2 === 1 })), costuras: offs.map((o) => d(linha(o))) };
+})();
+export const BolaV200: React.FC<{ x: number; y: number; r: number; giro: number; blur?: number }> = ({ x, y, r, giro, blur = 0 }) => {
+  const id = React.useId().replace(/:/g, '');
+  return <svg width={r * 2} height={r * 2} viewBox="-50 -50 100 100" style={{ position: 'absolute', left: x - r, top: y - r, overflow: 'visible', filter: blur ? `blur(${blur}px)` : undefined }}>
+    <defs><clipPath id={`bv${id}`}><circle r={48} /></clipPath></defs>
+    <g clipPath={`url(#bv${id})`}><g transform={`rotate(${giro})`}>{BV.faixas.map((f, i) => <path key={i} d={f.d} fill={f.azul ? '#1B4AA8' : AM} />)}
+      {BV.costuras.map((c, i) => <path key={i} d={c} fill="none" stroke={PR} strokeWidth={3.2} strokeLinejoin="round" />)}</g>
+      <path d="M -48 0 A 48 48 0 0 0 48 0 A 48 38 0 0 1 -48 0 Z" transform="rotate(-35)" fill="rgba(10,10,11,.25)" />
+      <path d="M -32 -26 C -24 -38 -8 -44 6 -43 C -10 -37 -22 -28 -29 -16 Z" fill="rgba(255,255,255,.6)" /></g>
+    <circle r={48} fill="none" stroke={PR} strokeWidth={4} /></svg>;
+};
+
 export const interp = interpolate;

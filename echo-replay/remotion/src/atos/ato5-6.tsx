@@ -1,7 +1,7 @@
 // ATO 5 — O que não aparece no placar (afeto) · ATO 6 — Dentro de quadra (intensidade)
 import React from 'react';
 import { Img, staticFile } from 'remotion';
-import { AM, PR, OFF, CZ, GR, PAPEL, EST, ROT, GE, Fundo, Cam, Foto, Linhas, Palavras, Letras, Spray, Aneis, eco, Traco, Svg, Faixa, Vinheta, Bola, p, E, mix, clamp, mola, tremor, tx, up, useT, pouso, divide } from '../lib/base';
+import { AM, PR, OFF, CZ, GR, PAPEL, EST, ROT, GE, Fundo, Cam, Foto, Linhas, Palavras, Letras, Spray, Aneis, eco, Traco, Svg, Faixa, Vinheta, BolaV200, p, E, mix, clamp, mola, tremor, tx, up, useT, pouso, divide } from '../lib/base';
 
 // ── ATO 5
 // mural de 3840 px: a bola rola e a câmera acompanha; cada painel acende quando a bola passa
@@ -21,7 +21,7 @@ export const S20: React.FC<{ d: number }> = () => {
           <div style={{ opacity: .3 + .7 * acende, transform: `translateY(${(1 - acende) * 30}px)` }}><Foto id={P.id} x={P.x} y={P.y} w={P.w} h={P.h} s={mix(1.08, 1, acende)} /></div>
           <div style={{ position: 'absolute', left: P.x - moldura, top: P.y + P.h + moldura + 44, overflow: 'hidden', paddingTop: 16, opacity: clamp((P.x - moldura - cam - 40) / 160) }}><div style={{ ...ROT(52), color: AM, transform: `translateY(${(1 - p(t, .2 + (P.x - 300) / 1920 * 3.7, .7 + (P.x - 300) / 1920 * 3.7, E.impacto)) * 110}%)` }}>{lbl}</div></div>
         </React.Fragment>; })}
-      <Bola x={bx} y={1000} r={44} giro={bx * 1.3} blur={0} />
+      <BolaV200 x={bx} y={1000} r={44} giro={bx * 1.3} blur={0} />
       <Faixa x={0} y={1046} w={3840} h={4} cor="#3A3A40" />
     </div>
     <Palavras texto={tx('S20', 0)} t={t} t0={.1} passo={.06} st={GE(54, 500)} x={120} y={100} w={600} />
