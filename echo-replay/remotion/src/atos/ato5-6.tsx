@@ -8,8 +8,8 @@ import { AM, PR, OFF, CZ, GR, PAPEL, EST, ROT, GE, Fundo, Cam, Foto, Linhas, Pal
 const PAINEIS = [{ id: '24', x: 760, y: 250, w: 400, h: 500, i: 1 }, { id: '25', x: 1300, y: 300, w: 760, h: 428, i: 2 },
   { id: '26', x: 2230, y: 280, w: 720, h: 405, i: 3, tela: 'laptop' }, { id: '27', x: 3060, y: 280, w: 720, h: 405, i: 4, tela: 'monitor' }];
 export const S20: React.FC<{ d: number }> = () => {
-  const t = useT(); const cam = p(t, .9, 5.5, E.precisao) * 1920; const bx = 300 + cam + 760 * Math.sin(Math.PI * .5 * clamp(t / 6)) * .2 + 200 * p(t, 0, .9, E.freia);
-  const sai = p(t, 5.5, 6, E.acelera);
+  const t = useT(); const cam = p(t, .9, 5.0, E.precisao) * 1920; const bx = 300 + cam + 760 * Math.sin(Math.PI * .5 * clamp(t / 6)) * .2 + 200 * p(t, 0, .9, E.freia);
+  const sai = p(t, 5.0, 5.5, E.acelera);
   return <Fundo cor={GR}>
     <div style={{ position: 'absolute', left: -cam, top: 0, width: 3840, height: 1080 }}>
       {PAINEIS.map((P) => { const acende = p(t, (P.x - 300) / 1920 * 4.6 * .8 + .3, (P.x - 300) / 1920 * 4.6 * .8 + .9, E.impacto);
@@ -53,7 +53,7 @@ export const S21: React.FC<{ d: number }> = () => {
 };
 
 export const S22: React.FC<{ d: number }> = () => {
-  const t = useT(); const some = p(t, 2.9, 3.6, E.suave); const folha = p(t, 5.0, 5.5, E.precisao);
+  const t = useT(); const some = p(t, 2.9, 3.6, E.suave); const folha = p(t, 4.5, 5.0, E.precisao);
   return <Fundo cor={PR}>
     <div style={{ opacity: 1 - some, filter: `blur(${some * 14}px)`, transform: `scale(${1 + some * .04})` }}>
       <Palavras texto={tx('S22', 0)} t={t} t0={.1} passo={.05} st={GE(62, 500)} x={150} y={250} />
@@ -64,30 +64,37 @@ export const S22: React.FC<{ d: number }> = () => {
   </Fundo>;
 };
 
-export const S23: React.FC<{ d: number }> = () => {
+// V14.2 · memórias com tratamentos diferentes: impressa (31) → tela cheia lateral (32) → álbum grande (28, 44, 29) → momento sem texto → linhas da quadra
+const ALB = [{ id: '28', x: 90, y: 250, w: 1000, h: 563, r: -2.5, t0: 5.0, dx: -1300, dy: 120 }, { id: '44', x: 830, y: 120, w: 1000, h: 563, r: 2, t0: 5.45, dx: 1300, dy: -150 }, { id: '29', x: 560, y: 480, w: 900, h: 506, r: -1, t0: 5.9, dx: 0, dy: 900 }];
+const QUADRA_S23 = ['M260 190 H1660 V890 H260 Z', 'M960 150 V930', 'M727 190 V890', 'M1193 190 V890'];
+export const S23: React.FC<{ d: number }> = ({ d }) => {
   const t = useT();
-  const A = pouso(t, .1, { dx: -1000, dy: -200, r0: -12, dur: .75 }), B = pouso(t, 2.7, { dx: 1100, dy: -150, r0: 10, dur: .75 });
-  const chicote = p(t, 5.0, 5.45, E.acelera); const vel = Math.sin(Math.PI * p(t, 5.0, 5.7));
-  const cruza = p(t, 8.2, 9.2, E.contempla);
+  const A = pouso(t, .1, { dx: -1000, dy: -200, r0: -12, dur: .75 });
+  const lado = p(t, 2.5, 3.1, E.precisao); const sai1 = p(t, 4.6, 5.1, E.acelera);
+  const albCam = p(t, 5.0, 8.6, E.contempla); const mergulho = p(t, 7.7, 8.7, E.precisao); const sai2 = p(t, 9.0, 9.5);
   return <Fundo cor={PR}>
-    {/* 0–5 s: fotos impressas sobre a mesa */}
-    {t < 5.7 && <div style={{ position: 'absolute', inset: 0, background: PAPEL, transform: `translateX(${-chicote * 1920}px)`, filter: vel > .05 ? `blur(${vel * 10}px)` : undefined }}>
-      <Cam s={mix(1, 1.04, p(t, 0, 5, E.contempla))}>
-        {A.vis && <div style={{ transform: `translate(${A.x}px,${A.y}px) rotate(${A.r}deg)` }}><Foto id="31" x={170} y={150} w={520} h={650} rot={-3} moldura alt={A.alt} fita={A.fita} blur={A.blur} /></div>}
-        <Linhas linhas={[tx('S23', 0)]} t={t} t0={.8} st={GE(88, 600)} cor={PR} x={800} y={420} />
-        {B.vis && <div style={{ transform: `translate(${B.x}px,${B.y}px) rotate(${B.r}deg)` }}><Foto id="32" x={880} y={250} w={840} h={560} rot={2.5} moldura alt={B.alt} fita={B.fita} blur={B.blur} /></div>}
-        <div style={{ opacity: 1 }}><Linhas linhas={[tx('S23', 1)]} t={t} t0={3.4} st={GE(88, 600)} cor={PR} x={170} y={880} /></div>
-      </Cam></div>}
-    {/* 5–12 s: memórias em tela cheia, sem moldura */}
-    {t >= 5.0 && <div style={{ position: 'absolute', inset: 0, transform: `translateX(${(1 - chicote) * 1920}px)`, filter: vel > .05 ? `blur(${vel * 10}px)` : undefined, opacity: 1 - cruza }}>
-      <Foto id="28" x={0} y={0} w={1920} h={1080} s={mix(1.04, 1.12, p(t, 5, 9.2, E.contempla))} />
-      <Faixa x={0} y={760} w={1920} h={320} cor="linear-gradient(transparent,rgba(10,10,11,.8) 60%)" />
-      <Palavras texto={tx('S23', 2)} t={t} t0={5.9} passo={.08} st={GE(64, 600)} x={140} y={940} /></div>}
-    {t >= 8.2 && <div style={{ position: 'absolute', inset: 0, opacity: cruza }}>
-      <Foto id="29" x={0} y={0} w={1920} h={1080} s={mix(1.1, 1.03, p(t, 8.2, 12, E.contempla))} />
-      <Faixa x={0} y={640} w={1920} h={440} cor="linear-gradient(transparent,rgba(10,10,11,.82) 55%)" />
-      <Palavras texto={tx('S23', 3)} t={t} t0={9.0} passo={.1} st={GE(60, 500)} x={140} y={860} w={1500} cores={{ 12: AM, 13: AM, 14: AM }} /></div>}
-    <Vinheta op={.4} />
+    {/* 1 · a impressa sobre a mesa */}
+    {t < 3.2 && <div style={{ position: 'absolute', inset: 0, background: PAPEL }}><Cam s={mix(1, 1.04, p(t, 0, 3, E.contempla))}>
+      {A.vis && <div style={{ transform: `translate(${A.x}px,${A.y}px) rotate(${A.r}deg)` }}><Foto id="31" x={220} y={150} w={560} h={700} rot={-3} moldura alt={A.alt} fita={A.fita} blur={A.blur} /></div>}
+      <Linhas linhas={[tx('S23', 0)]} t={t} t0={.8} st={GE(96, 600)} cor={PR} x={900} y={460} /></Cam></div>}
+    {/* 2 · resenhas: a foto nova empurra a mesa para fora, tela cheia */}
+    {t >= 2.5 && t < 5.4 && <div style={{ position: 'absolute', inset: 0, clipPath: `inset(0 0 0 ${(1 - lado) * 100}%)`, transform: `translateX(${-sai1 * 400}px)`, opacity: 1 - sai1 }}>
+      <Foto id="32" x={0} y={0} w={1920} h={1080} s={mix(1.08, 1.02, p(t, 2.5, 5, E.contempla))} prop="RESENHAS · 16:9 · TELA CHEIA" />
+      <Faixa x={0} y={700} w={1920} h={380} cor="linear-gradient(transparent,rgba(10,10,11,.8) 60%)" />
+      <Linhas linhas={[tx('S23', 1)]} t={t} t0={3.0} st={GE(96, 600)} x={140} y={900} /></div>}
+    {/* 3 · álbum: três memórias grandes, de direções diferentes; depois a câmera mergulha na Páscoa sem texto */}
+    {t >= 4.8 && t < 9.6 && <div style={{ position: 'absolute', inset: 0, background: '#17171A', opacity: 1 - sai2 }}>
+      <Cam s={mix(1, 1.05, albCam) * mix(1, 1.9, mergulho)} ox={mix(960, 1330, mergulho)} oy={mix(540, 400, mergulho)}>
+        <div style={{ position: 'absolute', left: 40, top: 60, width: 1840, height: 960, background: PAPEL, borderRadius: 8, boxShadow: '0 30px 80px rgba(0,0,0,.5)' }} />
+        {ALB.map((F) => { const k = mola(t, F.t0, { k: 120, c: 17 });
+          return <div key={F.id} style={{ transform: `translate(${(1 - k) * F.dx}px,${(1 - k) * F.dy}px)`, opacity: clamp(k * 3) }}><Foto id={F.id} x={F.x} y={F.y} w={F.w} h={F.h} rot={F.r} moldura s={mix(1.06, 1, p(t, F.t0, F.t0 + 3, E.contempla))} fita={clamp((t - F.t0 - .5) / .2)} /></div>; })}
+      </Cam>
+      <div style={{ opacity: 1 - mergulho }}><div style={{ position: 'absolute', left: 0, right: 0, top: 960, height: 120, background: 'linear-gradient(transparent,rgba(10,10,11,.7))' }} />
+        <Palavras texto={tx('S23', 2)} t={t} t0={6.4} passo={.08} st={GE(60, 600)} cor={OFF} x={0} y={985} w={1920} align="center" /></div></div>}
+    {/* 4 · a quadra se desenha por baixo da última frase */}
+    {t >= 9.0 && <div style={{ position: 'absolute', inset: 0, opacity: p(t, 9.0, 9.5) }}>
+      <Svg>{QUADRA_S23.map((dd, i) => <Traco key={i} d={dd} k={p(t, 9.1 + i * .25, 10.3 + i * .25, E.precisao)} cor={i === 1 ? AM : '#4A4A50'} sw={5} />)}</Svg>
+      <Palavras texto={tx('S23', 3)} t={t} t0={9.5} passo={.08} st={GE(64, 600)} x={260} y={430} w={1400} align="center" cores={{ 12: AM, 13: AM, 14: AM }} /></div>}
   </Fundo>;
 };
 
@@ -117,7 +124,7 @@ export const S25: React.FC<{ d: number }> = () => {
 // quadra vista de cima: as linhas acendem no ritmo e viram a moldura do placar
 const QUADRA = ['M260 190 H1660 V890 H260 Z', 'M960 150 V930', 'M727 190 V890', 'M1193 190 V890', 'M200 540 H260 M1660 540 H1720'];
 export const S26: React.FC<{ d: number }> = () => {
-  const t = useT(); const vira = p(t, 2.85, 3.5, E.precisao);
+  const t = useT(); const vira = p(t, 2.6, 3.2, E.precisao);
   return <Fundo cor={PR}>
     <Svg style={{ opacity: 1 - vira * .6 }}>{QUADRA.map((d, i) => { const b = .25 + i * .32; const pulso = Math.exp(-Math.max(0, t - b - .3) * 3);
       return <Traco key={i} d={d} k={p(t, b, b + .3, E.impacto)} cor={i === 1 ? AM : OFF} sw={mix(6, 4, 1 - pulso)} op={.35 + .65 * pulso} />; })}</Svg>
@@ -152,8 +159,8 @@ export const S27: React.FC<{ d: number }> = () => {
 };
 
 export const S28: React.FC<{ d: number }> = () => {
-  const t = useT(); const q = t < 1.65 ? 0 : t < 3.3 ? 1 : 2; const enq = [{ s: 1.06, ox: 50, px: 0 }, { s: 1.38, ox: 30, px: 0 }, { s: 1.7, ox: 72, px: 0 }][q];
-  const t0 = [0, 1.65, 3.3][q]; const [sx, sy] = tremor(t, t0, 6, .2, 28 + q);
+  const t = useT(); const q = t < 1.5 ? 0 : t < 3.0 ? 1 : 2; const enq = [{ s: 1.06, ox: 50, px: 0 }, { s: 1.38, ox: 30, px: 0 }, { s: 1.7, ox: 72, px: 0 }][q];
+  const t0 = [0, 1.5, 3.0][q]; const [sx, sy] = tremor(t, t0, 6, .2, 28 + q);
   return <Fundo cor={PR}>
     <div style={{ position: 'absolute', inset: 0, transform: `translate(${sx}px,${sy}px)` }}><Foto id="33" x={0} y={0} w={1920} h={1080} s={enq.s + .03 * (t - t0)} foco={[enq.ox, 45]} /></div>
     <Faixa x={0} y={0} w={1920} h={1080} cor="linear-gradient(90deg,rgba(10,10,11,.75),transparent 55%)" />
@@ -204,7 +211,7 @@ export const S31: React.FC<{ d: number }> = () => {
 };
 
 export const S32: React.FC<{ d: number }> = () => {
-  const t = useT(); const fr = divide(tx('S32', 0), 'E ISSO ERA SÓ O', 'COMEÇO.'); const apaga = p(t, 3.0, 3.5);
+  const t = useT(); const fr = divide(tx('S32', 0), 'E ISSO ERA SÓ O', 'COMEÇO.'); const apaga = p(t, 3.3, 3.8);
   return <Fundo cor={PR}><div style={{ opacity: 1 - apaga }}><Cam s={mix(1.02, 1, p(t, 0, 3.5, E.contempla))}>
     <Linhas linhas={[fr[0]]} t={t} t0={.05} st={EST(120)} x={160} y={290} />
     <Spray k="COMECO" x={170} y={470} t={t} t0={.55} dur={1.4} /></Cam></div></Fundo>;

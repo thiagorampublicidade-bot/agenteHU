@@ -26,4 +26,4 @@ for (const [k, d] of Object.entries(defs)) {
 fs.writeFileSync(path.join(R, 'src/gerado/sprays.json'), JSON.stringify(sp));
 fs.copyFileSync(path.join(ECHO, 'design/sistema/spray/motor.js'), path.join(R, 'src/gerado/motor.js'));
 fs.writeFileSync(path.join(R, 'src/gerado/audio.json'), JSON.stringify({ trilha: fs.existsSync(path.join(R, 'public/audio/trilha-provisoria.wav')) }));
-console.log(`prep: ${n}/39 fotos encontradas · ${Object.keys(sp).length} grafites`);
+console.log(`prep: ${n}/${Object.keys(FOTOS).length} fotos encontradas · ${Object.keys(sp).length} grafites`);

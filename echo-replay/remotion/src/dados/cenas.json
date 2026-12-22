@@ -2,29 +2,19 @@
  {
   "id": "S01",
   "ato": 1,
-  "dur": 5,
-  "tipo": "foto",
+  "dur": 10,
+  "tipo": "abertura",
   "textos": [
-   "Se você pudesse voltar ao primeiro dia..."
-  ]
- },
- {
-  "id": "S02",
-  "ato": 1,
-  "dur": 4,
-  "tipo": "foto",
-  "textos": [
-   "O que diria para aquela versão de você?"
+   "Se você pudesse voltar ao primeiro dia...",
+   "Você imaginaria tudo o que viveu até aqui?"
   ]
  },
  {
   "id": "S03",
   "ato": 1,
-  "dur": 5,
+  "dur": 6,
   "tipo": "respiro",
-  "textos": [
-   "Você imaginava tudo o que viveria aqui?"
-  ]
+  "textos": []
  },
  {
   "id": "S04",
@@ -39,10 +29,10 @@
  {
   "id": "S05",
   "ato": 2,
-  "dur": 6,
+  "dur": 8,
   "tipo": "foto",
   "textos": [
-   "Um ensaio.",
+   "Um projeto.",
    "Um sonho.",
    "E algumas meninas dispostas a acreditar."
   ]
@@ -50,7 +40,7 @@
  {
   "id": "S06",
   "ato": 2,
-  "dur": 5,
+  "dur": 5.5,
   "tipo": "foto",
   "textos": [
    "A gente não sabia exatamente onde ia chegar.",
@@ -60,7 +50,7 @@
  {
   "id": "S07",
   "ato": 2,
-  "dur": 5,
+  "dur": 4.6,
   "tipo": "foto",
   "textos": [
    "E, aos poucos, aquela quadra começou a virar um lugar nosso."
@@ -90,7 +80,7 @@
  {
   "id": "S10",
   "ato": 3,
-  "dur": 5,
+  "dur": 5.6,
   "tipo": "motion",
   "textos": [
    "Se juntássemos tudo...",
@@ -121,7 +111,7 @@
  {
   "id": "S13",
   "ato": 4,
-  "dur": 3.5,
+  "dur": 3.2,
   "tipo": "foto",
   "textos": [
    "O nosso sonho cresceu.",
@@ -141,7 +131,7 @@
  {
   "id": "S15",
   "ato": 4,
-  "dur": 8,
+  "dur": 7.5,
   "tipo": "foto",
   "textos": [
    "Jessica",
@@ -157,7 +147,7 @@
  {
   "id": "S16",
   "ato": 4,
-  "dur": 3,
+  "dur": 2.8,
   "tipo": "motion",
   "textos": [
    "E, durante o ano, outras histórias se juntaram à nossa."
@@ -166,7 +156,7 @@
  {
   "id": "S17",
   "ato": 4,
-  "dur": 9,
+  "dur": 7.5,
   "tipo": "foto",
   "textos": [
    "Amanda",
@@ -176,8 +166,7 @@
    "Polly",
    "Luana",
    "Rayssa",
-   "Viviane",
-   "Aramiza"
+   "Viviane"
   ]
  },
  {
@@ -192,9 +181,22 @@
   ]
  },
  {
+  "id": "S18M",
+  "ato": 4,
+  "dur": 9.5,
+  "tipo": "manu",
+  "textos": [
+   "E tem alguém que também está crescendo com a gente.",
+   "A Manu, filha de uma das nossas atletas, também divide a quadra com a gente de vez em quando.",
+   "E olha o quanto ela evoluiu!",
+   "Manu, temos muito orgulho de você.",
+   "Enxergamos um futuro incrível pela frente."
+  ]
+ },
+ {
   "id": "S19",
   "ato": 4,
-  "dur": 8,
+  "dur": 8.2,
   "tipo": "foto",
   "textos": [
    "E nessa caminhada, encontramos alguém que acreditou no nosso potencial.",
@@ -205,7 +207,7 @@
  {
   "id": "S20",
   "ato": 5,
-  "dur": 6,
+  "dur": 5.5,
   "tipo": "foto",
   "textos": [
    "Enquanto isso, o nosso sonho ganhava forma.",
@@ -218,7 +220,7 @@
  {
   "id": "S21",
   "ato": 5,
-  "dur": 4.5,
+  "dur": 5.2,
   "tipo": "motion",
   "textos": [
    "47 TREINOS REGISTRADOS",
@@ -229,7 +231,7 @@
  {
   "id": "S22",
   "ato": 5,
-  "dur": 5.5,
+  "dur": 5,
   "tipo": "respiro",
   "textos": [
    "A gente conseguiu contar os treinos.",
@@ -241,7 +243,7 @@
  {
   "id": "S23",
   "ato": 5,
-  "dur": 12,
+  "dur": 11.7,
   "tipo": "foto",
   "textos": [
    "As risadas.",
@@ -251,16 +253,9 @@
   ]
  },
  {
-  "id": "S24",
-  "ato": 5,
-  "dur": 4.5,
-  "tipo": "respiro",
-  "textos": []
- },
- {
   "id": "S25",
   "ato": 5,
-  "dur": 3.5,
+  "dur": 4.2,
   "tipo": "motion",
   "textos": [
    "TEM COISA QUE NÃO CABE EM ESTATÍSTICA."
@@ -269,7 +264,7 @@
  {
   "id": "S26",
   "ato": 6,
-  "dur": 3.5,
+  "dur": 3.2,
   "tipo": "motion",
   "textos": [
    "Agora, dentro de quadra...",
@@ -279,7 +274,7 @@
  {
   "id": "S27",
   "ato": 6,
-  "dur": 5,
+  "dur": 5.2,
   "tipo": "motion",
   "textos": [
    "24 AMISTOSOS",
@@ -291,7 +286,7 @@
  {
   "id": "S28",
   "ato": 6,
-  "dur": 5,
+  "dur": 4.6,
   "tipo": "foto",
   "textos": [
    "Teve dia em que nada dava certo.",
@@ -302,7 +297,7 @@
  {
   "id": "S29",
   "ato": 6,
-  "dur": 5,
+  "dur": 6.3,
   "tipo": "motion",
   "textos": [
    "E foi exatamente isso que a gente fez.",
@@ -314,7 +309,7 @@
  {
   "id": "S30",
   "ato": 6,
-  "dur": 5,
+  "dur": 4.6,
   "tipo": "foto",
   "textos": [
    "A maioria das nossas vitórias veio na segunda metade do ano."
@@ -323,7 +318,7 @@
  {
   "id": "S31",
   "ato": 6,
-  "dur": 4.5,
+  "dur": 4.2,
   "tipo": "foto",
   "textos": [
    "A gente estava aprendendo.",
@@ -333,7 +328,7 @@
  {
   "id": "S32",
   "ato": 6,
-  "dur": 3.5,
+  "dur": 3.8,
   "tipo": "motion",
   "textos": [
    "E ISSO ERA SÓ O COMEÇO."
@@ -355,14 +350,14 @@
   "dur": 5.5,
   "tipo": "respiro",
   "textos": [
-   "Talvez, daqui a alguns anos, a gente tenha uma coleção inteira.",
-   "Mas nenhum deles será como este."
+   "Talvez um dia a gente tenha muitos.",
+   "Mas este sempre será especial."
   ]
  },
  {
   "id": "S35",
   "ato": 7,
-  "dur": 6,
+  "dur": 4.5,
   "tipo": "foto",
   "textos": [
    "O NOSSO PRIMEIRO TROFÉU."
@@ -371,26 +366,47 @@
  {
   "id": "S36",
   "ato": 7,
-  "dur": 5.5,
+  "dur": 6,
   "tipo": "foto",
   "textos": [
    "O primeiro de uma história que ainda estamos escrevendo."
   ]
  },
  {
+  "id": "S36P",
+  "ato": 7,
+  "dur": 8,
+  "tipo": "patrocinadores",
+  "textos": [
+   "Uma história como essa não se constrói sozinha.",
+   "A quem acreditou no nosso projeto e esteve ao nosso lado...",
+   "O nosso muito obrigado."
+  ]
+ },
+ {
+  "id": "S36Q",
+  "ato": 7,
+  "dur": 4.2,
+  "tipo": "expectativa",
+  "textos": [
+   "A busca por novas parcerias segue firme.",
+   "E vem surpresa por aí..."
+  ]
+ },
+ {
   "id": "S37",
   "ato": 8,
-  "dur": 4.5,
+  "dur": 4.8,
   "tipo": "motion",
   "textos": [
-   "2027.",
-   "AGORA A GENTE QUER MAIS."
+   "2027",
+   "AGORA A GENTE QUER MAIS"
   ]
  },
  {
   "id": "S38",
   "ato": 8,
-  "dur": 8,
+  "dur": 7,
   "tipo": "motion",
   "textos": [
    "Mais competição.",
@@ -405,7 +421,7 @@
  {
   "id": "S39",
   "ato": 8,
-  "dur": 7,
+  "dur": 6.5,
   "tipo": "foto",
   "textos": [
    "Em janeiro...",
@@ -421,14 +437,13 @@
   "tipo": "motion",
   "textos": [
    "E o nosso próximo desafio vai além das linhas da quadra.",
-   "ECHO SOCIAL.",
-   "Arrecadações. Aulões. Inclusão."
+   "ECHO SOCIAL."
   ]
  },
  {
   "id": "S41",
   "ato": 8,
-  "dur": 6.5,
+  "dur": 6,
   "tipo": "motion",
   "textos": [
    "Porque a força do nosso time também pode transformar o mundo ao nosso redor.",
@@ -438,7 +453,7 @@
  {
   "id": "S42",
   "ato": 9,
-  "dur": 9.5,
+  "dur": 8.5,
   "tipo": "foto",
   "textos": [
    "Para quem estava lá no primeiro dia.",
@@ -450,7 +465,7 @@
  {
   "id": "S43",
   "ato": 9,
-  "dur": 7.5,
+  "dur": 7,
   "tipo": "foto",
   "textos": [
    "O Echo também é seu.",
@@ -470,10 +485,19 @@
  {
   "id": "S45",
   "ato": 9,
-  "dur": 6,
+  "dur": 4.6,
   "tipo": "motion",
   "textos": [
    "2027 COMEÇA AGORA."
+  ]
+ },
+ {
+  "id": "S46",
+  "ato": 9,
+  "dur": 6.5,
+  "tipo": "final",
+  "textos": [
+   "VAMOS?"
   ]
  }
 ]

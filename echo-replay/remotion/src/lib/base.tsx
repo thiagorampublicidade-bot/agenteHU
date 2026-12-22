@@ -133,8 +133,9 @@ export const Letras: React.FC<{ texto: string; t: number; t0: number; cps?: numb
   <div style={{ position: 'absolute', left: x, top: y, width: w, textAlign: align, color: cor, ...st, ...style }}>{[...texto].map((c, i) => { const k = clamp((t - t0 - i / cps) * 8); return <span key={i} style={{ opacity: k }}>{c}</span>; })}</div>;
 
 // ── grafite (motor v13: núcleo, borda, overspray, respingos, escorridos)
+export const LENTO = 1.2;
 export const Spray: React.FC<{ k: string; x: number; y: number; t: number; t0: number; dur: number; style?: React.CSSProperties }> = ({ k, x, y, t, t0, dur, style }) => {
-  const S = (SPRAYS as any)[k]; const ref = useRef<HTMLCanvasElement>(null); const pr = clamp((t - t0) / dur);
+  const S = (SPRAYS as any)[k]; const ref = useRef<HTMLCanvasElement>(null); const pr = clamp((t - t0) / (dur * LENTO)); // V14.2: escrita 20% mais lenta
   useLayoutEffect(() => { if (ref.current && pr > 0) MOTOR.pintar(ref.current, S.spec, pr); }, [pr, S]);
   if (pr <= 0) return null;
   return <canvas ref={ref} style={{ position: 'absolute', left: x - S.tinta.x0, top: y - S.tinta.y0, width: S.largura, height: S.altura, ...style }} />;

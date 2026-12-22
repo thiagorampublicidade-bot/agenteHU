@@ -38,19 +38,21 @@ export const S09: React.FC<{ d: number }> = () => {
   const rola = p(t, 2.3, 3.1, E.precisao); const conta = p(t, 4.7, 5.6, E.acelera); const pousa = p(t, 5.6, 5.9, E.impacto);
   const wipe = p(t, 4.7, 5.3, E.precisao); const colapsa = p(t, 7.1, 7.5, E.acelera);
   const [sx, sy] = tremor(t, 5.6, 10, .35, 9);
-  const fs = mix(640, 470, conta);
+  const fs = mix(600, 420, conta);
   const numero = t < 4.7 ? null : br(144 + (8640 - 144) * conta);
-  const N = (cor: string) => <div style={{ position: 'absolute', left: 90, top: 140, transformOrigin: '0 100%', transform: `translate(${sx}px,${sy}px) scale(${mix(.55, 1, nasce) * (1 + .05 * (1 - pousa) * (t > 5.6 ? 1 : 0)) }) scaleY(${1 - colapsa})`, opacity: nasce }}>
-    {numero ? <div style={{ ...EST(fs, '-.05em'), color: cor }}>{numero}</div> : <Rola a="72" b="144" k={rola} st={EST(640, '-.05em')} cor={cor} />}</div>;
+  const N = (cor: string) => <div style={{ position: 'absolute', left: 0, width: 1920, top: 150, display: 'flex', justifyContent: 'center', transformOrigin: '50% 100%', transform: `translate(${sx}px,${sy}px) scale(${mix(.55, 1, nasce) * (1 + .05 * (1 - pousa) * (t > 5.6 ? 1 : 0)) }) scaleY(${1 - colapsa})`, opacity: nasce }}>
+    {numero ? <div style={{ ...EST(fs, '-.05em'), color: cor }}>{numero}</div> : rola <= 0 ? <div style={{ ...EST(600, '-.05em'), color: cor }}>72</div> : <Rola a="72" b="144" k={rola} st={EST(600, '-.05em')} cor={cor} />}</div>;
   const rotulo = (i: number, a: number, b: number, s: number, cor: string) => { const ent = p(t, a, a + .5, E.impacto), sai = p(t, b, b + .35, E.acelera);
-    return t > a && t < b + .4 && <div style={{ position: 'absolute', left: 100, top: 700, overflow: 'hidden', paddingTop: 10 }}><div style={{ ...EST(s), color: cor, transform: `translateY(${(1 - ent) * 110 - sai * 110}%)` }}>{tx('S09', i).replace(/^[\d.]+ /, '')}</div></div>; };
+    const r = tx('S09', i).replace(/^[\d.]+ /, ''); const ls = i === 1 ? divide(r, 'HORAS DENTRO', 'DE QUADRA') : [r];
+    return t > a && t < b + .4 && <div style={{ position: 'absolute', left: 0, width: 1920, top: 700, textAlign: 'center' }}>{ls.map((l, j) =>
+      <div key={j} style={{ overflow: 'hidden', paddingTop: 10, marginTop: j ? -4 : 0 }}><div style={{ ...EST(s), color: cor, transform: `translateY(${(1 - p(t, a + j * .08, a + .5 + j * .08, E.impacto)) * 110 - sai * 110}%)` }}>{l}</div></div>)}</div>; };
   const yW = 1080 * (1 - wipe);
   return <Fundo cor={AM}>
     <Svg style={{ opacity: 1 - p(t, .7, .95) }}>{MARCAS.map((m, i) => { const cx = 520 + random(`c${i}`) * 700, cy = 300 + random(`d${i}`) * 300;
       const dx = (cx - m.x1) * conv, dy = (cy - m.y1) * conv; return <line key={i} x1={m.x1 + dx} y1={m.y1 + dy} x2={m.x2 + dx - (m.x2 - m.x1) * conv * .7} y2={m.y2 + dy - (m.y2 - m.y1) * conv * .7} stroke={PR} strokeWidth={10} strokeLinecap="round" />; })}</Svg>
     {/* duas cópias complementares: o campo preto sobe e o número troca de cor exatamente na borda */}
-    <div style={{ position: 'absolute', inset: 0, clipPath: `inset(0 0 ${1080 - yW}px 0)` }}>{N(PR)}{rotulo(0, .9, 2.3, 130, PR)}{rotulo(1, 2.6, 4.6, 104, PR)}</div>
-    <div style={{ position: 'absolute', inset: 0, clipPath: `inset(${yW}px 0 0 0)`, background: PR }}>{N(AM)}{rotulo(2, 5.5, 9, 104, OFF)}
+    <div style={{ position: 'absolute', inset: 0, clipPath: `inset(0 0 ${1080 - yW}px 0)` }}>{N(PR)}{rotulo(0, .9, 2.3, 120, PR)}{rotulo(1, 2.6, 4.6, 100, PR)}</div>
+    <div style={{ position: 'absolute', inset: 0, clipPath: `inset(${yW}px 0 0 0)`, background: PR }}>{N(AM)}{rotulo(2, 5.5, 9, 96, OFF)}
       <Svg style={{ opacity: p(t, 5.6, 6.0) * (1 - colapsa) }}>{Array.from({ length: 110 }, (_, i) => { const u = i / 109; const a = 14 + 46 * Math.abs(Math.sin(u * 13 + t * 6) * Math.cos(u * 5 - t * 3.2)) * Math.sin(Math.PI * u);
         const x = 110 + u * 1700; return <line key={i} x1={x} y1={960 - a} x2={x} y2={960 + a} stroke="#4A4A50" strokeWidth={6} strokeLinecap="round" />; })}</Svg></div>
     {/* os algarismos viram as colunas dos seis dias */}
@@ -72,7 +74,7 @@ export const S10: React.FC<{ d: number }> = () => {
           <circle cx={x + 100} cy={262} r={22} fill="none" stroke={f > 0 ? AM : '#3A3A40'} strokeWidth={3} />
           <line x1={x + 100} y1={262} x2={x + 100 + 16 * Math.sin(f * 2 * Math.PI)} y2={262 - 16 * Math.cos(f * 2 * Math.PI)} stroke={f > 0 ? AM : '#3A3A40'} strokeWidth={3} strokeLinecap="round" /></Svg>
       </React.Fragment>; })}
-    <Spray k="SEMPARAR" x={330} y={760} t={t} t0={3.0} dur={1.6} />
+    <Spray k="SEMPARAR" x={330} y={760} t={t} t0={2.6} dur={1.6} />
   </Fundo>;
 };
 
@@ -114,7 +116,7 @@ export const S12: React.FC<{ d: number }> = () => {
 // ── ATO 4
 const VAZIOS = [{ x: 1290, y: 300, w: 300, h: 380, r: 4 }, { x: 500, y: 760, w: 280, h: 220, r: 2 }, { x: 1150, y: 740, w: 300, h: 240, r: -2 }, { x: 80, y: 660, w: 220, h: 280, r: 5 }, { x: 1660, y: 640, w: 220, h: 280, r: -4 }, { x: 860, y: 760, w: 220, h: 260, r: -3 }, { x: 1640, y: 260, w: 220, h: 300, r: 3 }];
 export const S13: React.FC<{ d: number }> = () => {
-  const t = useT(); const z = p(t, 0, 1.3, E.suave); const fecha = p(t, 3.0, 3.5, E.precisao);
+  const t = useT(); const z = p(t, 0, 1.3, E.suave); const fecha = p(t, 2.7, 3.2, E.precisao);
   return <Fundo cor={PAPEL}>
     <Cam s={mix(1.3, 1, z)} ox={700} oy={520}>
       <div style={{ position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transformOrigin: '0 0', transform: `translate(${CARD.x}px,${CARD.y}px) rotate(${CARD.r}deg) scale(${CARD.s})`, boxShadow: '0 30px 80px rgba(0,0,0,.35)', overflow: 'hidden' }}><GabiCarol t={5.5} /></div>
@@ -153,7 +155,7 @@ const Retrato: React.FC<{ id: string; nome: string; x: number; y: number; w: num
 const SEL_A = ['06', '07', '08', '09'], SEL_B = ['10', '11', '12', '13']; const YA = [120, 60, 150, 90], YB = [90, 150, 60, 120];
 const TIRA = (i: number) => ({ x: 120 + i * 214, y: 80, w: 180, h: 240 });
 export const S15: React.FC<{ d: number }> = () => {
-  const t = useT(); const trav = p(t, 3.7, 4.45, E.precisao); const v = Math.sin(Math.PI * trav); const enc = p(t, 7.35, 8, E.precisao);
+  const t = useT(); const trav = p(t, 3.7, 4.45, E.precisao); const v = Math.sin(Math.PI * trav); const enc = p(t, 6.9, 7.5, E.precisao);
   const nomes = tx('S15', 0) && [0, 1, 2, 3, 4, 5, 6, 7].map((i) => tx('S15', i));
   return <Fundo cor={AM}>
     <Faixa x={0} y={0} w={1920} h={1080 * enc} cor={PR} />
@@ -166,29 +168,30 @@ export const S15: React.FC<{ d: number }> = () => {
 };
 
 export const S16: React.FC<{ d: number }> = () => {
-  const t = useT(); const entra = p(t, 0, .55, E.impacto); const sai = p(t, 2.5, 3, E.acelera);
+  const t = useT(); const entra = p(t, 0, .55, E.impacto); const sai = p(t, 2.3, 2.8, E.acelera);
   return <Fundo cor={PR}><div style={{ transform: `translateY(${-sai * 420}px)` }}>
     {[...SEL_A, ...SEL_B].map((id, i) => { const T = TIRA(i); const x = i < 4 ? mix(-900, T.x, entra) : T.x; return <Foto key={id} id={id} x={x} y={T.y} w={T.w} h={T.h} mini />; })}</div>
     <Palavras texto={tx('S16', 0)} t={t} t0={.35} passo={.07} st={GE(70, 600)} x={120} y={520} w={1500} quebras={[3]} style={{ opacity: 1 - sai }} />
   </Fundo>;
 };
 
-// nove atletas em três trios, mesmo tamanho para todas; câmera para em cada trio (~3 s)
-const CHEG = ['14', '15', '16', '17', '18', '19', '20', '21', '22'];
-export const S17: React.FC<{ d: number }> = () => {
-  const t = useT(); const pag = p(t, 0, .7, E.freia) * 1 + p(t, 3.0, 3.75, E.precisao) + p(t, 6.0, 6.75, E.precisao);
-  const camX = -pag * 1920; const vel = Math.abs(Math.sin(Math.PI * (pag % 1))); const sai = p(t, 8.45, 9, E.acelera);
+// V14.2: oito atletas em dois grupos de quatro (FOTO 22 desativada), mesmo tamanho para todas; câmera para em cada grupo (~3,3 s)
+const CHEG = ['14', '15', '16', '17', '18', '19', '20', '21'];
+export const S17: React.FC<{ d: number }> = ({ d }) => {
+  const t = useT(); const pag = p(t, 0, .7, E.freia) + p(t, 3.3, 4.05, E.precisao);
+  const camX = -pag * 1920; const vel = Math.abs(Math.sin(Math.PI * (pag % 1))); const sai = p(t, d - .55, d, E.acelera);
   return <Fundo cor={PR}>
     <div style={{ position: 'absolute', inset: 0, transform: `translateX(${camX}px) scale(${1 - .4 * sai})`, transformOrigin: '960px 500px', opacity: 1 - sai, filter: vel > .05 ? `blur(${vel * 4}px)` : undefined }}>
-      {CHEG.map((id, i) => { const tr = Math.floor(i / 3), j = i % 3; const x = 1920 + tr * 1920 + 160 + j * 560; const chega = tr === 0 ? .55 : tr === 1 ? 3.6 : 6.6;
-        return <React.Fragment key={id}><Foto id={id} x={x} y={150} w={480} h={600} s={mix(1.06, 1, p(t, chega - .5, chega + 2.5, E.contempla))} />
-          <div style={{ position: 'absolute', left: x, top: 762, overflow: 'hidden', paddingTop: 16 }}><div style={{ ...ROT(56), color: AM, transform: `translateY(${(1 - p(t, chega + j * .12, chega + j * .12 + .5, E.impacto)) * 110}%)` }}>{up(tx('S17', i))}</div></div></React.Fragment>; })}</div>
-    <Faixa x={0} y={900} w={1920} h={5} cor={OFF} style={{ opacity: .5, transform: `translateX(${(camX * 1.3) % 240}px)` }} />
-    <Svg style={{ opacity: .5 }}>{Array.from({ length: 12 }, (_, i) => <line key={i} x1={((i * 240 + camX * 1.3) % 2160 + 2160) % 2160 - 120} y1={900} x2={((i * 240 + camX * 1.3) % 2160 + 2160) % 2160 - 120} y2={930} stroke={OFF} strokeWidth={5} />)}</Svg>
+      {CHEG.map((id, i) => { const g = Math.floor(i / 4), j = i % 4; const x = 1920 + g * 1920 + 105 + j * 440; const chega = g === 0 ? .45 : 3.75;
+        const sobe = mola(t, chega + j * .1, { k: 150, c: 18 });
+        return <React.Fragment key={id}><div style={{ transform: `translateY(${(1 - sobe) * 140}px)`, opacity: clamp(sobe * 2) }}><Foto id={id} x={x} y={140} w={390} h={488} s={mix(1.06, 1, p(t, chega, chega + 3, E.contempla))} /></div>
+          <div style={{ position: 'absolute', left: x, top: 646, overflow: 'hidden', paddingTop: 16 }}><div style={{ ...ROT(56), color: AM, transform: `translateY(${(1 - p(t, chega + .25 + j * .1, chega + .75 + j * .1, E.impacto)) * 110}%)` }}>{up(tx('S17', i))}</div></div></React.Fragment>; })}</div>
+    <Faixa x={0} y={800} w={1920} h={5} cor={OFF} style={{ opacity: .5 }} />
+    <Svg style={{ opacity: .5 }}>{Array.from({ length: 12 }, (_, i) => <line key={i} x1={((i * 240 + camX * 1.3) % 2160 + 2160) % 2160 - 120} y1={800} x2={((i * 240 + camX * 1.3) % 2160 + 2160) % 2160 - 120} y2={830} stroke={OFF} strokeWidth={5} />)}</Svg>
   </Fundo>;
 };
 
-const MURAL = Array.from({ length: 17 }, (_, i) => { const c = i % 5, l = Math.floor(i / 5); return { id: String(6 + i).padStart(2, '0'), x: 960 + c * 182 + (l % 2) * 36, y: 70 + l * 245 }; });
+const MURAL = Array.from({ length: 16 }, (_, i) => { const c = i % 4, l = Math.floor(i / 4); return { id: String(6 + i).padStart(2, '0'), x: 1000 + c * 205 + (l % 2) * 40, y: 70 + l * 245 }; });
 export const S18: React.FC<{ d: number }> = () => {
   const t = useT(); const z = p(t, 0, 1.4, E.suave); const sai = p(t, 5.1, 5.5);
   return <Fundo cor={PR}><div style={{ opacity: 1 - sai }}>
@@ -200,13 +203,35 @@ export const S18: React.FC<{ d: number }> = () => {
   </Fundo>;
 };
 
+// V14.2 · Manu: foto grande com máscara orgânica, luz quente e suave; MANU em grafite delicado fora da foto (nada sobre o rosto)
+export const S18M: React.FC<{ d: number }> = ({ d }) => {
+  const t = useT(); const ent = p(t, 0, 1.2, E.suave); const sai = p(t, d - .45, d); const ec = eco(t, .4, 4, 1.6, 120, 5.5);
+  const mask = 'radial-gradient(ellipse 62% 78% at 42% 50%, #000 58%, transparent 100%)';
+  const fase = (a: number, b: number) => ({ opacity: p(t, a, a + .15) * (1 - p(t, b, b + .45)) });
+  return <Fundo cor={PR}><div style={{ opacity: ent * (1 - sai) }}>
+    <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse 50% 60% at 38% 50%, rgba(255,213,0,${.1 * ent}) 0%, transparent 70%)` }} />
+    <Aneis cx={560} cy={540} raios={ec.raios.map((r) => r + 420 * (r > 0 ? 1 : 0))} ops={ec.ops.map((o) => o * .18)} cor={AM} sw={2} />
+    <div style={{ position: 'absolute', left: 0, top: 0, width: 1200, height: 1080, WebkitMaskImage: mask, maskImage: mask }}>
+      <Foto id="45" x={0} y={0} w={1200} h={1080} s={mix(1.12, 1.03, p(t, 0, d, E.contempla))} px={mix(-20, 20, p(t, 0, d, E.contempla))} prop="TELA GRANDE · MÁSCARA SUAVE" /></div>
+    <div style={fase(.3, 2.5)}><Palavras texto={tx('S18M', 0)} t={t} t0={.4} passo={.06} st={GE(56, 500)} x={1180} y={420} w={640} /></div>
+    <div style={fase(2.75, 5.0)}><Palavras texto={tx('S18M', 1)} t={t} t0={2.8} passo={.045} st={GE(48, 500)} x={1180} y={360} w={640} /></div>
+    <Spray k="MANU" x={1190} y={200} t={t} t0={5.15} dur={1.0} />
+    <Palavras texto={tx('S18M', 2)} t={t} t0={5.35} passo={.07} st={GE(52, 600)} x={1184} y={410} w={640} />
+    <Palavras texto={tx('S18M', 3)} t={t} t0={6.7} passo={.07} st={GE(52, 600)} cor={AM} x={1184} y={560} w={640} />
+    <Palavras texto={tx('S18M', 4)} t={t} t0={7.7} passo={.07} st={GE(52, 500)} x={1184} y={720} w={640} />
+  </div></Fundo>;
+};
+
+const EDU_MASK = 'linear-gradient(90deg,#000 0%,#000 58%,transparent 92%), radial-gradient(ellipse 90% 85% at 35% 50%,#000 62%,transparent 100%)';
 export const S19: React.FC<{ d: number }> = ({ d }) => {
-  const t = useT(); const ent = p(t, 0, .6); const escurece = p(t, 7.3, 8);
+  const t = useT(); const ent = p(t, 0, .6); const escurece = p(t, 7.55, 8.2);
   const fr = divide(tx('S19', 2), 'Eduarda,', 'que bom ter você com a gente.');
   const fase = (a: number, b: number) => ({ opacity: p(t, a, a + .1) * (1 - p(t, b, b + .4)), transform: `translateY(${-p(t, b, b + .4) * 30}px)` });
   return <Fundo cor={PR}><div style={{ opacity: ent * (1 - escurece) }}>
-    <Foto id="23" x={0} y={0} w={1120} h={1080} s={1.12} px={mix(40, -40, p(t, 0, d, E.contempla))} />
-    <Faixa x={760} y={0} w={1160} h={1080} cor="linear-gradient(90deg,transparent,rgba(10,10,11,.92) 32%)" />
+    {/* V14.2: máscara suave (gradiente + elipse) no lugar da borda reta; a foto se dissolve no preto onde entra o texto */}
+    <div style={{ position: 'absolute', left: 0, top: 0, width: 1340, height: 1080, WebkitMaskImage: EDU_MASK, maskImage: EDU_MASK, WebkitMaskComposite: 'source-in', maskComposite: 'intersect' }}>
+      <Foto id="23" x={0} y={0} w={1340} h={1080} s={1.1} px={mix(40, -40, p(t, 0, d, E.contempla))} /></div>
+    <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 40% 70% at 82% 50%, rgba(10,10,11,.55), transparent 70%)' }} />
     <div style={fase(0, 2.9)}><Palavras texto={tx('S19', 0)} t={t} t0={.6} passo={.05} st={GE(52, 500)} x={1180} y={360} w={640} /></div>
     <div style={fase(3.1, 5.0)}><Palavras texto={tx('S19', 1)} t={t} t0={3.2} passo={.06} st={GE(56, 500)} x={1180} y={380} w={640} /></div>
     <Spray k="EDUARDA" x={1180} y={470} t={t} t0={5.0} dur={1.3} />
