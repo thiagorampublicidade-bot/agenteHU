@@ -87,10 +87,11 @@ export const Foto: React.FC<FotoP> = (P) => {
   const F = (FOTOS as any)[P.id]; if (!F) throw new Error('foto ' + P.id);
   const aj: Aj = (AJUSTES as any)[P.id] || {}; const foco = aj.foco || P.foco || [50, 50];
   const s = (P.s ?? 1) * (aj.escala ?? 1), dx = (P.px ?? 0) + (aj.dx ?? 0) * P.w / 100, dy = (P.py ?? 0) + (aj.dy ?? 0) * P.h / 100;
-  const src = P.recorte ? (F.recorte || null) : F.arquivo; // placeholder: zoom limitado a 1,3 para o rótulo não cobrir textos (foto real usa a escala inteira)
+  const semRecorte = P.recorte && !F.recorte && !!F.arquivo; // recorte ainda não feito: usa a foto inteira no mesmo espaço
+  const src = P.recorte ? (F.recorte || F.arquivo) : F.arquivo; // placeholder: zoom limitado a 1,3 para o rótulo não cobrir textos (foto real usa a escala inteira)
   const prop = P.prop || `PROPORÇÃO ${razao(P.w, P.h)}`;
   const camada = <div style={{ position: 'absolute', inset: 0, transformOrigin: `${foco[0]}% ${foco[1]}%`, transform: `translate(${dx}px,${dy}px) scale(${src ? s : Math.min(s, 1.3)})` }}>
-    {src ? <Img src={staticFile(src)} style={{ width: '100%', height: '100%', objectFit: P.recorte ? 'contain' : 'cover', objectPosition: P.recorte ? '50% 100%' : `${foco[0]}% ${foco[1]}%` }} />
+    {src ? <Img src={staticFile(src)} style={{ width: '100%', height: '100%', objectFit: P.recorte && !semRecorte ? 'contain' : 'cover', objectPosition: P.recorte && !semRecorte ? '50% 100%' : `${foco[0]}% ${foco[1]}%` }} />
       : <Placeholder id={P.id} w={P.w} h={P.h} prop={prop} foco={foco} recorte={P.recorte} mini={P.mini} />}
   </div>;
   const esc = (P.escurecer ?? 0) + (aj.escurecer ?? 0);

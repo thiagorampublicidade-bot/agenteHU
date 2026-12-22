@@ -1,5 +1,6 @@
 // ATO 5 — O que não aparece no placar (afeto) · ATO 6 — Dentro de quadra (intensidade)
 import React from 'react';
+import { Img, staticFile } from 'remotion';
 import { AM, PR, OFF, CZ, GR, PAPEL, EST, ROT, GE, Fundo, Cam, Foto, Linhas, Palavras, Letras, Spray, Aneis, eco, Traco, Svg, Faixa, Vinheta, Bola, p, E, mix, clamp, mola, tremor, tx, up, useT, pouso, divide } from '../lib/base';
 
 // ── ATO 5
@@ -18,7 +19,7 @@ export const S20: React.FC<{ d: number }> = () => {
           {P.tela === 'laptop' && <div style={{ position: 'absolute', left: P.x - 90, top: P.y + P.h + moldura, width: P.w + 180, height: 26, background: '#2A2A2F', borderRadius: '0 0 20px 20px' }} />}
           {P.tela === 'monitor' && <div style={{ position: 'absolute', left: P.x + P.w / 2 - 60, top: P.y + P.h + moldura, width: 120, height: 70, background: '#2A2A2F' }} />}
           <div style={{ opacity: .3 + .7 * acende, transform: `translateY(${(1 - acende) * 30}px)` }}><Foto id={P.id} x={P.x} y={P.y} w={P.w} h={P.h} s={mix(1.08, 1, acende)} /></div>
-          <div style={{ position: 'absolute', left: P.x - moldura, top: P.y + P.h + moldura + 60, overflow: 'hidden' }}><div style={{ ...ROT(52), color: AM, transform: `translateY(${(1 - p(t, .2 + (P.x - 300) / 1920 * 3.7, .7 + (P.x - 300) / 1920 * 3.7, E.impacto)) * 110}%)` }}>{lbl}</div></div>
+          <div style={{ position: 'absolute', left: P.x - moldura, top: P.y + P.h + moldura + 44, overflow: 'hidden', paddingTop: 16 }}><div style={{ ...ROT(52), color: AM, transform: `translateY(${(1 - p(t, .2 + (P.x - 300) / 1920 * 3.7, .7 + (P.x - 300) / 1920 * 3.7, E.impacto)) * 110}%)` }}>{lbl}</div></div>
         </React.Fragment>; })}
       <Bola x={bx} y={1000} r={44} giro={bx * 1.3} blur={0} />
       <Faixa x={0} y={1046} w={3840} h={4} cor="#3A3A40" />
@@ -38,7 +39,7 @@ export const S21: React.FC<{ d: number }> = () => {
     <div style={{ position: 'absolute', left: 110, top: 90, width: 1700, height: 900, border: '3px solid #2E2E33', opacity: cab }} />
     <div style={{ position: 'absolute', left: 150, top: 126, display: 'flex', alignItems: 'center', gap: 16, opacity: cab }}>
       <div style={{ width: 22, height: 22, borderRadius: '50%', background: rec ? '#E5342A' : '#5A1A16' }} />
-      <div style={{ ...ROT(34), color: OFF, letterSpacing: '.12em' }}>ECHO TV</div></div>
+      <Img src={staticFile('marca/echo-tv.png')} style={{ height: 88, width: 'auto' }} /></div>
     {linhas.map((l, i) => { const a = .45 + i * 1.0; const k = p(t, a, a + .8, E.freia); const ent = p(t, a, a + .4, E.impacto);
       return <div key={i} style={{ position: 'absolute', left: 150, top: 230 + i * 210, display: 'flex', alignItems: 'baseline', gap: 34, opacity: ent, transform: `translateX(${(1 - ent) * -60}px)` }}>
         <div style={{ ...EST(190), color: AM, width: 330, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{conta(l.n, k)}</div>

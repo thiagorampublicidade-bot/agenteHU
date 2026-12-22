@@ -183,7 +183,7 @@ export const S17: React.FC<{ d: number }> = () => {
     <div style={{ position: 'absolute', inset: 0, transform: `translateX(${camX}px) scale(${1 - .4 * sai})`, transformOrigin: '960px 500px', opacity: 1 - sai, filter: vel > .05 ? `blur(${vel * 4}px)` : undefined }}>
       {CHEG.map((id, i) => { const tr = Math.floor(i / 3), j = i % 3; const x = 1920 + tr * 1920 + 160 + j * 560; const chega = tr === 0 ? .55 : tr === 1 ? 3.6 : 6.6;
         return <React.Fragment key={id}><Foto id={id} x={x} y={150} w={480} h={600} s={mix(1.06, 1, p(t, chega - .5, chega + 2.5, E.contempla))} />
-          <div style={{ position: 'absolute', left: x, top: 778, overflow: 'hidden' }}><div style={{ ...ROT(56), color: AM, transform: `translateY(${(1 - p(t, chega + j * .12, chega + j * .12 + .5, E.impacto)) * 110}%)` }}>{up(tx('S17', i))}</div></div></React.Fragment>; })}</div>
+          <div style={{ position: 'absolute', left: x, top: 762, overflow: 'hidden', paddingTop: 16 }}><div style={{ ...ROT(56), color: AM, transform: `translateY(${(1 - p(t, chega + j * .12, chega + j * .12 + .5, E.impacto)) * 110}%)` }}>{up(tx('S17', i))}</div></div></React.Fragment>; })}</div>
     <Faixa x={0} y={900} w={1920} h={5} cor={OFF} style={{ opacity: .5, transform: `translateX(${(camX * 1.3) % 240}px)` }} />
     <Svg style={{ opacity: .5 }}>{Array.from({ length: 12 }, (_, i) => <line key={i} x1={((i * 240 + camX * 1.3) % 2160 + 2160) % 2160 - 120} y1={900} x2={((i * 240 + camX * 1.3) % 2160 + 2160) % 2160 - 120} y2={930} stroke={OFF} strokeWidth={5} />)}</Svg>
   </Fundo>;

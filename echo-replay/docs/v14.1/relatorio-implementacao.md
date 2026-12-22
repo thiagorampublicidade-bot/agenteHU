@@ -130,7 +130,7 @@ O grão analógico é animado (troca a cada 2 quadros) em todo o filme.
 
 ## 6. Decisões pendentes (não bloqueiam o animatic)
 
-1. Amarelo oficial: #FFB600, #FFD500, #FBC23B ou #EDBA2B. Hoje o filme usa #FFD500.
+1. ~~Amarelo oficial~~: **#FFD500**, conferido no site e no arquivo do escudo (ver `materiais-echofinanceiro.md`). **Reaberto:** o escudo vetorial do Drive usa #FBC23B.
 2. Música definitiva (estilo e licença) e a gravação do grito de união, se houver.
 3. Nome e colocação do torneio do troféu. O texto atual não diz que é título de campeã, e assim deve continuar se não for.
 4. Destaque às fundadoras: hoje é feito pelas coletivas. Se quiserem fotos específicas, precisam ser novas fotos numeradas, a partir de 40, com aprovação.
@@ -143,4 +143,6 @@ O grão analógico é animado (troca a cada 2 quadros) em todo o filme.
 - Fotos 01–39 conforme `mapa-fotos.md` e o guia da V14 (`docs/v14/guia-fotos.md`).
 - Recortes sem fundo de 04, 05 e 36. Podem ser feitos aqui, a partir das fotos, quando chegarem.
 - Foto 38 em alta resolução (≥ 4000 × 5000), porque recebe zoom de até ×3,2.
-- Escudo em alta resolução (exportado do ESCUDO_ECHO.ai, PNG transparente ≥ 2000 px).
+- Escudo: aplicado o de 400 px do site, que basta para o tamanho atual. A versão vetorial chegou pelo Drive (`echo_logo.pdf`), mas usa o amarelo #FBC23B, diferente do #FFD500 do site. Falta definir qual é o oficial (ver `materiais-drive.md`).
+- Fotos 04–21: aplicados os retratos oficiais do site. Faltam 22 (Aramiza), 23 (Eduarda em 16:9) e os recortes de 04 e 05.
+- Drive: aplicadas, de forma provisória, as fotos 35 (D18) e 31 (D09), além do logo oficial da Echo TV na S21. As outras 18 fotos aguardam destino (ver `materiais-drive.md`).

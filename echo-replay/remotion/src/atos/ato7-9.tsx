@@ -113,7 +113,7 @@ export const S40: React.FC<{ d: number }> = () => {
     <Cam s={mix(1, 1.25, sai)}><Svg>{L.map((d, i) => <Traco key={i} d={d} k={p(t, .1 + i * .15, 1.4 + i * .15, E.precisao)} cor={i < 2 ? OFF : '#4A4A50'} sw={6} op={.6} />)}</Svg></Cam>
     <Palavras texto={tx('S40', 0)} t={t} t0={.2} passo={.05} st={GE(54, 500)} x={140} y={130} w={1300} />
     <Spray k="SOCIAL" x={140} y={300} t={t} t0={1.7} dur={1.5} />
-    {ult.map((w, i) => <div key={i} style={{ position: 'absolute', left: 140 + [0, 520, 900][i], top: 780, overflow: 'hidden' }}><div style={{ ...ROT(64), color: OFF, transform: `translateY(${(1 - p(t, 3.5 + i * .35, 3.9 + i * .35, E.impacto)) * 110}%)` }}>{w}</div></div>)}
+    {ult.map((w, i) => <div key={i} style={{ position: 'absolute', left: 140 + [0, 520, 900][i], top: 760, overflow: 'hidden', paddingTop: 20, paddingBottom: 12 }}><div style={{ ...ROT(64), color: OFF, transform: `translateY(${(1 - p(t, 3.5 + i * .35, 3.9 + i * .35, E.impacto)) * 110}%)` }}>{w}</div></div>)}
   </Fundo>;
 };
 
@@ -172,7 +172,7 @@ export const S45: React.FC<{ d: number }> = () => {
     <div style={{ position: 'absolute', left: 120, top: 130, transformOrigin: '0 100%', transform: `scale(${mix(1.6, 1, k)})`, opacity: k, ...EST(400, '-.06em'), color: PR }}>{fr[0]}</div>
     <Spray k="AGORA" x={130} y={560} t={t} t0={.9} dur={1.7} /></div></Fundo>;
   return <Fundo cor={PR}>
-    <Aneis cx={960} cy={540} raios={ec.raios.map((r) => r + 150 * (r > 0 ? 1 : 0))} ops={ec.ops.map((o) => o * .35)} cor={AM} sw={2} />
-    <Img src={staticFile('marca/escudo-echo-2025.png')} style={{ position: 'absolute', left: 960 - 142, top: 540 - 142, width: 284, height: 284, objectFit: 'contain', opacity: esc, transform: `scale(${mix(.94, 1, esc)})` }} />
+    <Aneis cx={960} cy={540} raios={ec.raios.map((r) => r + 210 * (r > 0 ? 1 : 0))} ops={ec.ops.map((o) => o * .35)} cor={AM} sw={2} />
+    <Img src={staticFile('marca/escudo-echo-400.png')} style={{ position: 'absolute', left: 960 - 200, top: 540 - 200, width: 400, height: 400, objectFit: 'contain', opacity: esc, transform: `scale(${mix(.94, 1, esc)})` }} />
   </Fundo>;
 };
