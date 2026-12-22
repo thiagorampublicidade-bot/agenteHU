@@ -9,18 +9,19 @@ import { AM, PR, OFF, CZ, GR, PAPEL, EST, ROT, GE, sprayTam, Fundo, Cam, Foto, L
 const PAINEIS = [{ id: '24', x: 760, y: 250, w: 400, h: 500, i: 1 }, { id: '25', x: 1300, y: 300, w: 760, h: 428, i: 2 },
   { id: '26', x: 2230, y: 280, w: 720, h: 405, i: 3, tela: 'laptop' }, { id: '27', x: 3060, y: 280, w: 720, h: 405, i: 4, tela: 'monitor' }];
 export const S20: React.FC<{ d: number }> = () => {
-  const t = useT(); const cam = p(t, .9, 5.0, E.precisao) * 1920; const bx = 300 + cam + 760 * Math.sin(Math.PI * .5 * clamp(t / 6)) * .2 + 200 * p(t, 0, .9, E.freia);
-  const sai = p(t, 5.0, 5.5, E.acelera);
+  // V14.3b · 8 s: cada item acende e ganha o rótulo na sua vez; a câmera termina parada no assistente virtual
+  const t = useT(); const cam = p(t, 1.6, 5.6, E.precisao) * 1920; const bx = 300 + cam + 200 * p(t, 0, .9, E.freia);
+  const sai = p(t, 7.5, 8.0, E.acelera); const TP = [1.0, 2.3, 3.9, 5.4];
   return <Fundo cor={GR}>
     <div style={{ position: 'absolute', left: -cam, top: 0, width: 3840, height: 1080 }}>
-      {PAINEIS.map((P) => { const acende = p(t, (P.x - 300) / 1920 * 4.6 * .8 + .3, (P.x - 300) / 1920 * 4.6 * .8 + .9, E.impacto);
+      {PAINEIS.map((P) => { const ta = TP[P.i - 1]; const acende = p(t, ta, ta + .5, E.impacto);
         const lbl = tx('S20', P.i); const moldura = P.tela ? 26 : 0;
         return <React.Fragment key={P.id}>
           {P.tela && <div style={{ position: 'absolute', left: P.x - moldura, top: P.y - moldura, width: P.w + moldura * 2, height: P.h + moldura * 2, background: '#111114', borderRadius: 18, border: '2px solid #3A3A40' }} />}
           {P.tela === 'laptop' && <div style={{ position: 'absolute', left: P.x - 90, top: P.y + P.h + moldura, width: P.w + 180, height: 26, background: '#2A2A2F', borderRadius: '0 0 20px 20px' }} />}
           {P.tela === 'monitor' && <div style={{ position: 'absolute', left: P.x + P.w / 2 - 60, top: P.y + P.h + moldura, width: 120, height: 70, background: '#2A2A2F' }} />}
           <div style={{ opacity: .3 + .7 * acende, transform: `translateY(${(1 - acende) * 30}px)` }}><Foto id={P.id} x={P.x} y={P.y} w={P.w} h={P.h} s={mix(1.08, 1, acende)} /></div>
-          <div style={{ position: 'absolute', left: P.x - moldura, top: P.y + P.h + moldura + 44, overflow: 'hidden', paddingTop: 16, opacity: clamp((P.x - moldura - cam - 40) / 160) }}><div style={{ ...ROT(52), color: AM, transform: `translateY(${(1 - p(t, .2 + (P.x - 300) / 1920 * 3.7, .7 + (P.x - 300) / 1920 * 3.7, E.impacto)) * 110}%)` }}>{lbl}</div></div>
+          <div style={{ position: 'absolute', left: P.x - moldura, top: P.y + P.h + moldura + 44, overflow: 'hidden', paddingTop: 16, opacity: 1 }}><div style={{ ...ROT(52), color: AM, transform: `translateY(${(1 - p(t, ta + .2, ta + .65, E.impacto)) * 110}%)` }}>{lbl}</div></div>
         </React.Fragment>; })}
       <BolaV200 x={bx} y={1000} r={44} giro={bx * 1.3} blur={0} />
       <Faixa x={0} y={1046} w={3840} h={4} cor="#3A3A40" />
@@ -79,10 +80,11 @@ export const S23: React.FC<{ d: number }> = ({ d }) => {
       {A.vis && <div style={{ transform: `translate(${A.x}px,${A.y}px) rotate(${A.r}deg)` }}><Foto id="31" x={220} y={150} w={560} h={700} rot={-3} moldura alt={A.alt} fita={A.fita} blur={A.blur} /></div>}
       <Linhas linhas={[tx('S23', 0)]} t={t} t0={.8} st={GE(100, 600)} cor={PR} x={900} y={460} /></Cam></div>}
     {/* 2 · resenhas em tela cheia */}
-    {t >= 2.5 && t < 5.4 && <div style={{ position: 'absolute', inset: 0, clipPath: `inset(0 0 0 ${(1 - lado) * 100}%)`, transform: `translateX(${-sai1 * 400}px)`, opacity: 1 - sai1 }}>
-      <Foto id="32" x={0} y={0} w={1920} h={1080} s={mix(1.04, 1.0, p(t, 2.5, 5, E.contempla))} prop="RESENHAS · TELA CHEIA" />
-      <Faixa x={0} y={760} w={1920} h={320} cor="linear-gradient(transparent,rgba(10,10,11,.7) 65%)" />
-      <Linhas linhas={[tx('S23', 1)]} t={t} t0={3.0} st={{ ...GE(100, 700), textShadow: '0 2px 20px rgba(0,0,0,.4)' }} x={140} y={920} /></div>}
+    {t >= 2.5 && t < 5.4 && <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', clipPath: `inset(0 0 0 ${(1 - lado) * 100}%)`, transform: `translateX(${-sai1 * 400}px)`, opacity: 1 - sai1 }}>
+      <div style={{ position: 'absolute', inset: 0, background: GR }} />
+      <div style={{ position: 'absolute', left: 230, top: 60, width: 540, height: 960, overflow: 'hidden', outline: `6px solid ${OFF}`, boxShadow: '0 30px 80px rgba(0,0,0,.5)', transform: 'rotate(-1.5deg)' }}>
+        <Sequence from={Math.round(2.5 * 30)}><OffthreadVideo src={staticFile('videos/ensaio.mp4')} muted trimBefore={Math.round(7 * 30)} style={{ width: 540, height: 960, objectFit: 'cover' }} /></Sequence></div>
+      <Linhas linhas={[tx('S23', 1)]} t={t} t0={3.0} st={GE(110, 700)} x={900} y={470} /></div>}
     {/* 3 · álbum: duas memórias lado a lado, sem sobreposição */}
     {t >= 4.8 && t < 7.8 && <div style={{ position: 'absolute', inset: 0, background: PAPEL, opacity: alb }}>
       <Cam s={mix(1, 1.03, p(t, 4.8, 7.8, E.contempla))}>
@@ -125,14 +127,20 @@ export const S25: React.FC<{ d: number }> = () => {
 // ── ATO 6
 // quadra vista de cima: as linhas acendem no ritmo e viram a moldura do placar
 const QUADRA = ['M260 190 H1660 V890 H260 Z', 'M960 150 V930', 'M727 190 V890', 'M1193 190 V890', 'M200 540 H260 M1660 540 H1720'];
+// V14.3b · atletas sérias / gritando (quadros do vídeo antigo do grito) num painel vertical que troca junto com o texto
+const Painel: React.FC<{ ids: string[]; troca: number[]; x: number; t: number }> = ({ ids, troca, x, t }) => {
+  let q = 0; troca.forEach((a, j) => { if (t >= a) q = j; }); const t0 = troca[q]; const k = p(t, t0, t0 + .22, E.impacto); const [sx, sy] = tremor(t, t0, 10, .25, 26 + q);
+  return <div style={{ position: 'absolute', left: x, top: 0, width: 640, height: 1080, overflow: 'hidden', transform: `translate(${sx}px,${sy}px)` }}>
+    <Foto id={ids[q]} x={0} y={0} w={640} h={1080} foco={[50, 35]} s={mix(1.18, 1.06, k) + .02 * (t - t0)} escurecer={.12} prop="VERTICAL · QUADRO DO VÍDEO" />
+    <div style={{ position: 'absolute', inset: 0, background: '#fff', opacity: (1 - k) * .5 }} /></div>;
+};
 export const S26: React.FC<{ d: number }> = () => {
   const t = useT(); const vira = p(t, 2.6, 3.2, E.precisao);
-  return <Fundo cor={PR}>
-    <Svg style={{ opacity: 1 - vira * .6 }}>{QUADRA.map((d, i) => { const b = .25 + i * .32; const pulso = Math.exp(-Math.max(0, t - b - .3) * 3);
-      return <Traco key={i} d={d} k={p(t, b, b + .3, E.impacto)} cor={i === 1 ? AM : OFF} sw={mix(6, 4, 1 - pulso)} op={(.35 + .65 * pulso) * (i === 1 ? .45 : 1)} />; })}</Svg>
-    <div style={{ position: 'absolute', inset: 0, transform: `scale(${1 - vira * .1})`, opacity: 1 - vira }}>
-      <Palavras texto={tx('S26', 0)} t={t} t0={.2} passo={.06} st={GE(60, 500)} x={0} y={380} w={1920} align="center" />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 480 }}><Linhas linhas={[up(tx('S26', 1))]} t={t} t0={1.4} st={{ ...EST(112), width: 1920, textAlign: 'center' }} cor={OFF} x={0} y={0} /></div></div>
+  return <Fundo cor={PR}><div style={{ opacity: 1 - vira }}>
+    <Painel ids={['86', '88']} troca={[0, 1.35]} x={1280} t={t} />
+    <Faixa x={1276} y={0} w={4} h={1080} cor={AM} />
+    <Palavras texto={tx('S26', 0)} t={t} t0={.2} passo={.06} st={GE(60, 500)} x={120} y={380} w={1100} />
+    <Linhas linhas={divide(up(tx('S26', 1)), 'NEM SEMPRE', 'FOI FÁCIL.')} t={t} t0={1.4} st={EST(104)} cor={OFF} x={116} y={500} /></div>
   </Fundo>;
 };
 
@@ -161,13 +169,12 @@ export const S27: React.FC<{ d: number }> = () => {
 };
 
 export const S28: React.FC<{ d: number }> = () => {
-  const t = useT(); const q = t < 1.5 ? 0 : t < 3.0 ? 1 : 2; const enq = [{ s: 1.06, ox: 50, px: 0 }, { s: 1.38, ox: 30, px: 0 }, { s: 1.7, ox: 72, px: 0 }][q];
-  const t0 = [0, 1.5, 3.0][q]; const [sx, sy] = tremor(t, t0, 6, .2, 28 + q);
+  const t = useT(); const q = t < 1.5 ? 0 : t < 3.0 ? 1 : 2; const t0 = [0, 1.5, 3.0][q];
   return <Fundo cor={PR}>
-    <div style={{ position: 'absolute', inset: 0, transform: `translate(${sx}px,${sy}px)` }}><Foto id="33" x={0} y={0} w={1920} h={1080} s={enq.s + .03 * (t - t0)} foco={[enq.ox, 45]} /></div>
-    <Faixa x={0} y={0} w={1920} h={1080} cor="linear-gradient(90deg,rgba(10,10,11,.75),transparent 55%)" />
-    <div style={{ position: 'absolute', left: 120, top: 760, ...GE(68, 700), color: OFF, maxWidth: 1100 }}>{tx('S28', q)}</div>
-    <Faixa x={120} y={730} w={120 * p(t, t0, t0 + .25, E.impacto)} h={8} cor={AM} />
+    <Painel ids={['87', '14', '89']} troca={[0, 1.5, 3.0]} x={0} t={t} />
+    <Faixa x={640} y={0} w={4} h={1080} cor={AM} />
+    <div style={{ position: 'absolute', left: 780, top: 470, ...GE(68, 700), color: OFF, maxWidth: 1040 }}>{tx('S28', q)}</div>
+    <Faixa x={780} y={440} w={120 * p(t, t0, t0 + .25, E.impacto)} h={8} cor={AM} />
   </Fundo>;
 };
 
@@ -192,7 +199,7 @@ export const S30: React.FC<{ d: number }> = () => {
   const t = useT(); const linha = p(t, .2, 1.0, E.precisao); const barra = p(t, 2.3, 3.4, E.precisao);
   return <Fundo cor={PR}>
     <div style={{ position: 'absolute', left: 0, top: 0, width: 958, height: 700, overflow: 'hidden', opacity: mix(1, .55, barra) }}><Foto id="33" x={0} y={0} w={958} h={700} s={1.08} px={-20 * p(t, 0, 5)} /></div>
-    <div style={{ position: 'absolute', left: 962, top: 0, width: 958, height: 700, overflow: 'hidden', clipPath: `inset(0 ${(1 - linha) * 100}% 0 0)` }}><Foto id="34" x={0} y={0} w={958} h={700} s={1.08} px={20 * p(t, 0, 5)} /></div>
+    <div style={{ position: 'absolute', left: 962, top: 0, width: 958, height: 700, overflow: 'hidden', clipPath: `inset(0 ${(1 - linha) * 100}% 0 0)` }}><Foto id="81" x={0} y={0} w={958} h={700} foco={[50, 60]} s={1.04} px={10 * p(t, 0, 5)} prop="ÚLTIMO AMISTOSO · VERTICAL" /></div>
     <Faixa x={958} y={0} w={4} h={700 * linha} cor={AM} />
     {/* barra do ano: a segunda metade acende (sem curva nem número inventado) */}
     <Faixa x={120} y={760} w={1680} h={10} cor="#2E2E33" /><Faixa x={962} y={754} w={838 * barra} h={22} cor={AM} />
@@ -227,8 +234,8 @@ export const S31: React.FC<{ d: number }> = ({ d }) => {
       <div style={{ position: 'absolute', left: 0, right: 0, top: 110, textAlign: 'center' }}><Linhas linhas={[up(tx('S31', 0))]} t={t} t0={.6} st={{ ...EST(84), width: 1920, textAlign: 'center' }} cor={t > 2.2 ? CZ : OFF} x={0} y={0} /></div>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 240, textAlign: 'center' }}><Linhas linhas={[up(tx('S31', 1))]} t={t} t0={2.2} st={{ ...EST(84), width: 1920, textAlign: 'center' }} cor={AM} x={0} y={0} /></div></div>
     {pico && <div style={{ opacity: 1 - sai, transform: `translate(${sx}px,${sy}px)` }}>
-      <Aneis cx={960} cy={900} raios={ec.raios.map((r) => r + 120 * (r > 0 ? 1 : 0))} ops={ec.ops.map((o) => o * .7)} cor={OFF} sw={5} />
-      <Spray k="GRITO" x={(1920 - gw) / 2} y={905 - gh / 2} t={t} t0={4.45} dur={1.5} /></div>}
+      <Aneis cx={960} cy={540} raios={ec.raios.map((r) => r + 200 * (r > 0 ? 1 : 0))} ops={ec.ops.map((o) => o * .6)} cor={OFF} sw={5} />
+      <Spray k="GRITO" x={(1920 - gw) / 2} y={540 - gh / 2} t={t} t0={4.45} dur={1.5} /></div>}
     {AUDIO.grito && <Sequence from={Math.round(2.0 * 30)}><Audio src={staticFile('audio/grito.wav')} volume={.95} /></Sequence>}
   </Fundo>;
 };

@@ -12,7 +12,7 @@
  {
   "id": "S03",
   "ato": 1,
-  "dur": 8.2,
+  "dur": 10.5,
   "tipo": "respiro",
   "textos": []
  },
@@ -54,7 +54,8 @@
   "dur": 4.6,
   "tipo": "foto",
   "textos": [
-   "E, aos poucos, aquela quadra começou a virar um lugar nosso."
+   "E, aos poucos, aquela quadra começou a virar um lugar nosso.",
+   "primeiro amistoso"
   ]
  },
  {
@@ -207,7 +208,7 @@
  {
   "id": "S20",
   "ato": 5,
-  "dur": 5.5,
+  "dur": 8,
   "tipo": "foto",
   "textos": [
    "Enquanto isso, o nosso sonho ganhava forma.",

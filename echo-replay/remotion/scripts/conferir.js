@@ -3,7 +3,7 @@
 const path = require('path'); const R = path.resolve(__dirname, '..');
 const ROT = require(path.join(R, '../design/v14/roteiro.js')); const CENAS = require(path.join(R, 'src/dados/cenas.json'));
 const SPR = require(path.join(R, 'src/dados/sprays-def.json'));
-const ONDE = { JOGAR: 'S06', SEMPARAR: 'S10', EDUARDA: 'S19', ESTATISTICA: 'S25', TENTOU: 'S29', COMECO: 'S32', SOCIAL: 'S40', AGORA: 'S45', MANU: 'S18M', QUERMAIS: 'S37', VAMOS: 'S46', GRITO: 'S31', PRIMEIRO: 'S06' };
+const ONDE = { JOGAR: 'S06', SEMPARAR: 'S10', EDUARDA: 'S19', ESTATISTICA: 'S25', TENTOU: 'S29', COMECO: 'S32', SOCIAL: 'S40', AGORA: 'S45', MANU: 'S18M', QUERMAIS: 'S37', VAMOS: 'S46', GRITO: 'S31', PRIMEIRO: 'S06', PRIMEIRO2: 'S07' };
 let erros = 0; const up = (s) => s.toLocaleUpperCase('pt-BR');
 for (const a of Object.keys(ROT)) {
   const doAto = CENAS.filter((c) => String(c.ato) === a).flatMap((c) => c.textos);

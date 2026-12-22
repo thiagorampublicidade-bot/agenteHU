@@ -10,7 +10,8 @@ const Luz: React.FC<{ x: number; larg?: number; ang?: number; base?: number }> =
 // ── ATO 7 (V14.3)
 // troféu: a foto horizontal real (37) em tela cheia, sem fundo desfocado nem repetição. Uma única câmera contínua atravessa
 // as quatro cenas: começa no troféu e abre devagar até o grupo (o enquadramento deixa de fora quem não precisa aparecer).
-const TROF = { s0: 2.1, f0: [45.5, 33] as [number, number], s1: 1.55, f1: [20, 38] as [number, number] };
+// V14.3b · foto nova (Foto mais atuall.jpeg, 4160 px): a câmera termina mostrando todo mundo (s = 1)
+const TROF = { s0: 2.1, f0: [45.2, 34] as [number, number], s1: 1.0, f1: [50, 50] as [number, number] };
 const Trofeu: React.FC<{ k: number }> = ({ k }) => { const e = E.suave(clamp(k));
   return <Foto id="37" x={0} y={0} w={1920} h={1080} s={mix(TROF.s0, TROF.s1, e)} foco={[mix(TROF.f0[0], TROF.f1[0], e), mix(TROF.f0[1], TROF.f1[1], e)]} prop="ATLETAS COM O TROFÉU · 16:9 · TELA CHEIA" />; };
 const Lado: React.FC<{ op?: number }> = ({ op = 1 }) => <Faixa x={0} y={0} w={1920} h={1080} cor="linear-gradient(90deg,rgba(10,10,11,.72),rgba(10,10,11,.35) 38%,transparent 55%)" style={{ opacity: op }} />;
@@ -30,15 +31,17 @@ export const S34: React.FC<{ d: number }> = ({ d }) => {
 };
 export const S35: React.FC<{ d: number }> = ({ d }) => {
   const t = useT(); const ec = eco(t, .9, 3, .7, 300, 2.8); const lado = 1 - p(t, d - .6, d);
-  return <Fundo cor={PR}><Trofeu k={mix(.45, .75, t / d)} /><Lado op={lado} />
-    <Aneis cx={330} cy={520} raios={ec.raios.map((r) => r + 200 * (r > 0 ? 1 : 0))} ops={ec.ops.map((o) => o * .3)} cor={AM} sw={3} />
-    <Linhas linhas={divide(up(tx('S35', 0)), 'O NOSSO', 'PRIMEIRO', 'TROFÉU.')} t={t} t0={.8} dur={.7} st={EST(96)} x={106} y={330} />
+  // com a foto quase inteira, o título vai para a faixa do teto (acima dos rostos)
+  return <Fundo cor={PR}><Trofeu k={mix(.45, .8, t / d)} />
+    <Faixa x={0} y={0} w={1920} h={300} cor="linear-gradient(rgba(10,10,11,.8),rgba(10,10,11,.45) 55%,transparent)" style={{ opacity: lado }} />
+    <Aneis cx={960} cy={110} raios={ec.raios.map((r) => r + 200 * (r > 0 ? 1 : 0))} ops={ec.ops.map((o) => o * .25)} cor={AM} sw={3} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 52, opacity: lado }}><Linhas linhas={[up(tx('S35', 0))]} t={t} t0={.8} dur={.7} st={{ ...EST(86), width: 1920, textAlign: 'center' }} x={0} y={0} /></div>
   </Fundo>;
 };
 export const S36: React.FC<{ d: number }> = ({ d }) => {
   const t = useT(); const sai = p(t, d - .6, d); const txt = p(t, 3.6, 4.0) ;
   return <Fundo cor={PR}><div style={{ opacity: 1 - sai }}>
-    <Trofeu k={mix(.75, 1, t / d)} />
+    <Trofeu k={mix(.8, 1, t / d)} />
     <Faixa x={0} y={800} w={1920} h={280} cor="linear-gradient(transparent,rgba(10,10,11,.75) 60%)" />
     {/* espaço para contemplar: a frase só entra depois de alguns segundos */}
     <div style={{ opacity: txt > 0 ? 1 : 0 }}><Palavras texto={tx('S36', 0)} t={t} t0={3.6} passo={.08} st={GE(58, 500)} x={0} y={960} w={1920} align="center" /></div></div>
@@ -163,7 +166,7 @@ export const S43: React.FC<{ d: number }> = ({ d }) => {
   return <Fundo cor={PR}>
     <div style={{ position: 'absolute', left: A.x, top: A.y, width: A.w, height: A.h, overflow: 'hidden' }}><Foto id="01" x={0} y={0} w={A.w} h={A.h} s={mix(1.06, 1.02, p(t, 0, d, E.contempla))} /></div>
     <div style={{ position: 'absolute', left: 980, top: 230, width: 880, height: 495, overflow: 'hidden', clipPath: `inset(0 ${(1 - ch) * 100}% 0 0)` }}>
-      <Foto id="39" x={0} y={0} w={880} h={495} s={1.5} foco={[18, 30]} /></div>
+      <Foto id="39" x={0} y={0} w={880} h={495} s={1.0} /></div>
     <Faixa x={960 - 3} y={230} w={6} h={495 * ch} cor={AM} />
     <div style={{ opacity: 1 - lado }}><Faixa x={0} y={760} w={1920} h={320} cor="linear-gradient(transparent,rgba(10,10,11,.75) 60%)" />
       <Palavras texto={tx('S43', 0)} t={t} t0={.4} passo={.08} st={GE(66, 600)} x={0} y={930} w={1920} align="center" /></div>

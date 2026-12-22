@@ -107,7 +107,7 @@
   "caixa": 230,
   "maxW": 1700,
   "nivel": "hero",
-  "cor": "#FFD500",
+  "cor": "#F4F4F2",
   "rot": -5,
   "seed": 71,
   "params": {
@@ -121,6 +121,15 @@
   "nivel": "clean",
   "cor": "#0A0A0B",
   "rot": -6,
+  "seed": 19
+ },
+ "PRIMEIRO2": {
+  "texto": "primeiro amistoso",
+  "caixa": 96,
+  "maxW": 700,
+  "nivel": "clean",
+  "cor": "#F4F4F2",
+  "rot": -4,
   "seed": 19
  }
 }

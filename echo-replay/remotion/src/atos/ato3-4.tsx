@@ -114,13 +114,13 @@ export const S12: React.FC<{ d: number }> = ({ d }) => {
 };
 
 // ── ATO 4
-const VAZIOS = [{ x: 1290, y: 300, w: 300, h: 380, r: 4 }, { x: 500, y: 760, w: 280, h: 220, r: 2 }, { x: 1150, y: 740, w: 300, h: 240, r: -2 }, { x: 80, y: 660, w: 220, h: 280, r: 5 }, { x: 1660, y: 640, w: 220, h: 280, r: -4 }, { x: 860, y: 760, w: 220, h: 260, r: -3 }, { x: 1640, y: 260, w: 220, h: 300, r: 3 }];
+const VAZIOS = [{ x: 1290, y: 300, w: 300, h: 380, r: 4 }, { x: 500, y: 760, w: 280, h: 220, r: 2 }, { x: 1150, y: 740, w: 300, h: 240, r: -2 }, { x: 80, y: 660, w: 220, h: 280, r: 5 }, { x: 1660, y: 640, w: 220, h: 280, r: -4 }, { x: 1640, y: 260, w: 220, h: 300, r: 3 }];
 export const S13: React.FC<{ d: number }> = () => {
   const t = useT(); const z = p(t, 0, 1.3, E.suave); const fecha = p(t, 2.7, 3.2, E.precisao);
   return <Fundo cor={PAPEL}>
     <Cam s={mix(1.3, 1, z)} ox={700} oy={520}>
       <div style={{ position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transformOrigin: '0 0', transform: `translate(${CARD.x}px,${CARD.y}px) rotate(${CARD.r}deg) scale(${CARD.s})`, boxShadow: '0 30px 80px rgba(0,0,0,.35)', overflow: 'hidden' }}><GabiCarol t={6.8} /></div>
-      <Foto id="03" x={760} y={380} w={480} h={270} rot={-1} moldura s={1.02} />
+      <Foto id="03" x={830} y={250} w={315} h={560} rot={-1} moldura s={1.0} />
       {VAZIOS.map((v, i) => { const dist = Math.hypot(v.x - 960, v.y - 520) / 900; const k = mola(t, .5 + dist * .8, { k: 200, c: 16 });
         return <div key={i} style={{ position: 'absolute', left: v.x, top: v.y, width: v.w, height: v.h, border: '4px dashed rgba(10,10,11,.5)', transform: `rotate(${v.r}deg) scale(${k})`, opacity: clamp(k) }} />; })}
     </Cam>
@@ -154,18 +154,28 @@ const Retrato: React.FC<{ id: string; nome: string; x: number; y: number; w: num
 };
 const SEL_A = ['06', '07', '08', '09'], SEL_B = ['10', '11', '12', '13']; const YA = [120, 60, 150, 90], YB = [90, 150, 60, 120];
 const TIRA = (i: number) => ({ x: 120 + i * 214, y: 80, w: 180, h: 240 });
-export const S15: React.FC<{ d: number }> = () => {
-  const t = useT(); const trav = p(t, 3.7, 4.45, E.precisao); const v = Math.sin(Math.PI * trav); const enc = p(t, 6.9, 7.5, E.precisao);
-  const nomes = tx('S15', 0) && [0, 1, 2, 3, 4, 5, 6, 7].map((i) => tx('S15', i));
-  return <Fundo cor={AM}>
-    <Faixa x={0} y={0} w={1920} h={1080 * enc} cor={PR} />
-    <div style={{ position: 'absolute', inset: 0, transform: `translateX(${-1920 * trav}px)`, filter: v > .05 ? `blur(${v * 5}px)` : undefined }}>
-      {SEL_A.map((id, i) => <div key={id} style={{ transform: `translateX(${-trav * 260 * (i % 2 ? 1 : -.4)}px)` }}><Retrato id={id} nome={nomes[i]} x={110 + i * 440} y={YA[i]} w={390} h={520} s={[1, .94, 1.04, .97][i]} t={t} t0={.1 + i * .18} /></div>)}</div>
-    <div style={{ position: 'absolute', inset: 0, transform: `translateX(${1920 * (1 - trav)}px)`, filter: v > .05 ? `blur(${v * 5}px)` : undefined }}>
-      {SEL_B.map((id, i) => { const T = TIRA(4 + i), a = { x: 110 + i * 440, y: YB[i] };
-        return <div key={id} style={{ opacity: 1 }}><Retrato id={id} nome={nomes[4 + i]} x={mix(a.x, T.x, enc)} y={mix(a.y, T.y, enc)} w={390} h={520} s={mix(1, T.w / 390, enc)} t={t} t0={3.9 + i * .16} /></div>; })}</div>
-  </Fundo>;
+const CHEG = ['14', '15', '16', '17', '18', '19', '20', '21'];
+const Holofote: React.FC<{ d: number; ids: string[]; cena: string }> = ({ d, ids, cena }) => {
+  const t = useT(); const L = (d - .9) / 8; const cur = Math.min(7, Math.max(0, Math.floor((t - .2) / L))); const sai = p(t, d - .55, d, E.acelera);
+  const mini = (i: number) => ({ x: 960 - 4 * 132 + i * 132 + 6, y: 908, w: 120, h: 150 });
+  return <Fundo cor={PR}><div style={{ opacity: 1 - sai, transform: `scale(${1 - .06 * sai})`, transformOrigin: '960px 540px' }}>
+    <Svg style={{ opacity: .35 }}><line x1={0} y1={892} x2={1920} y2={892} stroke={OFF} strokeWidth={3} /></Svg>
+    {ids.map((id, i) => { const a = .2 + i * L; if (t < a) return null; const lado = i % 2 ? 1 : -1;
+      const k = p(t, a, a + .5, E.precisao); const rec = p(t, a + L, a + L + .55, E.precisao); const M = mini(i);
+      const big = { x: lado < 0 ? 150 : 1010, y: 70, w: 640, h: 800 };
+      const x = mix(big.x + lado * -900 * (1 - k), M.x, rec), y = mix(big.y, M.y, rec), w = mix(big.w, M.w, rec), h = mix(big.h, M.h, rec);
+      const nm = p(t, a + .25, a + .7, E.impacto) * (1 - p(t, a + L - .05, a + L + .2));
+      return <React.Fragment key={id}>
+        <div style={{ opacity: clamp(k * 2.5), filter: rec > 0 && rec < 1 ? `blur(${Math.sin(Math.PI * rec) * 3}px)` : undefined }}>
+          <Foto id={id} x={x} y={y} w={w} h={h} foco={[50, 32]} s={mix(1.12, 1.02, p(t, a, a + L + .4, E.contempla))} style={{ boxShadow: rec < 1 ? '0 40px 90px rgba(0,0,0,.55)' : undefined }} prop="RETRATO 4:5" /></div>
+        {i === cur && <div style={{ position: 'absolute', left: lado < 0 ? 860 : 0, width: 1060, top: 330, textAlign: lado < 0 ? 'left' : 'right', paddingLeft: lado < 0 ? 0 : 0, overflow: 'hidden', paddingTop: 20 }}>
+          <div style={{ ...EST(150), color: AM, padding: lado < 0 ? '0 0 0 0' : '0 60px 0 0', transform: `translateY(${(1 - nm) * 110}%)`, opacity: nm > 0 ? 1 : 0, whiteSpace: 'nowrap' }}>{up(tx(cena, i))}</div></div>}
+      </React.Fragment>; })}
+  </div></Fundo>;
 };
+
+// V14.3b · seletiva com o mesmo destaque das que chegaram durante o ano: uma a uma, em tamanho grande, nome em amarelo
+export const S15: React.FC<{ d: number }> = ({ d }) => <Holofote d={d} ids={[...SEL_A, ...SEL_B]} cena="S15" />;
 
 export const S16: React.FC<{ d: number }> = () => {
   const t = useT(); const entra = p(t, 0, .55, E.impacto); const sai = p(t, 2.3, 2.8, E.acelera);
@@ -177,25 +187,7 @@ export const S16: React.FC<{ d: number }> = () => {
 
 // V14.3: as oito que chegaram durante o ano, uma a uma, em destaque: entra pelo lado alternado, a anterior recua em profundidade
 // e vira miniatura na fila de baixo (a fila cresce até reunir as oito)
-const CHEG = ['14', '15', '16', '17', '18', '19', '20', '21'];
-export const S17: React.FC<{ d: number }> = ({ d }) => {
-  const t = useT(); const L = (d - .9) / 8; const cur = Math.min(7, Math.max(0, Math.floor((t - .2) / L))); const sai = p(t, d - .55, d, E.acelera);
-  const mini = (i: number) => ({ x: 960 - 4 * 132 + i * 132 + 6, y: 908, w: 120, h: 150 });
-  return <Fundo cor={PR}><div style={{ opacity: 1 - sai, transform: `scale(${1 - .06 * sai})`, transformOrigin: '960px 540px' }}>
-    <Svg style={{ opacity: .35 }}><line x1={0} y1={892} x2={1920} y2={892} stroke={OFF} strokeWidth={3} /></Svg>
-    {CHEG.map((id, i) => { const a = .2 + i * L; if (t < a) return null; const lado = i % 2 ? 1 : -1;
-      const k = p(t, a, a + .5, E.precisao); const rec = p(t, a + L, a + L + .55, E.precisao); const M = mini(i);
-      const big = { x: lado < 0 ? 150 : 1010, y: 70, w: 640, h: 800 };
-      const x = mix(big.x + lado * -900 * (1 - k), M.x, rec), y = mix(big.y, M.y, rec), w = mix(big.w, M.w, rec), h = mix(big.h, M.h, rec);
-      const nm = p(t, a + .25, a + .7, E.impacto) * (1 - p(t, a + L - .05, a + L + .2));
-      return <React.Fragment key={id}>
-        <div style={{ opacity: clamp(k * 2.5), filter: rec > 0 && rec < 1 ? `blur(${Math.sin(Math.PI * rec) * 3}px)` : undefined }}>
-          <Foto id={id} x={x} y={y} w={w} h={h} foco={[50, 32]} s={mix(1.12, 1.02, p(t, a, a + L + .4, E.contempla))} style={{ boxShadow: rec < 1 ? '0 40px 90px rgba(0,0,0,.55)' : undefined }} prop="RETRATO 4:5" /></div>
-        {i === cur && <div style={{ position: 'absolute', left: lado < 0 ? 860 : 0, width: 1060, top: 330, textAlign: lado < 0 ? 'left' : 'right', paddingLeft: lado < 0 ? 0 : 0, overflow: 'hidden', paddingTop: 20 }}>
-          <div style={{ ...EST(150), color: AM, padding: lado < 0 ? '0 0 0 0' : '0 60px 0 0', transform: `translateY(${(1 - nm) * 110}%)`, opacity: nm > 0 ? 1 : 0, whiteSpace: 'nowrap' }}>{up(tx('S17', i))}</div></div>}
-      </React.Fragment>; })}
-  </div></Fundo>;
-};
+export const S17: React.FC<{ d: number }> = ({ d }) => <Holofote d={d} ids={CHEG} cena="S17" />;
 
 const MURAL = Array.from({ length: 16 }, (_, i) => { const c = i % 4, l = Math.floor(i / 4); return { id: String(6 + i).padStart(2, '0'), x: 1000 + c * 205 + (l % 2) * 40, y: 70 + l * 245 }; });
 export const S18: React.FC<{ d: number }> = () => {
@@ -215,8 +207,10 @@ export const S18M: React.FC<{ d: number }> = ({ d }) => {
   const t = useT(); const ent = p(t, 0, 1.2, E.suave); const sai = p(t, d - .45, d); const ec = eco(t, .4, 4, 1.6, 120, 5.5);
   const fase = (a: number, b: number) => ({ opacity: p(t, a, a + .15) * (1 - p(t, b, b + .45)) });
   return <Fundo cor={PR}><div style={{ opacity: ent * (1 - sai) }}>
-    <Foto id="45" x={0} y={0} w={1920} h={1080} foco={[50, 0]} s={mix(1.1, 1.02, p(t, 0, d, E.contempla))} px={mix(-30, 10, p(t, 0, d, E.contempla))} prop="TELA CHEIA" />
-    <Faixa x={0} y={0} w={1920} h={1080} cor="linear-gradient(90deg,transparent 40%,rgba(10,10,11,.5) 56%,rgba(10,10,11,.8) 72%)" />
+    {/* V14.3b · foto vertical (3:4) inteira num painel à esquerda, sem zoom: a cabeça não é cortada */}
+    <div style={{ position: 'absolute', left: 150, top: 0, width: 810, height: 1080, overflow: 'hidden' }}>
+      <Foto id="45" x={0} y={0} w={810} h={1080} s={mix(1.03, 1.0, p(t, 0, d, E.contempla))} prop="VERTICAL 3:4 INTEIRA" /></div>
+    <Faixa x={146} y={0} w={4} h={1080} cor={AM} style={{ opacity: .9 }} />
     <Aneis cx={1490} cy={540} raios={ec.raios.map((r) => r + 260 * (r > 0 ? 1 : 0))} ops={ec.ops.map((o) => o * .16)} cor={AM} sw={2} />
     <div style={fase(.3, 2.6)}><Palavras texto={tx('S18M', 0)} t={t} t0={.4} passo={.06} st={GE(58, 600)} x={1200} y={420} w={640} /></div>
     <div style={fase(2.85, 5.0)}><Palavras texto={tx('S18M', 1)} t={t} t0={2.9} passo={.06} st={GE(58, 600)} x={1200} y={420} w={640} /></div>

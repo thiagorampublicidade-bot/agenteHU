@@ -5,7 +5,7 @@
 module.exports = {
   1: ['Se você pudesse voltar ao primeiro dia...', 'Você imaginaria tudo o que viveu até aqui?'],
   2: ['29.11.2025', 'O dia em que tudo começou.', 'Um projeto.', 'Um sonho.', 'E algumas meninas dispostas a acreditar.',
-    'A gente não sabia exatamente onde ia chegar.', 'Só sabia que queria jogar.', 'primeiro treino', 'E, aos poucos, aquela quadra começou a virar um lugar nosso.'],
+    'A gente não sabia exatamente onde ia chegar.', 'Só sabia que queria jogar.', 'primeiro treino', 'E, aos poucos, aquela quadra começou a virar um lugar nosso.', 'primeiro amistoso'],
   3: ['E em 2026, a gente escolheu voltar.', 'Muitas vezes.', '72 TREINOS', '144 HORAS DENTRO DE QUADRA', '8.640 MINUTOS DE VÔLEI',
     'Se juntássemos tudo...', 'Seriam seis dias inteiros de vôlei. Sem parar.', 'Quando o assunto foi presença nos treinos, duas atletas se destacaram.',
     'GABI E CAROL', 'As atletas com maior participação nos treinos de 2026.', 'O compromisso de vocês fez a diferença.'],

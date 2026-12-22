@@ -29,10 +29,12 @@ export const S01: React.FC<{ d: number }> = ({ d }) => {
 
 // V14.3 · rebobinagem VHS: 13 registros reais de 2026, do mais recente ao mais antigo, com mês/ano regredindo (aprovado).
 // Fotos horizontais em tela cheia; verticais como quadros soltos na fita. Começa rápida e desacelera até virar o ponto da origem.
-const VOLTA = [{ id: '49', dt: 'DEZ 2026', v: 1 }, { id: '50', dt: 'NOV 2026' }, { id: '51', dt: 'SET 2026', v: 1 }, { id: '52', dt: 'AGO 2026' }, { id: '53', dt: 'JUN 2026', v: 1 },
-  { id: '54', dt: 'MAI 2026' }, { id: '55', dt: 'MAI 2026', v: 1 }, { id: '56', dt: 'ABR 2026', v: 1 }, { id: '58', dt: 'ABR 2026' }, { id: '59', dt: 'MAR 2026', v: 1 },
-  { id: '60', dt: 'MAR 2026' }, { id: '57', dt: 'ABR 2026', v: 1, fora: 1 }, { id: '61', dt: 'JAN 2026' }].filter((x) => !x.fora);
-const DUR_V = [.3, .3, .32, .34, .37, .4, .44, .5, .58, .7, .86, 1.15];
+// V14.3b · 24 registros (amistosos e treinos), mais horizontais; as datas só passam a ideia do tempo voltando (aprovado pelo cliente)
+const ORDEM: [string, number?][] = [['49', 1], ['70'], ['50'], ['71'], ['51', 1], ['72'], ['52'], ['73'], ['53', 1], ['74'], ['54'], ['75'], ['55', 1], ['76'],
+  ['56', 1], ['77'], ['58'], ['78'], ['59', 1], ['79'], ['60'], ['80'], ['57', 1], ['61']];
+const MESES = ['DEZ', 'NOV', 'OUT', 'SET', 'AGO', 'JUL', 'JUN', 'MAI', 'ABR', 'MAR', 'FEV', 'JAN'];
+const VOLTA = ORDEM.map(([id, v], j) => ({ id, v, dt: `${MESES[Math.floor(j / 2)]} 2026` }));
+const DUR_V = VOLTA.map((_, j) => .17 + .75 * Math.pow(j / (VOLTA.length - 1), 3));
 export const S03: React.FC<{ d: number }> = () => {
   const t = useT(); let acc = .1; const ini = VOLTA.map((_, j) => { const a = acc; acc += DUR_V[j]; return a; }); const fimF = acc;
   let i = 0; ini.forEach((a, j) => { if (t >= a) i = j; }); const loc = t - ini[i]; const vel = 1 - i / (VOLTA.length - 1); const V = VOLTA[i];
@@ -45,21 +47,31 @@ export const S03: React.FC<{ d: number }> = () => {
     ? <div style={{ position: 'absolute', inset: 0 }}><div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(90deg,#111114 0 300px,#0D0D10 300px 600px)' }} />
         <Rasgo k={k} seed={seed}><Foto id={Q.id} x={660} y={50} w={600} h={980} s={s0} blur={k * 1.6} style={{ boxShadow: '0 30px 80px rgba(0,0,0,.6)', outline: `6px solid ${OFF}` }} prop="VERTICAL · QUADRO NA FITA" /></Rasgo></div>
     : <Rasgo k={k} seed={seed}><Foto id={Q.id} x={0} y={0} w={1920} h={1080} s={s0} escurecer={.08} blur={k * 1.6} /></Rasgo>;
+  const rgb = 3 + 20 * vel; const onda = 4 + 16 * vel; const fq = (.004 + .003 * random(`q${seed}`)).toFixed(4);
   return <Fundo cor={PR}>
-    <div style={{ position: 'absolute', inset: 0, transformOrigin: '960px 540px', transform: `translateY(${jit}px) scale(${mix(1, .02, enc)}) rotate(${-enc * 20}deg)`, opacity: 1 - p(t, fimF + .6, fimF + .85) }}>
+    <svg width={0} height={0} style={{ position: 'absolute' }}><filter id="vhs" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency={`0.0005 ${fq}`} numOctaves={1} seed={seed} result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale={onda} xChannelSelector="R" yChannelSelector="B" result="w" />
+      <feOffset in="w" dx={rgb} result="r0" /><feColorMatrix in="r0" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+      <feOffset in="w" dx={-rgb} result="b0" /><feColorMatrix in="b0" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+      <feColorMatrix in="w" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+      <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg" /><feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1" /></filter></svg>
+    <div style={{ position: 'absolute', inset: 0, transformOrigin: '960px 540px', transform: `translateY(${jit}px) scale(${mix(1, .02, enc)}) rotate(${-enc * 20}deg)`, opacity: 1 - p(t, fimF + .6, fimF + .85), filter: enc < .5 ? 'url(#vhs) saturate(1.25) contrast(1.08)' : undefined }}>
       {ant && <div style={{ position: 'absolute', inset: 0, transform: `translateX(${ent * 900}px)`, opacity: 1 - ent * .6 }}>{quadro(ant, .4 + .5 * vel, 1.04)}</div>}
       {/* o quadro novo entra da esquerda para a direita: a fita corre para trás */}
       <div style={{ position: 'absolute', inset: 0, transform: `translateX(${(1 - ent) * -1920}px)` }}>{quadro(V, rasgo, mix(1.1, 1.03, p(loc, 0, DUR_V[i], E.freia)))}</div>
       {/* aberração cromática e faixa de tracking */}
       <div style={{ position: 'absolute', inset: 0, mixBlendMode: 'screen', background: `linear-gradient(90deg, rgba(255,0,60,${.1 * vel}), transparent 8%, transparent 92%, rgba(0,200,255,${.1 * vel}))` }} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: (random(`b${seed}`) * 1080), height: 40 + 60 * vel, background: 'rgba(255,255,255,.07)', filter: 'blur(6px)', opacity: vel }} />
+      {[0, 1, 2].map((m) => <div key={m} style={{ position: 'absolute', left: 0, right: 0, top: (random(`b${seed}-${m}`) * 1080), height: [70, 14, 6][m] + 80 * vel * (m ? .3 : 1), background: m ? 'repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 3px,transparent 3px 9px,rgba(255,255,255,.25) 9px 11px,transparent 11px 23px)' : 'rgba(255,255,255,.12)', filter: m ? undefined : 'blur(5px)', opacity: (.4 + .6 * vel) * (random(`o${seed}-${m}`) > .25 ? 1 : 0) }} />)}
+      {/* faixa de troca de cabeça: rodapé deslocado e com ruído */}
+      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 46, background: 'repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 2px,rgba(10,10,11,.6) 2px 7px)', transform: `translateX(${(random(`h${seed}`) - .5) * 80}px)`, opacity: .7 }} />
       <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 2px,transparent 2px 5px)' }} />
     </div>
     <Aneis cx={960} cy={540} raios={anel} cor={AM} sw={3} ops={anel.map((_, j) => (.75 - j * .1) * p(t, fimF - .4, fimF) * (1 - ponto))} />
     <div style={{ position: 'absolute', left: 960 - 18, top: 540 - 18, width: 36, height: 36, borderRadius: '50%', background: AM, transform: `scale(${ponto})` }} />
     {/* contador VHS: ◀◀ e mês/ano regredindo */}
     {t < fimF + .3 && <div style={{ position: 'absolute', left: 96, top: 72, display: 'flex', alignItems: 'center', gap: 22, opacity: .95 * (1 - enc), fontFamily: 'Geist', fontWeight: 700, fontSize: 46, letterSpacing: '.08em', color: OFF, textShadow: '2px 0 rgba(255,0,60,.6), -2px 0 rgba(0,200,255,.6)' }}>
-      <svg width={70} height={40}><path d="M34 0 L0 20 L34 40Z M70 0 L36 20 L70 40Z" fill={AM} /></svg><span>{V.dt}</span></div>}
+      <svg width={70} height={40}><path d="M34 0 L0 20 L34 40Z M70 0 L36 20 L70 40Z" fill={AM} /></svg><span>REW</span><span style={{ color: AM }}>{V.dt}</span></div>}
   </Fundo>;
 };
 
@@ -79,10 +91,10 @@ export const S04: React.FC<{ d: number }> = ({ d }) => {
 };
 
 // V14.3 · primeiro ensaio (29.11.2025): alterna momentos espontâneos e o resultado oficial; termina na FOTO 01
-type Pl = { a: number; b: number; tipo: 'cheia' | 'dip' | 'trip'; ids: string[]; foco?: [number, number]; flash?: boolean };
+type Pl = { a: number; b: number; tipo: 'cheia' | 'dip' | 'trip' | 'mosaico'; ids: string[]; foco?: [number, number]; flash?: boolean };
 const ENSAIO: Pl[] = [
-  { a: 0, b: 2.1, tipo: 'cheia', ids: ['41'], foco: [50, 42] },
-  { a: 2.0, b: 4.0, tipo: 'dip', ids: ['63', '64'] },
+  { a: 0, b: 2.3, tipo: 'mosaico', ids: ['82', '63', '83', '64', '65', '84', '66', '42', '67', '85', '68', '69'] },
+  { a: 2.2, b: 4.0, tipo: 'dip', ids: ['63', '64'] },
   { a: 3.9, b: 5.7, tipo: 'cheia', ids: ['42'], foco: [50, 40] },
   { a: 5.6, b: 7.5, tipo: 'trip', ids: ['65', '66', '67'] },
   { a: 7.4, b: 9.2, tipo: 'cheia', ids: ['43'], foco: [50, 45], flash: true },
@@ -95,6 +107,11 @@ export const S05: React.FC<{ d: number }> = ({ d }) => {
     const oficial = P.flash; const mao = oficial ? [0, 0] : [hx, hy];
     if (P.tipo === 'cheia') return <div key={j} style={{ position: 'absolute', inset: 0, opacity: oficial ? 1 : k, clipPath: oficial ? undefined : j % 2 ? `inset(0 0 0 ${(1 - k) * 100}%)` : undefined, transform: `translate(${mao[0]}px,${mao[1]}px)` }}>
       <Foto id={P.ids[0]} x={-20} y={-20} w={1960} h={1120} foco={P.foco} s={oficial ? mix(1.08, 1.02, p(t, P.a, P.b, E.contempla)) : mix(1.04, 1.12, u)} py={oficial ? -16 * u : 0} prop="ENSAIO · 29.11.2025" /></div>;
+    if (P.tipo === 'mosaico') { const ord = [5, 2, 9, 0, 7, 11, 3, 6, 1, 10, 4, 8]; const W = 480, H = 360;
+      return <div key={j} style={{ position: 'absolute', inset: 0, transformOrigin: '960px 540px', transform: `scale(${mix(1.0, 1.06, u)})` }}>{P.ids.map((id, m) => { const c = m % 4, l = Math.floor(m / 4);
+        const km = p(t, P.a + ord[m] * .07, P.a + ord[m] * .07 + .45, E.precisao);
+        return <div key={id} style={{ position: 'absolute', left: c * W + 4, top: l * H + 4, width: W - 8, height: H - 8, overflow: 'hidden', opacity: clamp(km * 2), transform: `scale(${mix(.85, 1, km)})` }}>
+          <Foto id={id} x={0} y={0} w={W - 8} h={H - 8} foco={[50, 28]} s={mix(1.15, 1.04, km)} prop="ENSAIO · MOSAICO" /></div>; })}</div>; }
     const n = P.ids.length; const w = 1920 / n;
     return <div key={j} style={{ position: 'absolute', inset: 0 }}>{P.ids.map((id, m) => { const km = p(t, P.a + m * .18, P.a + m * .18 + .5, E.precisao);
       return <div key={id} style={{ position: 'absolute', left: m * w, top: 0, width: w - (m < n - 1 ? 8 : 0), height: 1080, overflow: 'hidden', clipPath: `inset(${m % 2 ? 0 : (1 - km) * 100}% 0 ${m % 2 ? (1 - km) * 100 : 0}% 0)` }}>
@@ -132,7 +149,7 @@ export const S06: React.FC<{ d: number }> = () => {
 };
 
 export const S07: React.FC<{ d: number }> = () => {
-  const t = useT(); const k = p(t, 0, .85, E.precisao); const sobe = p(t, 3.95, 4.6, E.precisao);
+  const t = useT(); const k = p(t, 0, .85, E.precisao); const sobe = p(t, 3.95, 4.6, E.precisao); const seta = p(t, 2.45, 2.95, E.precisao); const ponta = p(t, 2.9, 3.05, E.impacto);
   const linhas = ['M60 1080 L360 560 L780 560 L1080 1080', 'M290 680 L850 680', 'M200 840 L940 840', 'M570 560 L570 1080'];
   return <Fundo cor={PAPEL}>
     <div style={{ position: 'absolute', inset: 0, clipPath: `inset(${1010 * (1 - k)}px 0 ${70 * (1 - k)}px 0)`, background: PR }}>
@@ -141,6 +158,10 @@ export const S07: React.FC<{ d: number }> = () => {
       <Cam s={mix(1, 1.08, p(t, 0, 5, E.contempla))} ox={570} oy={1080}><Svg>{linhas.map((dd, i) => <Traco key={i} d={dd} k={p(t, .8 + i * .3, 1.6 + i * .3, E.precisao)} cor={OFF} sw={6} op={.85} />)}</Svg></Cam>
       <Palavras texto={divide(tx('S07', 0), 'E, aos poucos, aquela quadra começou a virar', 'um lugar nosso.')[0]} t={t} t0={1.0} passo={.06} st={GE(54, 500)} x={110} y={110} w={940} />
       <Linhas linhas={[up(divide(tx('S07', 0), 'E, aos poucos, aquela quadra começou a virar', 'um lugar nosso.')[1])]} t={t} t0={2.1} st={EST(80)} cor={AM} x={106} y={300} />
+      {/* V14.3b · anotação à mão, como na foto do primeiro treino: "primeiro amistoso" e a seta entrando na foto */}
+      <Spray k="PRIMEIRO2" x={330} y={440} t={t} t0={1.5} dur={1.0} />
+      <Svg><Traco d="M1000 560 C 1080 560, 1140 600, 1185 700" k={seta} cor={OFF} sw={6} cap="round" />
+        <Traco d="M1150 680 L1188 706 L1200 658" k={ponta} cor={OFF} sw={6} cap="round" /></Svg>
     </div>
     <Faixa x={0} y={1010} w={1920} h={6} cor={OFF} style={{ opacity: 1 - k }} />
     {/* a linha de fundo sobe e vira o campo amarelo do Ato 3 */}
