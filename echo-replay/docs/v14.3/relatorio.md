@@ -83,3 +83,29 @@ Fotos, vídeos, áudio, logos de terceiros, amostras e renders ficam fora do git
 3. **Foto do troféu em maior resolução:** se existir o arquivo original da "Foto mais atual", substituir a 37 e a 39 para ganhar nitidez.
 4. **Fotos reserva:** a 57 (amistoso de abril) e as 68 e 69 (retratos do ensaio) estão cadastradas, mas não entraram, para não alongar as cenas.
 5. **Tag git da V14.1:** o push da tag continua bloqueado (403). A versão segue preservada no commit 13cb07d.
+
+---
+
+# V14.3b · 12 ajustes do cliente
+
+Duração: 4:57 (+5 s, por causa da S03 e da S20). Render em `remotion/renders/echo-replay-v14.3b.mp4`. A V14.3 continua em `echo-replay-v14.3.mp4`.
+
+| # | Cena | O que foi feito |
+|---|---|---|
+| 1 | S03 | Rebobinagem com 24 quadros: os 13 anteriores mais 11 fotos horizontais de treinos e coletivas (70–80), escolhidas pela maior resolução. O mês só passa a ideia do tempo voltando, como o cliente pediu. Efeito VHS mais visível: separação RGB, ondulação, faixas de ruído, barra de troca de cabeça e contador "◀◀ REW". |
+| 2 | S05 | O close da camisa foi trocado por um mosaico de 12 fotos do dia do ensaio, que entram uma a uma sob "UM PROJETO.". |
+| 3 | S07 | Anotação à mão "primeiro amistoso" (linha nova no roteiro, pedida pelo cliente) e seta entrando na foto 03, como na S06. |
+| 4 | S13 | A foto 03 agora aparece vertical e inteira: todas as atletas, em pé e agachadas. |
+| 5 | S15 | A seletiva usa a mesma animação da S17: uma atleta por vez, retrato grande e nome em amarelo; depois vai para a fila de miniaturas. |
+| 6 | S18M | A foto da Manu (vertical 3:4) aparece inteira num painel à esquerda, sem zoom. A cabeça não é cortada. |
+| 7 | S20 | A cena passou para 8 s. Os quatro itens acendem e ganham rótulo na sua vez, e a câmera termina parada no assistente virtual. |
+| 8 | S26, S28 | Painel vertical com atletas em roda e gritando, que troca a cada frase. São quadros do vídeo antigo do grito (86–89) e o retrato mais sério da Amanda (14). |
+| 9 | S30 | A segunda foto agora é "Ultimo amistoso.jpg" (81), da pasta Amistosos. |
+| 10 | S31 | O grafite "OOOOO ECHO!!" fica no centro da tela, em branco. |
+| 11 | S23 | "As resenhas." agora tem o vídeo dos bastidores do ensaio (pasta "Fotos Ensaio") num quadro vertical grande, sem som. |
+| 12 | S33–S36, S43 | "Foto mais atuall.jpeg", nova no Drive (4160 px), substitui a 37 e a 39. A câmera sai do troféu e termina com a foto inteira, mostrando todo mundo. O título da S35 fica na faixa do teto, acima dos rostos. |
+
+**Observações**
+- **Fotos sérias (item 8):** não encontrei no Drive fotos de jogo com atletas sérias ou gritando; as fotos de treino e amistoso são coletivas posadas e sorridentes. Usei quadros do vídeo antigo do grito, que não aparece mais em outro lugar, e o retrato da Amanda. Fotos de jogo, se chegarem, entram direto no painel.
+- **Foto 32 (resenhas):** saiu da S23 por causa do vídeo, mas continua no mural da S42.
+- **Fotos substituídas:** as versões anteriores da 37 e da 39 estão em `materiais/fotos/v14.3-preservadas/`.
