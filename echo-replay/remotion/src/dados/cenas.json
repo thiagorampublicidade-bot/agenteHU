@@ -2,7 +2,7 @@
  {
   "id": "S01",
   "ato": 1,
-  "dur": 10,
+  "dur": 11,
   "tipo": "abertura",
   "textos": [
    "Se você pudesse voltar ao primeiro dia...",
@@ -12,14 +12,14 @@
  {
   "id": "S03",
   "ato": 1,
-  "dur": 6,
+  "dur": 8.2,
   "tipo": "respiro",
   "textos": []
  },
  {
   "id": "S04",
   "ato": 2,
-  "dur": 4.5,
+  "dur": 4.4,
   "tipo": "motion",
   "textos": [
    "29.11.2025",
@@ -29,7 +29,7 @@
  {
   "id": "S05",
   "ato": 2,
-  "dur": 8,
+  "dur": 12.5,
   "tipo": "foto",
   "textos": [
    "Um projeto.",
@@ -44,7 +44,8 @@
   "tipo": "foto",
   "textos": [
    "A gente não sabia exatamente onde ia chegar.",
-   "Só sabia que queria jogar."
+   "Só sabia que queria jogar.",
+   "primeiro treino"
   ]
  },
  {
@@ -90,21 +91,20 @@
  {
   "id": "S11",
   "ato": 3,
-  "dur": 3.5,
+  "dur": 4.2,
   "tipo": "motion",
   "textos": [
-   "E quando o assunto foi presença...",
-   "Duas atletas se destacaram."
+   "Quando o assunto foi presença nos treinos, duas atletas se destacaram."
   ]
  },
  {
   "id": "S12",
   "ato": 3,
-  "dur": 5.5,
+  "dur": 7.5,
   "tipo": "foto",
   "textos": [
-   "GABI",
-   "CAROL",
+   "GABI E CAROL",
+   "As atletas com maior participação nos treinos de 2026.",
    "O compromisso de vocês fez a diferença."
   ]
  },
@@ -131,7 +131,7 @@
  {
   "id": "S15",
   "ato": 4,
-  "dur": 7.5,
+  "dur": 8.5,
   "tipo": "foto",
   "textos": [
    "Jessica",
@@ -156,7 +156,7 @@
  {
   "id": "S17",
   "ato": 4,
-  "dur": 7.5,
+  "dur": 8.5,
   "tipo": "foto",
   "textos": [
    "Amanda",
@@ -183,11 +183,11 @@
  {
   "id": "S18M",
   "ato": 4,
-  "dur": 9.5,
+  "dur": 10,
   "tipo": "manu",
   "textos": [
    "E tem alguém que também está crescendo com a gente.",
-   "A Manu, filha de uma das nossas atletas, também divide a quadra com a gente de vez em quando.",
+   "A Manu sempre divide a quadra com a gente.",
    "E olha o quanto ela evoluiu!",
    "Manu, temos muito orgulho de você.",
    "Enxergamos um futuro incrível pela frente."
@@ -318,11 +318,12 @@
  {
   "id": "S31",
   "ato": 6,
-  "dur": 4.2,
-  "tipo": "foto",
+  "dur": 8.4,
+  "tipo": "video",
   "textos": [
    "A gente estava aprendendo.",
-   "A gente estava evoluindo."
+   "A gente estava evoluindo.",
+   "OOOOO ECHO!!"
   ]
  },
  {
@@ -337,7 +338,7 @@
  {
   "id": "S33",
   "ato": 7,
-  "dur": 4.5,
+  "dur": 4.6,
   "tipo": "respiro",
   "textos": [
    "E antes que o ano terminasse...",
@@ -347,17 +348,17 @@
  {
   "id": "S34",
   "ato": 7,
-  "dur": 5.5,
+  "dur": 5.6,
   "tipo": "respiro",
   "textos": [
-   "Talvez um dia a gente tenha muitos.",
-   "Mas este sempre será especial."
+   "Muitos outros ainda podem vir.",
+   "Mas nenhum será como este."
   ]
  },
  {
   "id": "S35",
   "ato": 7,
-  "dur": 4.5,
+  "dur": 4.8,
   "tipo": "foto",
   "textos": [
    "O NOSSO PRIMEIRO TROFÉU."
@@ -366,7 +367,7 @@
  {
   "id": "S36",
   "ato": 7,
-  "dur": 6,
+  "dur": 6.5,
   "tipo": "foto",
   "textos": [
    "O primeiro de uma história que ainda estamos escrevendo."
@@ -375,7 +376,7 @@
  {
   "id": "S36P",
   "ato": 7,
-  "dur": 8,
+  "dur": 8.5,
   "tipo": "patrocinadores",
   "textos": [
    "Uma história como essa não se constrói sozinha.",
@@ -494,7 +495,7 @@
  {
   "id": "S46",
   "ato": 9,
-  "dur": 6.5,
+  "dur": 10,
   "tipo": "final",
   "textos": [
    "VAMOS?"

@@ -1,19 +1,20 @@
-// Roteiro oficial V14.2 (brief V14.2 do cliente sobre o roteiro V14). Textos exatamente como enviados.
+// Roteiro oficial V14.3 (brief V14.3 do cliente sobre o roteiro V14.2). Textos exatamente como enviados.
+// V14.2 preservada no commit 25775c5.
 // A versão V14.1 está preservada na tag git v14.1.
 // Mudanças permitidas na tela: caixa (maiúsculas/minúsculas) e quebra de linha. Nada de reescrita.
 module.exports = {
   1: ['Se você pudesse voltar ao primeiro dia...', 'Você imaginaria tudo o que viveu até aqui?'],
   2: ['29.11.2025', 'O dia em que tudo começou.', 'Um projeto.', 'Um sonho.', 'E algumas meninas dispostas a acreditar.',
-    'A gente não sabia exatamente onde ia chegar.', 'Só sabia que queria jogar.', 'E, aos poucos, aquela quadra começou a virar um lugar nosso.'],
+    'A gente não sabia exatamente onde ia chegar.', 'Só sabia que queria jogar.', 'primeiro treino', 'E, aos poucos, aquela quadra começou a virar um lugar nosso.'],
   3: ['E em 2026, a gente escolheu voltar.', 'Muitas vezes.', '72 TREINOS', '144 HORAS DENTRO DE QUADRA', '8.640 MINUTOS DE VÔLEI',
-    'Se juntássemos tudo...', 'Seriam seis dias inteiros de vôlei. Sem parar.', 'E quando o assunto foi presença...', 'Duas atletas se destacaram.',
-    'GABI', 'CAROL', 'O compromisso de vocês fez a diferença.'],
+    'Se juntássemos tudo...', 'Seriam seis dias inteiros de vôlei. Sem parar.', 'Quando o assunto foi presença nos treinos, duas atletas se destacaram.',
+    'GABI E CAROL', 'As atletas com maior participação nos treinos de 2026.', 'O compromisso de vocês fez a diferença.'],
   4: ['O nosso sonho cresceu.', 'E ainda tinha espaço para mais gente.', 'Em março, abrimos as portas.', 'E a nossa história ganhou novos rostos.',
     'Jessica', 'Brabo', 'Jasminy', 'Gleice', 'Juliana', 'Ana Alice', 'Karen', 'Laura',
     'E, durante o ano, outras histórias se juntaram à nossa.',
     'Amanda', 'Ana Julia', 'Yasmin', 'Vitória', 'Polly', 'Luana', 'Rayssa', 'Viviane',
     'Cada uma chegou em um momento diferente.', 'Cada uma trouxe algo novo.', 'E todas ajudaram a construir o Echo.',
-    'E tem alguém que também está crescendo com a gente.', 'A Manu, filha de uma das nossas atletas, também divide a quadra com a gente de vez em quando.',
+    'E tem alguém que também está crescendo com a gente.', 'A Manu sempre divide a quadra com a gente.',
     'E olha o quanto ela evoluiu!', 'Manu, temos muito orgulho de você.', 'Enxergamos um futuro incrível pela frente.',
     'E nessa caminhada, encontramos alguém que acreditou no nosso potencial.', 'Que nos ensinou a olhar além dos nossos limites.',
     'Eduarda, que bom ter você com a gente.'],
@@ -25,9 +26,9 @@ module.exports = {
   6: ['Agora, dentro de quadra...', 'Nem sempre foi fácil.', '24 AMISTOSOS', '9 DERROTAS', '5 EMPATES', '10 VITÓRIAS',
     'Teve dia em que nada dava certo.', 'Teve frustração.', 'Teve vontade de fazer diferente.', 'E foi exatamente isso que a gente fez.',
     'Voltou.', 'Treinou.', 'Tentou de novo.', 'A maioria das nossas vitórias veio na segunda metade do ano.',
-    'A gente estava aprendendo.', 'A gente estava evoluindo.', 'E ISSO ERA SÓ O COMEÇO.'],
+    'A gente estava aprendendo.', 'A gente estava evoluindo.', 'OOOOO ECHO!!', 'E ISSO ERA SÓ O COMEÇO.'],
   7: ['E antes que o ano terminasse...', 'Veio uma lembrança que vamos guardar com carinho.',
-    'Talvez um dia a gente tenha muitos.', 'Mas este sempre será especial.',
+    'Muitos outros ainda podem vir.', 'Mas nenhum será como este.',
     'O NOSSO PRIMEIRO TROFÉU.', 'O primeiro de uma história que ainda estamos escrevendo.',
     'Uma história como essa não se constrói sozinha.', 'A quem acreditou no nosso projeto e esteve ao nosso lado...', 'O nosso muito obrigado.',
     'A busca por novas parcerias segue firme.', 'E vem surpresa por aí...'],
