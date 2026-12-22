@@ -19,12 +19,12 @@ export const S20: React.FC<{ d: number }> = () => {
           {P.tela === 'laptop' && <div style={{ position: 'absolute', left: P.x - 90, top: P.y + P.h + moldura, width: P.w + 180, height: 26, background: '#2A2A2F', borderRadius: '0 0 20px 20px' }} />}
           {P.tela === 'monitor' && <div style={{ position: 'absolute', left: P.x + P.w / 2 - 60, top: P.y + P.h + moldura, width: 120, height: 70, background: '#2A2A2F' }} />}
           <div style={{ opacity: .3 + .7 * acende, transform: `translateY(${(1 - acende) * 30}px)` }}><Foto id={P.id} x={P.x} y={P.y} w={P.w} h={P.h} s={mix(1.08, 1, acende)} /></div>
-          <div style={{ position: 'absolute', left: P.x - moldura, top: P.y + P.h + moldura + 44, overflow: 'hidden', paddingTop: 16 }}><div style={{ ...ROT(52), color: AM, transform: `translateY(${(1 - p(t, .2 + (P.x - 300) / 1920 * 3.7, .7 + (P.x - 300) / 1920 * 3.7, E.impacto)) * 110}%)` }}>{lbl}</div></div>
+          <div style={{ position: 'absolute', left: P.x - moldura, top: P.y + P.h + moldura + 44, overflow: 'hidden', paddingTop: 16, opacity: clamp((P.x - moldura - cam - 40) / 160) }}><div style={{ ...ROT(52), color: AM, transform: `translateY(${(1 - p(t, .2 + (P.x - 300) / 1920 * 3.7, .7 + (P.x - 300) / 1920 * 3.7, E.impacto)) * 110}%)` }}>{lbl}</div></div>
         </React.Fragment>; })}
       <Bola x={bx} y={1000} r={44} giro={bx * 1.3} blur={0} />
       <Faixa x={0} y={1046} w={3840} h={4} cor="#3A3A40" />
     </div>
-    <div style={{ transform: `translateX(${-cam * .6}px)` }}><Palavras texto={tx('S20', 0)} t={t} t0={.1} passo={.06} st={GE(54, 500)} x={120} y={100} w={600} /></div>
+    <Palavras texto={tx('S20', 0)} t={t} t0={.1} passo={.06} st={GE(54, 500)} x={120} y={100} w={600} />
     <Faixa x={0} y={0} w={1920} h={1080} cor={PR} style={{ opacity: sai }} />
   </Fundo>;
 };
