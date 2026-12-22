@@ -16,6 +16,7 @@ As fotos ficam fora do git, porque o repositório é público. Na sessão, elas 
 | Foto 35 · Comemoração ou vitória | D18 (`23.33.06 (11)`), 1280 × 853 | S02: zoom rápido e congelamento | Escolha provisória, por categoria. Substitua se preferir outra. |
 | Foto 31 · Momento engraçado ou espontâneo | D09 (`23.33.06 (2)`), 854 × 1280 | S23: foto impressa "As risadas." | Escolha provisória, por categoria. |
 | Foto 23 · Eduarda | `Eduarda.png`, 972 × 1618 vertical (enviada depois) | S19: metade esquerda (1120 × 1080), texto à direita | O pedido era 16:9 tela cheia; a foto vertical foi encaixada na metade esquerda com degradê suave, sem ampliar demais. Vizinhas aparecem só nas bordas. |
+| Foto 36 · Troféu | `Trofeu.png`, 1199 × 1312 | S33 e S34 (macros ×1,5–1,75), S35 (foto inteira) | Placa de acrílico: 3º lugar, Vôlei Feminino, Interpesca 2026. |
 | Logo oficial Echo TV | `ECHO TV.pdf`, página 1, vetorial | S21: substitui o selo "ECHO TV" digitado | Usado sem alteração, com 88 px de altura. O arquivo fica fora do git. |
 
 ## Disponível, mas não aplicado
@@ -54,7 +55,7 @@ As fotos ficam fora do git, porque o repositório é público. Na sessão, elas 
 
 Nada na pasta cobre estes itens:
 
-- troféu (36 e 37);
+- atletas com o troféu (37);
 - uniforme 2027 (38);
 - capturas do site e do assistente (26 e 27);
 - bolas e rede (24 e 25);

@@ -11,8 +11,9 @@ const Luz: React.FC<{ x: number; larg?: number; ang?: number; base?: number }> =
 export const S33: React.FC<{ d: number }> = () => {
   const t = useT(); const lx = mix(-10, 85, p(t, 0, 4.5, E.contempla));
   return <Fundo cor={PR}>
-    <Foto id="36" x={0} y={0} w={1920} h={1080} s={mix(2.7, 2.5, p(t, 0, 4.5, E.contempla))} foco={[50, 22]} px={mix(-40, 30, p(t, 0, 4.5))} prop="DETALHE DO TROFÉU · RECORTE AMPLIADO" />
+    <Foto id="36" x={0} y={0} w={1920} h={1080} s={mix(1.75, 1.6, p(t, 0, 4.5, E.contempla))} foco={[50, 26]} px={mix(-40, 30, p(t, 0, 4.5))} prop="DETALHE DO TROFÉU · RECORTE AMPLIADO" />
     <Luz x={lx} />
+    <Faixa x={0} y={560} w={1920} h={520} cor="linear-gradient(transparent,rgba(10,10,11,.86) 45%)" />
     <Palavras texto={tx('S33', 0)} t={t} t0={.4} passo={.07} st={GE(56, 500)} x={140} y={780} />
     <Palavras texto={tx('S33', 1)} t={t} t0={2.0} passo={.06} st={GE(56, 600)} x={140} y={860} w={1500} />
   </Fundo>;
@@ -21,8 +22,9 @@ export const S33: React.FC<{ d: number }> = () => {
 export const S34: React.FC<{ d: number }> = () => {
   const t = useT(); const lx = mix(95, 15, p(t, 0, 5.5, E.contempla)); const sai = p(t, 5.0, 5.5);
   return <Fundo cor={PR}><div style={{ opacity: 1 - sai }}>
-    <Foto id="36" x={0} y={0} w={1920} h={1080} s={mix(2.2, 2.35, p(t, 0, 5.5, E.contempla))} foco={[50, 78]} py={mix(20, -20, p(t, 0, 5.5))} prop="DETALHE DA BASE · RECORTE AMPLIADO" />
+    <Foto id="36" x={0} y={0} w={1920} h={1080} s={mix(1.5, 1.62, p(t, 0, 5.5, E.contempla))} foco={[50, 80]} py={mix(20, -20, p(t, 0, 5.5))} prop="DETALHE DA BASE · RECORTE AMPLIADO" />
     <Luz x={lx} ang={75} />
+    <Faixa x={0} y={0} w={1920} h={560} cor="linear-gradient(rgba(10,10,11,.86) 55%,transparent)" />
     <Palavras texto={tx('S34', 0)} t={t} t0={.4} passo={.06} st={GE(54, 500)} x={140} y={130} w={1300} />
     <Palavras texto={tx('S34', 1)} t={t} t0={2.8} passo={.08} st={GE(62, 600)} cor={AM} x={140} y={290} /></div>
   </Fundo>;
