@@ -1,6 +1,6 @@
 # ECHO REPLAY 2026 — V14.3 · storyboard
 
-1920 × 1080 · 30 fps · 47 cenas · duração 4:56.8
+1920 × 1080 · 30 fps · 47 cenas · duração 5:10.2
 
 | Cena | Ato | Entra | Dur. | Fotos | Textos na tela |
 |---|---|---|---|---|---|
@@ -26,28 +26,28 @@
 | S20 | 5 · O que não aparece no placar | 2:07.5 | 8s | 24 25 26 27 | Enquanto isso, o nosso sonho ganhava forma. / 6 BOLAS NOVAS / REDE PERSONALIZADA / SITE OFICIAL / ASSISTENTE VIRTUAL |
 | S21 | 5 · O que não aparece no placar | 2:15.5 | 5.2s | — | 47 TREINOS REGISTRADOS / 14 AMISTOSOS REGISTRADOS / 2 JOGOS DE TORNEIO REGISTRADOS |
 | S22 | 5 · O que não aparece no placar | 2:20.7 | 5s | — | A gente conseguiu contar os treinos. / Os jogos. / As horas dentro de quadra. / Mas algumas coisas não deu para contar. |
-| S23 | 5 · O que não aparece no placar | 2:25.7 | 11.7s | 31 V02 (vídeo) 28 44 29 | As risadas. / As resenhas. / As amizades que começaram aqui. / E aqueles dias em que tudo o que a gente precisava era estar na quadra. |
-| S25 | 5 · O que não aparece no placar | 2:37.4 | 4.2s | — | TEM COISA QUE NÃO CABE EM ESTATÍSTICA. |
-| S26 | 6 · Dentro de quadra | 2:41.6 | 3.2s | 86 88 | Agora, dentro de quadra... / Nem sempre foi fácil. |
-| S27 | 6 · Dentro de quadra | 2:44.8 | 5.2s | — | 24 AMISTOSOS / 9 DERROTAS / 5 EMPATES / 10 VITÓRIAS |
-| S28 | 6 · Dentro de quadra | 2:50.0 | 4.6s | 87 14 89 | Teve dia em que nada dava certo. / Teve frustração. / Teve vontade de fazer diferente. |
-| S29 | 6 · Dentro de quadra | 2:54.6 | 6.3s | — | E foi exatamente isso que a gente fez. / Voltou. / Treinou. / Tentou de novo. |
-| S30 | 6 · Dentro de quadra | 3:00.9 | 4.6s | 33 81 | A maioria das nossas vitórias veio na segunda metade do ano. |
-| S31 | 6 · Dentro de quadra | 3:05.5 | 8.4s | V01 (vídeo) | A gente estava aprendendo. / A gente estava evoluindo. / OOOOO ECHO!! |
-| S32 | 6 · Dentro de quadra | 3:13.9 | 3.8s | — | E ISSO ERA SÓ O COMEÇO. |
-| S33 | 7 · O primeiro troféu · patrocinadores | 3:17.7 | 4.6s | 37 | E antes que o ano terminasse... / Veio uma lembrança que vamos guardar com carinho. |
-| S34 | 7 · O primeiro troféu · patrocinadores | 3:22.3 | 5.6s | 37 | Muitos outros ainda podem vir. / Mas nenhum será como este. |
-| S35 | 7 · O primeiro troféu · patrocinadores | 3:27.9 | 4.8s | 37 | O NOSSO PRIMEIRO TROFÉU. |
-| S36 | 7 · O primeiro troféu · patrocinadores | 3:32.7 | 6.5s | 37 | O primeiro de uma história que ainda estamos escrevendo. |
-| S36P | 7 · O primeiro troféu · patrocinadores | 3:39.2 | 8.5s | marcas oficiais | Uma história como essa não se constrói sozinha. / A quem acreditou no nosso projeto e esteve ao nosso lado... / O nosso muito obrigado. |
-| S36Q | 7 · O primeiro troféu · patrocinadores | 3:47.7 | 4.2s | — | A busca por novas parcerias segue firme. / E vem surpresa por aí... |
-| S37 | 8 · 2027 | 3:51.9 | 4.8s | — | 2027 / AGORA A GENTE QUER MAIS |
-| S38 | 8 · 2027 | 3:56.7 | 7s | — | Mais competição. / Os principais torneios da cidade. / O nosso próprio torneio. / Mais estrutura. / Mais preparação. / Análise de desempenho. / Um Echo ainda mais forte. |
-| S39 | 8 · 2027 | 4:03.7 | 6.5s | 38 | Em janeiro... / Uma nova temporada. / Um novo manto. / Um ensaio feito especialmente para vocês. |
-| S40 | 8 · 2027 | 4:10.2 | 6s | — | E o nosso próximo desafio vai além das linhas da quadra. / ECHO SOCIAL. |
-| S41 | 8 · 2027 | 4:16.2 | 6s | — | Porque a força do nosso time também pode transformar o mundo ao nosso redor. / Queremos que mais pessoas encontrem no esporte aquilo que encontramos aqui. |
-| S42 | 9 · Para todas nós | 4:22.2 | 8.5s | 01 06–21 33 32 34 35 28 | Para quem estava lá no primeiro dia. / Para quem chegou durante o caminho. / Para quem dividiu a quadra, as dificuldades e as conquistas. / Para cada mulher que ajudou a escrever essa história. |
-| S43 | 9 · Para todas nós | 4:30.7 | 7s | 01 39 | O Echo também é seu. / Olha o que a gente construiu juntas. |
-| S44 | 9 · Para todas nós | 4:37.7 | 4.5s | — | Em 2026, construímos um time. / Em 2027, vamos fazer história. |
-| S45 | 9 · Para todas nós | 4:42.2 | 4.6s | — | 2027 COMEÇA AGORA. |
-| S46 | 9 · Para todas nós | 4:46.8 | 10s | — | VAMOS? |
+| S23 | 5 · O que não aparece no placar | 2:25.7 | 14.9s | 31 V02 (vídeo) 28 44 29 | As risadas. / As resenhas. / As amizades que começaram aqui. / E aqueles dias em que tudo o que a gente precisava era estar na quadra. |
+| S25 | 5 · O que não aparece no placar | 2:40.6 | 4.2s | — | TEM COISA QUE NÃO CABE EM ESTATÍSTICA. |
+| S26 | 6 · Dentro de quadra | 2:44.8 | 3.2s | 86 88 | Agora, dentro de quadra... / Nem sempre foi fácil. |
+| S27 | 6 · Dentro de quadra | 2:48.0 | 5.2s | — | 24 AMISTOSOS / 9 DERROTAS / 5 EMPATES / 10 VITÓRIAS |
+| S28 | 6 · Dentro de quadra | 2:53.2 | 4.6s | 87 14 89 | Teve dia em que nada dava certo. / Teve frustração. / Teve vontade de fazer diferente. |
+| S29 | 6 · Dentro de quadra | 2:57.8 | 12.7s | — | E foi exatamente isso que a gente fez. / Voltou. / Treinou. / Tentou de novo. |
+| S30 | 6 · Dentro de quadra | 3:10.5 | 4.6s | 33 81 | A maioria das nossas vitórias veio na segunda metade do ano. |
+| S31 | 6 · Dentro de quadra | 3:15.1 | 8.4s | V01 (vídeo) | A gente estava aprendendo. / A gente estava evoluindo. / OOOOO ECHO!! |
+| S32 | 6 · Dentro de quadra | 3:23.5 | 7.6s | — | E ISSO ERA SÓ O COMEÇO. |
+| S33 | 7 · O primeiro troféu · patrocinadores | 3:31.1 | 4.6s | 37 | E antes que o ano terminasse... / Veio uma lembrança que vamos guardar com carinho. |
+| S34 | 7 · O primeiro troféu · patrocinadores | 3:35.7 | 5.6s | 37 | Muitos outros ainda podem vir. / Mas nenhum será como este. |
+| S35 | 7 · O primeiro troféu · patrocinadores | 3:41.3 | 4.8s | 37 | O NOSSO PRIMEIRO TROFÉU. |
+| S36 | 7 · O primeiro troféu · patrocinadores | 3:46.1 | 6.5s | 37 | O primeiro de uma história que ainda estamos escrevendo. |
+| S36P | 7 · O primeiro troféu · patrocinadores | 3:52.6 | 8.5s | marcas oficiais | Uma história como essa não se constrói sozinha. / A quem acreditou no nosso projeto e esteve ao nosso lado... / O nosso muito obrigado. |
+| S36Q | 7 · O primeiro troféu · patrocinadores | 4:01.1 | 4.2s | — | A busca por novas parcerias segue firme. / E vem surpresa por aí... |
+| S37 | 8 · 2027 | 4:05.3 | 4.8s | — | 2027 / AGORA A GENTE QUER MAIS |
+| S38 | 8 · 2027 | 4:10.1 | 7s | — | Mais competição. / Os principais torneios da cidade. / O nosso próprio torneio. / Mais estrutura. / Mais preparação. / Análise de desempenho. / Um Echo ainda mais forte. |
+| S39 | 8 · 2027 | 4:17.1 | 6.5s | 38 | Em janeiro... / Uma nova temporada. / Um novo manto. / Um ensaio feito especialmente para vocês. |
+| S40 | 8 · 2027 | 4:23.6 | 6s | — | E o nosso próximo desafio vai além das linhas da quadra. / ECHO SOCIAL. |
+| S41 | 8 · 2027 | 4:29.6 | 6s | — | Porque a força do nosso time também pode transformar o mundo ao nosso redor. / Queremos que mais pessoas encontrem no esporte aquilo que encontramos aqui. |
+| S42 | 9 · Para todas nós | 4:35.6 | 8.5s | 01 06–21 33 32 34 35 28 | Para quem estava lá no primeiro dia. / Para quem chegou durante o caminho. / Para quem dividiu a quadra, as dificuldades e as conquistas. / Para cada mulher que ajudou a escrever essa história. |
+| S43 | 9 · Para todas nós | 4:44.1 | 7s | 01 39 | O Echo também é seu. / Olha o que a gente construiu juntas. |
+| S44 | 9 · Para todas nós | 4:51.1 | 4.5s | — | Em 2026, construímos um time. / Em 2027, vamos fazer história. |
+| S45 | 9 · Para todas nós | 4:55.6 | 4.6s | — | 2027 COMEÇA AGORA. |
+| S46 | 9 · Para todas nós | 5:00.2 | 10s | — | VAMOS? |

@@ -30,8 +30,8 @@ export const S01: React.FC<{ d: number }> = ({ d }) => {
 // V14.3 · rebobinagem VHS: 13 registros reais de 2026, do mais recente ao mais antigo, com mês/ano regredindo (aprovado).
 // Fotos horizontais em tela cheia; verticais como quadros soltos na fita. Começa rápida e desacelera até virar o ponto da origem.
 // V14.3b · 24 registros (amistosos e treinos), mais horizontais; as datas só passam a ideia do tempo voltando (aprovado pelo cliente)
-const ORDEM: [string, number?][] = [['49', 1], ['70'], ['50'], ['71'], ['51', 1], ['72'], ['52'], ['73'], ['53', 1], ['74'], ['54'], ['75'], ['55', 1], ['76'],
-  ['56', 1], ['77'], ['58'], ['78'], ['59', 1], ['79'], ['60'], ['80'], ['57', 1], ['61']];
+// V14.3c · só fotos horizontais, todas em tela cheia (a data só passa a ideia do tempo voltando)
+const ORDEM: [string, number?][] = ['70', '50', '71', '28', '72', '52', '73', '44', '74', '54', '75', '29', '76', '58', '77', '32', '78', '60', '79', '34', '80', '61', '02'].map((id) => [id]);
 const MESES = ['DEZ', 'NOV', 'OUT', 'SET', 'AGO', 'JUL', 'JUN', 'MAI', 'ABR', 'MAR', 'FEV', 'JAN'];
 const VOLTA = ORDEM.map(([id, v], j) => ({ id, v, dt: `${MESES[Math.floor(j / 2)]} 2026` }));
 const DUR_V = VOLTA.map((_, j) => .17 + .75 * Math.pow(j / (VOLTA.length - 1), 3));
@@ -91,6 +91,8 @@ export const S04: React.FC<{ d: number }> = ({ d }) => {
 };
 
 // V14.3 · primeiro ensaio (29.11.2025): alterna momentos espontâneos e o resultado oficial; termina na FOTO 01
+// retratos verticais do ensaio: no mosaico o recorte parte do topo para não cortar a cabeça
+const VERT_ENS = ['63', '64', '65', '66', '67', '68'];
 type Pl = { a: number; b: number; tipo: 'cheia' | 'dip' | 'trip' | 'mosaico'; ids: string[]; foco?: [number, number]; flash?: boolean };
 const ENSAIO: Pl[] = [
   { a: 0, b: 2.3, tipo: 'mosaico', ids: ['82', '63', '83', '64', '65', '84', '66', '42', '67', '85', '68', '69'] },
@@ -111,7 +113,7 @@ export const S05: React.FC<{ d: number }> = ({ d }) => {
       return <div key={j} style={{ position: 'absolute', inset: 0, transformOrigin: '960px 540px', transform: `scale(${mix(1.0, 1.06, u)})` }}>{P.ids.map((id, m) => { const c = m % 4, l = Math.floor(m / 4);
         const km = p(t, P.a + ord[m] * .07, P.a + ord[m] * .07 + .45, E.precisao);
         return <div key={id} style={{ position: 'absolute', left: c * W + 4, top: l * H + 4, width: W - 8, height: H - 8, overflow: 'hidden', opacity: clamp(km * 2), transform: `scale(${mix(.85, 1, km)})` }}>
-          <Foto id={id} x={0} y={0} w={W - 8} h={H - 8} foco={[50, 28]} s={mix(1.15, 1.04, km)} prop="ENSAIO · MOSAICO" /></div>; })}</div>; }
+          <Foto id={id} x={0} y={0} w={W - 8} h={H - 8} foco={VERT_ENS.includes(id) ? [50, 4] : [50, 28]} s={mix(1.15, 1.04, km)} prop="ENSAIO · MOSAICO" /></div>; })}</div>; }
     const n = P.ids.length; const w = 1920 / n;
     return <div key={j} style={{ position: 'absolute', inset: 0 }}>{P.ids.map((id, m) => { const km = p(t, P.a + m * .18, P.a + m * .18 + .5, E.precisao);
       return <div key={id} style={{ position: 'absolute', left: m * w, top: 0, width: w - (m < n - 1 ? 8 : 0), height: 1080, overflow: 'hidden', clipPath: `inset(${m % 2 ? 0 : (1 - km) * 100}% 0 ${m % 2 ? (1 - km) * 100 : 0}% 0)` }}>

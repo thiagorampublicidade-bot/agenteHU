@@ -109,3 +109,22 @@ Duração: 4:57 (+5 s, por causa da S03 e da S20). Render em `remotion/renders/e
 - **Fotos sérias (item 8):** não encontrei no Drive fotos de jogo com atletas sérias ou gritando; as fotos de treino e amistoso são coletivas posadas e sorridentes. Usei quadros do vídeo antigo do grito, que não aparece mais em outro lugar, e o retrato da Amanda. Fotos de jogo, se chegarem, entram direto no painel.
 - **Foto 32 (resenhas):** saiu da S23 por causa do vídeo, mas continua no mural da S42.
 - **Fotos substituídas:** as versões anteriores da 37 e da 39 estão em `materiais/fotos/v14.3-preservadas/`.
+
+---
+
+# V14.3c · 6 ajustes do cliente
+
+Duração: 5:10. Render em `remotion/renders/echo-replay-v14.3c.mp4`. A V14.3b continua em `echo-replay-v14.3b.mp4`.
+
+| # | Cena | O que foi feito |
+|---|---|---|
+| 1 | S03 | Rebobinagem com 23 fotos, todas horizontais e em tela cheia: as 17 anteriores e mais 28, 29, 32, 34 e 44. Termina no primeiro treino (02). |
+| 2 | S05 | No mosaico, os retratos verticais do ensaio (63–68) agora são enquadrados a partir do topo, sem cortar a cabeça. |
+| 3 | S23 | O vídeo das resenhas fica 3,2 s a mais na tela. |
+| 4 | S29 | Depois de "Treinou.", duas telas de 4 vídeos verticais lado a lado, que entram um a um até preencher a tela e tocam juntos. Primeiro musculação (2e5c342e, IMG_1984, 9a05df99, c478430d), depois treino (20260812_202644, IMG_1878, 20260826_204941, IMG_0629). Em seguida vem "Tentou de novo". |
+| 5 | S26, S28 | Sem fotos. Só as frases, grandes e centralizadas. "FOI FÁCIL." e a última frase da S28 ficam em amarelo. |
+| 6 | S32 | Depois de "E isso era só o começo.", uma tela com os 4 vídeos de jogos (IMG_0824, IMG_0827, IMG_0831, IMG_0840). Depois segue o troféu. |
+
+**Observações**
+- Dos 7 vídeos de musculação, usei os 4 com uma atleta por vez em ação e boa leitura. Deixei de fora o IMG_1990, parecido com o IMG_1984, e os dois em que o personal aparece em primeiro plano ou a cena fica mais parada.
+- Os vídeos entram sem som e recortados para coluna vertical. Os originais ficam em `materiais/videos/` e não vão para o git.
