@@ -13,11 +13,28 @@ As fotos ficam fora do git, porque o repositório é público. Na sessão, elas 
 
 | Item | Origem | Uso | Observação |
 |---|---|---|---|
-| Foto 35 · Comemoração ou vitória | D18 (`23.33.06 (11)`), 1280 × 853 | S02: zoom rápido e congelamento | Escolha provisória, por categoria. Substitua se preferir outra. |
+| Foto 35 · Comemoração ou vitória | `Comemoração.jpeg`, 1066 × 1600 | S02: zoom rápido e congelamento | Foto vertical em quadro 16:9, foco ajustado para os rostos (`ajustes.json`). |
+| Foto 32 · Amizade e descontração | D18 (`23.33.06 (11)`), 1280 × 853 | S23: foto impressa "As resenhas." | Escolha provisória, por categoria (antes estava na 35). |
+| Foto 24 · Bolas novas | `Foto bola.HEIC` → JPG, 2268 × 4032 | S20: painel do mural | |
+| Foto 26 · Site oficial | `Site.png`, 1440 × 900 | S20: tela do laptop | |
+| Foto 29 · Dia da Mulher | `Dia da mulher.HEIC` → JPG, 4032 × 2268 | S01: fragmento em faixa | Preferida ao `Mulheres.jpg`, que é arte com texto. |
 | Foto 31 · Momento engraçado ou espontâneo | D09 (`23.33.06 (2)`), 854 × 1280 | S23: foto impressa "As risadas." | Escolha provisória, por categoria. |
 | Foto 23 · Eduarda | `Eduarda.png`, 972 × 1618 vertical (enviada depois) | S19: metade esquerda (1120 × 1080), texto à direita | O pedido era 16:9 tela cheia; a foto vertical foi encaixada na metade esquerda com degradê suave, sem ampliar demais. Vizinhas aparecem só nas bordas. |
 | Foto 36 · Troféu | `Trofeu.png`, 1199 × 1312 | S33 e S34 (macros ×1,5–1,75), S35 (foto inteira) | Placa de acrílico: 3º lugar, Vôlei Feminino, Interpesca 2026. |
 | Logo oficial Echo TV | `ECHO TV.pdf`, página 1, vetorial | S21: substitui o selo "ECHO TV" digitado | Usado sem alteração, com 88 px de altura. O arquivo fica fora do git. |
+
+## Segunda remessa sem destino
+
+| Arquivo | Conteúdo | Observação |
+|---|---|---|
+| `Amistoso.jpg` (1600 × 1200) | Equipe posada em quadra externa | Pode ser a 33 (um dos primeiros amistosos) ou a 34 (amistoso recente): falta saber qual. |
+| `Páscoa.HEIC` | Coletiva com a faixa ECHO | Não há número para a Páscoa. |
+| `Seletiva.png` | Grupo de camiseta preta com crachás "EQUIPE" | Não há número para uma foto de grupo da seletiva. |
+| `Foto convite.HEIC` | Convite impresso na mão | Não há número para o convite. |
+| `Mulheres.jpg` | Arte do Dia da Mulher, com texto | Não usada: a 29 recebeu a foto real. |
+| `Uniforme.png`, `Volei.png` | Arte do site (camisa no banco, bola na quadra) | Parecem gerados ou renderizados; a 38 pede o uniforme de 2027. |
+| `uniforme 2026_01.png` | — | Tem 38 MB e não baixa pelo conector (limite de 10 MB). |
+| `trofeu.png` | Mesmo arquivo da 36 | Duplicado. |
 
 ## Disponível, mas não aplicado
 
