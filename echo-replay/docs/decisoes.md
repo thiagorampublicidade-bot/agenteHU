@@ -256,3 +256,4 @@ Referência principal: artes "confra ECHO 2026" (amarelo + tag branca; off-white
 - S17 passou a trios iguais (480 × 600) para as 9 chegadas; S33/S34 abrem em detalhes do troféu; S22 sem números para não antecipar o 24.
 - Trilha provisória sintetizada (autoria própria) com efeitos alinhados; música definitiva pendente.
 - Renders, áudio e fotos ficam fora do git (repositório público).
+- 22.12.2026 — Amarelo oficial do escudo: #FFD500 (o do site). O vetorial do Drive (#FBC23B) não é usado.

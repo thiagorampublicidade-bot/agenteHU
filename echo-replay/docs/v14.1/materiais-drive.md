@@ -28,7 +28,7 @@ As fotos ficam fora do git, porque o repositório é público. Na sessão, elas 
 - **Divergência de cor:**
   - o amarelo do arquivo do Illustrator é **#FBC23B**;
   - o PNG do site e o CSS usam **#FFD500**;
-  - não troquei porque isso mudaria a cor da marca na tela.
+  - **decisão do cliente (22.12.2026): manter #FFD500.** O vetorial não entra; segue o PNG do site.
 
 **`Sem Título-1.psd`** — não baixei: tem 48 MB e não tem descrição.
 

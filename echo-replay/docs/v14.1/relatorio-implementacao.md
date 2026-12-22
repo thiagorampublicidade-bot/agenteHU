@@ -130,7 +130,7 @@ O grão analógico é animado (troca a cada 2 quadros) em todo o filme.
 
 ## 6. Decisões pendentes (não bloqueiam o animatic)
 
-1. ~~Amarelo oficial~~: **#FFD500**, conferido no site e no arquivo do escudo (ver `materiais-echofinanceiro.md`). **Reaberto:** o escudo vetorial do Drive usa #FBC23B.
+1. ~~Amarelo oficial~~: **#FFD500**, conferido no site e no arquivo do escudo (ver `materiais-echofinanceiro.md`). O escudo vetorial do Drive usa #FBC23B, mas o cliente confirmou **#FFD500** como oficial (22.12.2026).
 2. Música definitiva (estilo e licença) e a gravação do grito de união, se houver.
 3. Nome e colocação do torneio do troféu. O texto atual não diz que é título de campeã, e assim deve continuar se não for.
 4. Destaque às fundadoras: hoje é feito pelas coletivas. Se quiserem fotos específicas, precisam ser novas fotos numeradas, a partir de 40, com aprovação.
@@ -143,7 +143,7 @@ O grão analógico é animado (troca a cada 2 quadros) em todo o filme.
 - Fotos 01–39 conforme `mapa-fotos.md` e o guia da V14 (`docs/v14/guia-fotos.md`).
 - Recortes sem fundo de 04, 05 e 36. Podem ser feitos aqui, a partir das fotos, quando chegarem.
 - Foto 38 em alta resolução (≥ 4000 × 5000), porque recebe zoom de até ×3,2.
-- Escudo: aplicado o de 400 px do site, que basta para o tamanho atual. A versão vetorial chegou pelo Drive (`echo_logo.pdf`), mas usa o amarelo #FBC23B, diferente do #FFD500 do site. Falta definir qual é o oficial (ver `materiais-drive.md`).
+- Escudo: aplicado o de 400 px do site, que basta para o tamanho atual. A versão vetorial chegou pelo Drive (`echo_logo.pdf`), mas usa o amarelo #FBC23B, diferente do #FFD500 do site. O cliente confirmou #FFD500, então segue o PNG do site.
 - Fotos 04–21: aplicados os retratos oficiais do site. Faltam 22 (Aramiza) e os recortes de 04 e 05.
 - Foto 23 (Eduarda): aplicada a foto vertical do Drive, na metade esquerda da S19.
 - Drive: aplicadas, de forma provisória, as fotos 35 (D18) e 31 (D09), além do logo oficial da Echo TV na S21. As outras 18 fotos aguardam destino (ver `materiais-drive.md`).
