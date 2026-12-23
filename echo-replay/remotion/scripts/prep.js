@@ -28,5 +28,5 @@ for (const [k, d] of Object.entries(defs)) {
 }
 fs.writeFileSync(path.join(R, 'src/gerado/sprays.json'), JSON.stringify(sp));
 fs.copyFileSync(path.join(ECHO, 'design/sistema/spray/motor.js'), path.join(R, 'src/gerado/motor.js'));
-fs.writeFileSync(path.join(R, 'src/gerado/audio.json'), JSON.stringify({ trilha: fs.existsSync(path.join(R, 'public/audio/trilha-provisoria.wav')), grito: fs.existsSync(path.join(R, 'public/audio/grito.wav')), gritoVideo: fs.existsSync(path.join(R, 'public/videos/grito.mp4')) }));
+fs.writeFileSync(path.join(R, 'src/gerado/audio.json'), JSON.stringify({ trilha: fs.existsSync(path.join(R, 'public/audio/trilha-provisoria.wav')), grito: fs.existsSync(path.join(R, 'public/audio/grito.wav')), gritoVideo: fs.existsSync(path.join(R, 'public/videos/grito.mp4')), v15: fs.existsSync(path.join(R, 'public/audio/v15/echo-replay-v15-master-redes.wav')) }));  // V15: mix final (trilha + efeitos + grito) substitui a trilha provisória
 console.log(`prep: ${n}/${Object.keys(FOTOS).length} fotos encontradas · ${Object.keys(sp).length} grafites`);

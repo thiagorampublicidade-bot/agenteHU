@@ -18,7 +18,8 @@ export const Filme: React.FC<{ so?: string[] }> = ({ so }) => <AbsoluteFill styl
   {TEMPOS.filter((c) => !so || so.includes(c.id)).map((c) => { const C = CENA[c.id]; if (!C) throw new Error('cena ' + c.id);
     return <Sequence key={c.id} from={c.f0} durationInFrames={c.nf} name={`${c.id} · ato ${c.ato}`}><C d={c.dur} /></Sequence>; })}
   <Grao op={.32} />
-  {(AUDIO as any).trilha && <Audio src={staticFile('audio/trilha-provisoria.wav')} />}
+  {(AUDIO as any).v15 ? <Audio src={staticFile('audio/v15/echo-replay-v15-master-redes.wav')} />  /* V15: mix completo, já com o grito real */
+    : (AUDIO as any).trilha && <Audio src={staticFile('audio/trilha-provisoria.wav')} />}
 </AbsoluteFill>;
 
 export const Root: React.FC = () => <>

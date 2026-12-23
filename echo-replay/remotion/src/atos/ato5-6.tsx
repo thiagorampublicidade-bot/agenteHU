@@ -245,7 +245,7 @@ export const S31: React.FC<{ d: number }> = ({ d }) => {
     {pico && <div style={{ opacity: 1 - sai, transform: `translate(${sx}px,${sy}px)` }}>
       <Aneis cx={960} cy={540} raios={ec.raios.map((r) => r + 200 * (r > 0 ? 1 : 0))} ops={ec.ops.map((o) => o * .6)} cor={OFF} sw={5} />
       <Spray k="GRITO" x={(1920 - gw) / 2} y={540 - gh / 2} t={t} t0={4.45} dur={1.5} /></div>}
-    {AUDIO.grito && <Sequence from={Math.round(2.0 * 30)}><Audio src={staticFile('audio/grito.wav')} volume={.95} /></Sequence>}
+    {AUDIO.grito && !(AUDIO as any).v15 && <Sequence from={Math.round(2.0 * 30)}><Audio src={staticFile('audio/grito.wav')} volume={.95} /></Sequence>}
   </Fundo>;
 };
 
